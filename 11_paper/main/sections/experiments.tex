@@ -11,11 +11,13 @@
 
 \input{tables/grip_published_baselines}
 
-\subsection{三数据集完整测试结果}
+\subsection{完整测试直接解码结果}
 
-表~\ref{tab:latest-direct}给出验证选定模型的完整测试结果。NELL23K、CoDEx-M和FB15K237-2相对匹配B1分别净增加159、231和803题正确预测，对应3.22、2.24和8.03个百分点。这些数值描述单种子本地协议下的模型配置表现，不是严格原论文复现、多种子统计或纯采样机制的隔离收益。
+表~\ref{tab:latest-direct}汇总三个主数据集的验证选定配置，并单列 WN18RR 的探索性原始分数。NELL23K、CoDEx-M 和 FB15K237-2 相对本地 B1 分别净增加 159、231 和 803 题，对应 3.22、2.24 和 8.03 个百分点。这些数值描述单种子本地协议下的模型配置表现，不是严格原论文复现、多种子统计或纯采样机制的隔离收益。
 
 \input{tables/latest_direct}
+
+WN18RR 的同一 3,134 题测试上，本地 B1 直接 EM 为 32.67\%，Full SC-CL 为 86.89\%。表中保留两项原始分数，但不计算差值或净增题数：本地 B1 与 GRIP 原文报告的 64.30\% 有较大差异，复现原因尚未解决\citep{feng2026grip}。该行因此不作为主效果估计；WN 的三来源比较及历史候选池限制见表~\ref{tab:cross-dataset-sources}和附录~\ref{sec:wn-exploratory}。
 
 \subsection{FB固定配置下的候选来源对照}
 \label{sec:fb-controls}

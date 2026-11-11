@@ -1,5 +1,5 @@
 \begin{table}[htbp]
-\caption{三数据集本地协议的完整测试直接解码结果（\%，seed=2026）。B1与方法的问题、选项顺序和目标对齐；方法为验证选定的Stage~2配置。$\Delta$为方法减B1的百分点差。训练调参及部分优化设置同时变化，故该表不隔离候选损失或采样机制。}
+\caption{三主数据集与WN18RR探索性结果的完整测试直接解码EM（\%，seed=2026）。前三行的$\Delta$为验证选定配置减本地B1；WN18RR$^{\dagger}$仅列同一3,134题测试上的本地B1与Full原始分数，不报告差值或净增题数；该行的历史条件和复现限制见附录~\ref{sec:wn-exploratory}。训练调参及部分优化设置同时变化，前三行亦不隔离候选损失或采样机制。}
 \label{tab:latest-direct}
 \centering\small
 \begin{tabular}{lrrrrr}
@@ -9,6 +9,7 @@
 NELL23K & 4,943 & 84.58 & 87.80 & +3.22 & +159 \\
 CoDEx-M & 10,311 & 94.34 & 96.58 & +2.24 & +231 \\
 FB15K237-2 & 10,000 & 81.87 & 89.90 & +8.03 & +803 \\
+WN18RR$^{\dagger}$ & 3,134 & 32.67 & 86.89 & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{table}

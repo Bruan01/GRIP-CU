@@ -15,5 +15,6 @@
   "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/11_paper/artifacts/fb_matched_rerank_seed2026/result.json": "f64c8575aaea2dc67d0f6186dc6b38e543557cba68c921184b2fb3d0328d578d",
   "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/11_paper/artifacts/fb_k_sensitivity_seed2026/result.json": "86d1059cfee11c53f314fd8f2d2cf0eeb4df615e337d2609425e64e1c48b49c8",
   "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/11_paper/artifacts/nell23k_source_controls_seed2026/result.json": "3a0dd37e336d21454a636a7a240bac34b5cd495fb65881d73c6c388f010493d8",
-  "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/11_paper/artifacts/wn18rr_source_controls_seed2026/result.json": "42a6f4849a2d29092cd44a2f4a5e48488f1cafeb0e885a7a6f8929e44ed5b349"
+  "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/11_paper/artifacts/wn18rr_source_controls_seed2026/result.json": "42a6f4849a2d29092cd44a2f4a5e48488f1cafeb0e885a7a6f8929e44ed5b349",
+  "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/08_experiments/Hard_Negative_Contrastive_GRIP/results/runs/wn18rr_sccl_3090_20261023/eval/b1/summary.json": "777c353c2f17aeec294a5e8850bf8d24b564fbadc23ed54860fb0c7b29547701"
 }

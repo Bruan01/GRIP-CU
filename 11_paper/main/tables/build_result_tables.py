@@ -17,7 +17,13 @@ rows=[]
 for label,name in zip(['NELL23K','CoDEx-M','FB15K237-2'],source_names):
     r=read(name);n=r['test_count'];a=r['selected_correct'];b=r['baseline_correct'];assert a==r['paired_counts']['both_correct']+r['paired_counts']['rescue']
     rows.append([label,f'{n:,}',f'{100*b/n:.2f}',f'{100*a/n:.2f}',f'{100*(a-b)/n:+.2f}',f'{a-b:+d}'])
-emit('latest_direct.tex','三数据集本地协议的完整测试直接解码结果（\\%，seed=2026）。B1与方法的问题、选项顺序和目标对齐；方法为验证选定的Stage~2配置。$\\Delta$为方法减B1的百分点差。训练调参及部分优化设置同时变化，故该表不隔离候选损失或采样机制。','tab:latest-direct','lrrrrr','数据集 & $n$ & B1 EM & SC-CL EM & $\\Delta$ (pp) & 净增题数',rows)
+wn_b1_path=ROOT/'08_experiments/Hard_Negative_Contrastive_GRIP/results/runs/wn18rr_sccl_3090_20261023/eval/b1/summary.json'
+wn_b1=json.loads(wn_b1_path.read_text())
+wn_controls=read('wn18rr_source_controls_seed2026/result.json')
+wn_full=next(x for x in wn_controls['metrics'] if x['method']=='full')
+assert wn_b1['test']['count']==wn_full['n']==3134 and wn_controls['seed']==2026
+rows.append(['WN18RR$^{\\dagger}$','3,134',f"{100*wn_b1['test']['em']:.2f}",f"{wn_full['direct_em_percent']:.2f}",'--','--'])
+emit('latest_direct.tex','三主数据集与WN18RR探索性结果的完整测试直接解码EM（\\%，seed=2026）。前三行的$\\Delta$为验证选定配置减本地B1；WN18RR$^{\\dagger}$仅列同一3,134题测试上的本地B1与Full原始分数，不报告差值或净增题数；该行的历史条件和复现限制见附录~\\ref{sec:wn-exploratory}。训练调参及部分优化设置同时变化，前三行亦不隔离候选损失或采样机制。','tab:latest-direct','lrrrrr','数据集 & $n$ & B1 EM & SC-CL EM & $\\Delta$ (pp) & 净增题数',rows)
 r=read('fb_frequency_matched_control_seed2026/result.json');comp=read('fb_component_ablation_seed2026/result.json');rand=read('fb_random9_control_seed2026/result.json');freqonly=read('fb_frequency_only_control_seed2026/result.json')
 assert freqonly['status']=='completed' and freqonly['n']==10000 and freqonly['seed']==2026
 methods=comp['methods'];mapping={x['method']:x for x in methods}
@@ -77,6 +83,8 @@ for dataset,name,n,options in [('NELL23K',cross_sources[0],4943,10),('WN18RR',cr
         paired_rows.append([dataset if i==0 else '',label,f"{dc['rescue']}/{dc['regression']}",f"{direct['delta_em_pp']:+.2f}",f"{rc['rescue']}/{rc['regression']}",f"{ranking['delta_h1_pp']:+.2f}"])
 emit('cross_dataset_sources.tex','NELL23K与WN18RR的三来源完整测试结果（\\%，seed=2026）。NELL共4,943题、原10选项；WN共3,134题、原11选项。各图复用历史获选Full，新增两个固定配置控制，不独立重新调参。WN为历史候选池条件下的探索性比较，实体对核验与B1复现限制见附录~\\ref{sec:wn-exploratory}；这里的MRR为原选项内重排指标。','tab:cross-dataset-sources','llrrrr','数据集 & 候选来源 & 直接EM & H@1 & MRR & H@3',cross_rows)
 emit('cross_source_pairs.tex','跨图三来源的逐题配对变化（seed=2026）。纠错/退化均按左侧方法减右侧方法计算；$\\Delta$单位为百分点。直接EM与重排H@1分别计数，不将不同答案选择规则混为一种指标；不提供跨种子不确定性估计。','tab:cross-source-pairs','llrrrr','数据集 & 比较方向 & 直接纠错/退化 & $\\Delta$ EM & 排序纠错/退化 & $\\Delta$ H@1',paired_rows)
-manifest={str(PAPER/'artifacts'/name):hashlib.sha256((PAPER/'artifacts'/name).read_bytes()).hexdigest() for name in source_names+['fb_frequency_matched_control_seed2026/result.json','fb_component_ablation_seed2026/result.json','fb_random9_control_seed2026/result.json','fb_frequency_only_control_seed2026/result.json','fb_frequency_only_control_seed2026/metrics.csv','fb_frequency_only_control_seed2026/paired_all_methods.csv','fb_frequency_only_control_seed2026/selected_candidates.csv','fb_frequency_only_control_seed2026/preparation_audit.json','fb_frequency_only_control_seed2026/evidence_index.json','fb_frequency_slices_seed2026/result.json','fb_matched_rerank_seed2026/result.json','fb_k_sensitivity_seed2026/result.json']+cross_sources}
+manifest_paths=[PAPER/'artifacts'/name for name in source_names+['fb_frequency_matched_control_seed2026/result.json','fb_component_ablation_seed2026/result.json','fb_random9_control_seed2026/result.json','fb_frequency_only_control_seed2026/result.json','fb_frequency_only_control_seed2026/metrics.csv','fb_frequency_only_control_seed2026/paired_all_methods.csv','fb_frequency_only_control_seed2026/selected_candidates.csv','fb_frequency_only_control_seed2026/preparation_audit.json','fb_frequency_only_control_seed2026/evidence_index.json','fb_frequency_slices_seed2026/result.json','fb_matched_rerank_seed2026/result.json','fb_k_sensitivity_seed2026/result.json']+cross_sources]
+manifest_paths.append(wn_b1_path)
+manifest={str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in manifest_paths}
 (PAPER/'artifacts/table_sources.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 print('Built nine evidence-backed manuscript tables.')
