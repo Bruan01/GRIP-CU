@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-15T00:39:20.372687+08:00",
+  "resume_step": 338,
+  "total_steps": 578,
+  "checkpoint": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/s1/trainer_s1/checkpoint-338",
+  "intervention": "process restart using existing automatic checkpoint resume, no training/model/precision/data/budget change",
+  "hypothesis": "near-full GPU memory may have caused paging or allocator pressure; not established as the unique cause",
+  "watchdog_change": "warn on training log inactivity >30min as well as controller/disk checks",
+  "recovery_evidence": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/fb_s1_slow_step338"
+}

@@ -2,7 +2,7 @@
 
 使用GRIP采用的`meta-llama/Llama-3.1-8B-Instruct`，seed2026；WN18RR、FB15K237-2、CoDEx-M、NELL23K依次串行。每图重新训练Stage1、B1和SC-CL，两臂共享Stage1及Stage2优化配置/步数，B1候选损失权重为0。
 
-本文件记录准备时点：权重下载、原生聊天转换及CPU预检进行中，尚无Llama性能。实时状态见`/home/kieran/grip-cu-runs/llama_four_20261111/status.json`。完成后各图结果在子目录`result.json`，汇总为`main_table.csv/tex`；只有四图全部完成才会生成`completion.json`。
+2026-11-15状态：WN18RR已完成，FB15K237-2正在Stage1训练，CoDEx-M与NELL23K排队。WN单种子直接EM为B1 80.19%、SC-CL 84.21%（+4.02个百分点），H@1为80.82%与85.23%（+4.40个百分点）；完整数值见wn18rr/result.json。实时状态见`/home/kieran/grip-cu-runs/llama_four_20261111/status.json`。完成后各图结果在子目录`result.json`，汇总为`main_table.csv/tex`；只有四图全部完成才会生成`completion.json`。
 
 固定范围与存储策略见[计划](../../../08_experiments/Hard_Negative_Contrastive_GRIP/docs/llama_four_dataset_20261111/PLAN.md)。模型只下载一份HF分片，排除original重复权重。新运行每阶段保留一个活动恢复点，最终adapter及训练历史身份核对后删除本轮临时checkpoint tensor/optimizer状态。最终Stage1/B1/SC-CL模型、原始预测与候选分数、bank、配置、代码快照、SHA和资源日志保留。
 
@@ -19,3 +19,7 @@
 启动恢复记录：首轮在训练前embedding扩容时显存不足并触发C盘保护，保留失败现场后改用Llama已有专用PAD（ID128004），不扩词表。已按相同预算重新启动，详见计划目录padding_recovery.json；未完成任何优化步的失败启动不计作训练结果。
 
 运行期存储恢复：WN Stage1曾完成2/320步后因C盘余量不足被保护停止，因旧保存周期尚无恢复点而需重启。三份旧Stage1权重经SHA核验迁至E盘并保留原路径链接，释放C约6.4GiB；新队列每步保存一个恢复点，C启动余量6GiB/运行保护1GiB。迁移、失败及重启证据均在计划目录和运行根recovery/c_disk_after_step2，完整实验仍未完成。
+
+当前恢复与监控补记（2026-11-15）：C盘启动余量已提高至20GiB；进一步模型迁移经SHA验证并保留原路径链接。FB因异常降速从checkpoint-338按完全相同训练命令恢复，已保存339/578，首个恢复步245.94秒。原因尚未唯一定位，持续稳定性仍待观察；新增超过30分钟无训练日志的告警。完整失败与恢复历史保留，具体见计划目录，不将启动恢复等同于FB或四图结果完成。
+
+后续验证：checkpoint-340已完整保存；恢复后第二步242.8001秒、loss0.64873。连续两步约4分钟，尚不据此承诺剩余总耗时。

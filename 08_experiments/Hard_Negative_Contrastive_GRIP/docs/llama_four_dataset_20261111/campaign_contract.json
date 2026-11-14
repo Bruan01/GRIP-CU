@@ -1174,7 +1174,7 @@
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/run_llama_four_datasets.py",
-      "sha256": "eef9c9f7c6283db1608d40c83bd4edb66de226009e54c92f57b951f9630dbd73"
+      "sha256": "7d49ce6478ba24dbd77b80c1a8483fa65c66e3813194a73053a1581f23eb72a3"
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/score_relation_candidates_offline.py",
@@ -1614,10 +1614,10 @@
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/watch_llama_campaign.py",
-      "sha256": "8c82ca1063f0474ffcdaa387ffe715e57c03ddbf70d6f87a512134180b7d2013"
+      "sha256": "470ee4e3c6c1db90a4a74a0af3d6b2705eb757fa9ea421ffb6844bdc2167ddbc"
     }
   ],
-  "source_digest": "e8e16119a759362486457b9c8022b9ee1017feddc4b7359f9621a1f522001c8f",
+  "source_digest": "5d7a20410a29e02e7f7e85e3b3eaaadc321f5690ef42079e72a9e452b2429158",
   "stage1_epochs": 1.0,
   "policy": "Qwen-selected fixed Stage2 configurations transferred without new HPO; matched B1 uses same Stage1/steps/optimizer, lambda=0; no test-based selection",
   "retention": "one active checkpoint; after final adapter and history identity captured, discard only new campaign checkpoint tensors; retain all final Stage1/B1/SC-CL adapters",
@@ -1689,5 +1689,26 @@
       3.096,
       2.264
     ]
+  },
+  "c_peak_recovery": {
+    "at": "2026-11-11T10:16:42.939210+08:00",
+    "observed_c_free_before_bytes": 10425008128,
+    "observed_c_free_min_bytes": 692277248,
+    "startup_c_reserve_gib": 20,
+    "save_steps": 1,
+    "save_total_limit": 1,
+    "relocation_receipt_sha256": "ca239b3f22530ef37057ea42759e1fd82b4efdad1d1795a8c1635bfae09801cd",
+    "recovery_mode": "fresh same-budget restart; no new optimizer update after last restart",
+    "failure_evidence": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/c_transient_9gib_attempt"
+  },
+  "fb_step338_recovery": {
+    "at": "2026-11-15T00:39:20.372687+08:00",
+    "resume_step": 338,
+    "total_steps": 578,
+    "checkpoint": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/s1/trainer_s1/checkpoint-338",
+    "intervention": "process restart using existing automatic checkpoint resume, no training/model/precision/data/budget change",
+    "hypothesis": "near-full GPU memory may have caused paging or allocator pressure; not established as the unique cause",
+    "watchdog_change": "warn on training log inactivity >30min as well as controller/disk checks",
+    "recovery_evidence": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/fb_s1_slow_step338"
   }
 }

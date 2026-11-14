@@ -21,6 +21,8 @@ while True:
   if launch and not alive and s.get('status')!='completed':alerts.append('controller exited without completed status')
   if disk['/mnt/e']<4*1024**3:alerts.append('E volume below 4GiB launch reserve')
   if disk['/mnt/c']<1024**3:alerts.append('C volume below 1GiB launch reserve')
+  if s.get('status')=='running' and s.get('stage') in ['s1','b1','sccl'] and s.get('log_age_seconds',0)>1800:
+   alerts.append('training has produced no progress log for over 30 minutes; inspect throughput even if controller is alive')
   if (r/'status.json').exists() and time.time()-(r/'status.json').stat().st_mtime>180:alerts.append('controller heartbeat older than 180 seconds')
   status['alerts']=alerts;save('watchdog.json',status)
   if alerts:

@@ -1,16 +1,15 @@
 {
-  "status": "storage_recovery_restart",
-  "pid": 1296575,
+  "status": "resuming_fb_s1_from338",
+  "pid": 2275441,
   "session": "llama_four_20261111",
   "controller_argv": [
     "/home/kieran/miniconda3/envs/guardenv/bin/python",
     "-u",
     "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/scripts/run_llama_four_datasets.py"
   ],
-  "contract_sha256": "353491e8cdd8203da52e7ca5c0e16d673fcf4a899bccdac1e5034dd8560c8e56",
+  "contract_sha256": "6a6cd79cdf45ab9439997dab23d7928c88c72f9d13ac0d1e79da2c623f134ab6",
   "training_complete": false,
   "performance_results_available": false,
-  "prior_attempt_optimizer_steps": 2,
-  "prior_checkpoint_available": false,
-  "run_dir": "/home/kieran/grip-cu-runs/llama_four_20261111"
+  "run_dir": "/home/kieran/grip-cu-runs/llama_four_20261111",
+  "completed_wn_result_retained": true
 }

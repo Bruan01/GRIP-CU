@@ -29,7 +29,7 @@ def execute(dataset,stage,cmd):
  if done.exists():
   assert read_json(done)['argv']==cmd,'completed stage command changed';return
  assert shutil.disk_usage('/mnt/e').free>4*1024**3,'E storage reserve insufficient'
- assert shutil.disk_usage('/mnt/c').free>6*1024**3,'C startup reserve requires 6 GiB for observed host paging pressure'
+ assert shutil.disk_usage('/mnt/c').free>20*1024**3,'C startup reserve requires 20 GiB for observed transient model-loading pressure'
  gpu=base.capture(['nvidia-smi','--query-compute-apps=pid,process_name,used_memory','--format=csv,noheader'])
  assert gpu.get('returncode')==0 and not gpu['stdout'].strip(),'another GPU compute process is active'
  log=RUN/'logs'/f'{dataset}_{stage}.log';log.parent.mkdir(exist_ok=True)
