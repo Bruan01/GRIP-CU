@@ -1,0 +1,119 @@
+{
+  "created_at": "2026-11-15T01:02:25.186145+08:00",
+  "source": "measured WN stage wall times and full-vocabulary scorer throughput; frozen contract workload counts",
+  "reference_wn_stage_seconds": {
+    "s1": 90549.89088992699,
+    "b1": 30786.523600465036,
+    "sccl": 48771.322260738,
+    "score": 2348.2497238689684,
+    "test_b1": 3101.699786445999,
+    "test_sccl": 3010.30406910897,
+    "rank_b1": 3073.1192995950114,
+    "rank_sccl": 2890.4199290819815,
+    "bank": 30.16710487595992
+  },
+  "reference_scoring_candidates_per_second": 13.19014616683395,
+  "assumptions": [
+    "single RTX3090, serial queue; WSL and host stay running",
+    "remaining S1 uses recent resumed-step median when available; otherwise WN seconds per step",
+    "B1/SC-CL scale WN measured time by frozen optimizer-step count; different sequence lengths and rank can change throughput",
+    "teacher scoring scales by eligible QA x train relation count; relation text/token lengths can change throughput",
+    "direct and ranking evaluation scale WN elapsed time by test count",
+    "planning range 0.8x to 1.5x is a heuristic scheduling allowance, not a confidence interval",
+    "no new HPO, seed, precision, model, data or training-budget change; no duration-based cancellation"
+  ],
+  "datasets": [
+    {
+      "dataset": "wn18rr",
+      "context_count": 163662,
+      "eligible_relation_qa": 2709,
+      "relation_count": 11,
+      "expected_test": 3134,
+      "steps": {
+        "s1": 320,
+        "b1": 125,
+        "sccl": 125
+      },
+      "stage_seconds": {
+        "s1": 90549.89088992699,
+        "b1": 30786.523600465036,
+        "score": 2439.186488389969,
+        "bank": 30.16710487595992,
+        "sccl": 48771.322260738,
+        "test_b1": 3101.699786445999,
+        "test_sccl": 3010.30406910897,
+        "rank_b1": 3073.1192995950114,
+        "rank_sccl": 2890.419929081982
+      }
+    },
+    {
+      "dataset": "fb15k237_2",
+      "context_count": 295613,
+      "eligible_relation_qa": 3109,
+      "relation_count": 237,
+      "expected_test": 10000,
+      "steps": {
+        "s1": 578,
+        "b1": 32,
+        "sccl": 32
+      },
+      "stage_seconds": {
+        "s1": 163555.7404199306,
+        "b1": 7881.350041719049,
+        "score": 56042.38322761992,
+        "bank": 30.16710487595992,
+        "sccl": 12485.458498748929,
+        "test_b1": 9896.936140542435,
+        "test_sccl": 9605.309729128814,
+        "rank_b1": 9805.741223978977,
+        "rank_sccl": 9222.782160440272
+      }
+    },
+    {
+      "dataset": "codexm",
+      "context_count": 236027,
+      "eligible_relation_qa": 2715,
+      "relation_count": 51,
+      "expected_test": 10311,
+      "steps": {
+        "s1": 461,
+        "b1": 32,
+        "sccl": 32
+      },
+      "stage_seconds": {
+        "s1": 130448.43656330106,
+        "b1": 7881.350041719049,
+        "score": 10677.609218930738,
+        "bank": 30.16710487595992,
+        "sccl": 12485.458498748929,
+        "test_b1": 10204.730854513304,
+        "test_sccl": 9904.034861704718,
+        "rank_b1": 10110.699776044723,
+        "rank_sccl": 9509.610685629965
+      }
+    },
+    {
+      "dataset": "nell23k",
+      "context_count": 80820,
+      "eligible_relation_qa": 2974,
+      "relation_count": 198,
+      "expected_test": 4943,
+      "steps": {
+        "s1": 158,
+        "b1": 32,
+        "sccl": 32
+      },
+      "stage_seconds": {
+        "s1": 44709.00862690145,
+        "b1": 7881.350041719049,
+        "score": 44823.326355294135,
+        "bank": 30.16710487595992,
+        "sccl": 12485.458498748929,
+        "test_b1": 4892.0555342701255,
+        "test_sccl": 4747.904599108372,
+        "rank_b1": 4846.977887012808,
+        "rank_sccl": 4558.821221905627
+      }
+    }
+  ]
+}

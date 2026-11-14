@@ -1,0 +1,26 @@
+{
+  "at": "2026-11-15T01:03:21.174465+08:00",
+  "session": "llama_completion_20261111",
+  "argv": [
+    "/home/kieran/miniconda3/envs/guardenv/bin/python",
+    "-u",
+    "/home/kieran/grip-cu-runs/llama_four_20261111/monitoring_code/monitor_llama_completion.py",
+    "--run-dir",
+    "/home/kieran/grip-cu-runs/llama_four_20261111",
+    "--storage",
+    "/mnt/e/GRIP-CU/artifacts/llama_four_20261111",
+    "--export",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/11_paper/artifacts/llama_four_seed2026",
+    "--plan",
+    "/home/kieran/grip-cu-runs/llama_four_20261111/eta_workload.json",
+    "--interval",
+    "60"
+  ],
+  "monitor_code_sha256": "e758441d6c8c13c85863f0de65f6576f0e651bf4902a78a526fd87ba5d320d7a",
+  "workload_sha256": "95e99d103c9c80fce16c5f0fd3a1c755d88efd92ec4f14a43eefc1f8d7a17c0f",
+  "training_contract_sha256": "6a6cd79cdf45ab9439997dab23d7928c88c72f9d13ac0d1e79da2c623f134ab6",
+  "policy": "observe until four datasets pass completion validation; no automatic restart or training changes; no assistant wakeup mechanism",
+  "interval_seconds": 60,
+  "history_interval_seconds": 900,
+  "output_dir": "/home/kieran/grip-cu-runs/llama_four_20261111"
+}

@@ -1,0 +1,71 @@
+{
+  "at": "2026-11-14T17:03:21.220322+00:00",
+  "provenance": "planning estimate, not a measured completion guarantee",
+  "assumptions": [
+    "single RTX3090, serial queue; WSL and host stay running",
+    "remaining S1 uses recent resumed-step median when available; otherwise WN seconds per step",
+    "B1/SC-CL scale WN measured time by frozen optimizer-step count; different sequence lengths and rank can change throughput",
+    "teacher scoring scales by eligible QA x train relation count; relation text/token lengths can change throughput",
+    "direct and ranking evaluation scale WN elapsed time by test count",
+    "planning range 0.8x to 1.5x is a heuristic scheduling allowance, not a confidence interval",
+    "no new HPO, seed, precision, model, data or training-budget change; no duration-based cancellation"
+  ],
+  "datasets": [
+    {
+      "dataset": "wn18rr",
+      "remaining_hours": 0.0,
+      "pending_stages": []
+    },
+    {
+      "dataset": "fb15k237_2",
+      "remaining_hours": 47.78559767418177,
+      "pending_stages": [
+        "s1",
+        "b1",
+        "score",
+        "bank",
+        "sccl",
+        "test_b1",
+        "test_sccl",
+        "rank_b1",
+        "rank_sccl"
+      ]
+    },
+    {
+      "dataset": "codexm",
+      "remaining_hours": 55.90336044596346,
+      "pending_stages": [
+        "s1",
+        "b1",
+        "score",
+        "bank",
+        "sccl",
+        "test_b1",
+        "test_sccl",
+        "rank_b1",
+        "rank_sccl"
+      ]
+    },
+    {
+      "dataset": "nell23k",
+      "remaining_hours": 35.82640829717679,
+      "pending_stages": [
+        "s1",
+        "b1",
+        "score",
+        "bank",
+        "sccl",
+        "test_b1",
+        "test_sccl",
+        "rank_b1",
+        "rank_sccl"
+      ]
+    }
+  ],
+  "remaining_hours": 139.515366417322,
+  "planning_range_hours": [
+    111.61229313385762,
+    209.27304962598302
+  ],
+  "estimated_finish_utc": "2026-11-20T12:34:16.539433+00:00"
+}

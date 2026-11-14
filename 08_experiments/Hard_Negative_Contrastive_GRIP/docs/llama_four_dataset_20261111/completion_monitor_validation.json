@@ -1,0 +1,34 @@
+{
+  "live_wn_completion_audit": {
+    "dataset": "wn18rr",
+    "status": "pass",
+    "errors": [],
+    "at": "2026-11-14T17:03:10.460712+00:00"
+  },
+  "rejects_corrupt_metric": {
+    "dataset": "wn18rr",
+    "status": "fail",
+    "errors": [
+      "metric/export mismatch b1/direct_em_percent"
+    ],
+    "at": "2026-11-14T17:03:14.019005+00:00"
+  },
+  "rejects_dead_controller_and_stale_progress": [
+    "queue stopped; intervention required; no automatic training restart",
+    "no stage log update for over 30min; inspect progress"
+  ],
+  "resume_runtime_reset_handled": {
+    "step": 343,
+    "max_steps": 578,
+    "checkpoint": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/s1/trainer_s1/checkpoint-343",
+    "recent_step_seconds": [
+      245.9433,
+      242.80010000000001,
+      224.48560000000003,
+      231.3673,
+      246.77899999999988
+    ],
+    "median_step_seconds": 242.80010000000001,
+    "age_seconds": 40.75676202774048
+  }
+}
