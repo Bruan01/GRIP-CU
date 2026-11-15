@@ -1174,7 +1174,7 @@
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/run_llama_four_datasets.py",
-      "sha256": "7d49ce6478ba24dbd77b80c1a8483fa65c66e3813194a73053a1581f23eb72a3"
+      "sha256": "5bd84f677c56404ca84d3ff22fb52359567cf4adbb7d01eb98a4da0c29cb507c"
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/score_relation_candidates_offline.py",
@@ -1198,7 +1198,7 @@
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/train_listed_contrastive.py",
-      "sha256": "4a263ca795d0025dbb3682df082a2560405e631323e2b494681b9059e81f2e83"
+      "sha256": "22ec82b6218d1ec7b152baf4127c974080282c717c917d95672504d61106ada6"
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/verify_error_memory_wiring.py",
@@ -1615,9 +1615,13 @@
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/watch_llama_campaign.py",
       "sha256": "470ee4e3c6c1db90a4a74a0af3d6b2705eb757fa9ea421ffb6844bdc2167ddbc"
+    },
+    {
+      "path": "08_experiments/Hard_Negative_Contrastive_GRIP/src/hard_negative_grip/cuda_cache_maintenance.py",
+      "sha256": "44f5899e71fd7a3e3a33c064827b3353eb9814ac3334da9f5b7fa4e5cb5f97b0"
     }
   ],
-  "source_digest": "5d7a20410a29e02e7f7e85e3b3eaaadc321f5690ef42079e72a9e452b2429158",
+  "source_digest": "827ce343d65be36f40e9a38bb353910bb8dbc8d0d656ee1d27534b046eebef5d",
   "stage1_epochs": 1.0,
   "policy": "Qwen-selected fixed Stage2 configurations transferred without new HPO; matched B1 uses same Stage1/steps/optimizer, lambda=0; no test-based selection",
   "retention": "one active checkpoint; after final adapter and history identity captured, discard only new campaign checkpoint tensors; retain all final Stage1/B1/SC-CL adapters",
@@ -1710,5 +1714,15 @@
     "hypothesis": "near-full GPU memory may have caused paging or allocator pressure; not established as the unique cause",
     "watchdog_change": "warn on training log inactivity >30min as well as controller/disk checks",
     "recovery_evidence": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/fb_s1_slow_step338"
+  },
+  "runtime_cache_maintenance": {
+    "environment": {
+      "GRIP_CUDA_CACHE_MAINTENANCE": "1"
+    },
+    "from": "FB S1 resume checkpoint-421 and all remaining training stages",
+    "behavior": "one unused CUDA cache release and allocator diagnostics after each optimizer step; no model or training objective change",
+    "previous_completed_WN": "retained; run without maintenance",
+    "validation": "small bf16 CUDA AdamW/dropout test gives bitwise-equal loss, parameters, optimizer and CPU/CUDA RNG states; not a full-model equivalence proof",
+    "recovery": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/fb_s1_cache_step421"
   }
 }

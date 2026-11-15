@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-16T02:05:07.278821+08:00",
+  "training_argv_exact_match": true,
+  "dataset_contract_unchanged": true,
+  "resumed_checkpoint": 421,
+  "total_steps": 578,
+  "runtime_change": "post-optimizer cache release and memory diagnostics, explicit opt-in for all remaining training stages",
+  "first_completed_resumed_step": 422,
+  "sustained_throughput_recovery": "first step recovered; long-term stability still under observation",
+  "validated_at": "2026-11-16T02:13:02.357659+08:00",
+  "first_optimizer_seconds": 222.2686,
+  "first_loss": 0.5857993960380554,
+  "checkpoint_complete": true,
+  "memory_evidence": {
+    "step": 422,
+    "allocated_before": 16594372608,
+    "allocated_after": 16594372608,
+    "reserved_before": 19746783232,
+    "reserved_after": 16622026752,
+    "device_free_bytes": 7742685184,
+    "device_total_bytes": 25769148416
+  },
+  "released_unused_bytes": 3124756480
+}

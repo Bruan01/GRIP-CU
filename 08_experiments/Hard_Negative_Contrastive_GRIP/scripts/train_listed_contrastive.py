@@ -68,6 +68,7 @@ from hard_negative_grip.run_protection import (  # noqa: E402
     resolve_resume_checkpoint,
 )
 from hard_negative_grip.swanlab_tracking import SwanLabTracker  # noqa: E402
+from hard_negative_grip.cuda_cache_maintenance import attach_cuda_cache_maintenance  # noqa: E402
 from hard_negative_grip.training_budget import (  # noqa: E402
     assert_listed_training_budget,
 )
@@ -645,6 +646,7 @@ def train_stage1(
         stop_loss_threshold=args.s1_stop_loss_threshold,
         min_epoch=1,
     )
+    attach_cuda_cache_maintenance(trainer)
     tracker = getattr(args, "_swanlab_tracker", None)
     if tracker is not None:
         trainer.add_callback(tracker.callback("s1"))
@@ -747,6 +749,7 @@ def train_stage2(
         temperature=args.temperature,
         memory_size=args.memory_size,
     )
+    attach_cuda_cache_maintenance(trainer)
     tracker = getattr(args, "_swanlab_tracker", None)
     if tracker is not None:
         trainer.add_callback(tracker.callback(variant))

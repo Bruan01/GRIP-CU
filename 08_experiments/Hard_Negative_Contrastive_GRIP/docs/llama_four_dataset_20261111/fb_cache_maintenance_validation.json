@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-16T02:03:31.671758+08:00",
+  "status": "pass",
+  "device": "NVIDIA GeForce RTX 3090",
+  "dtype": "bfloat16",
+  "optimizer": "AdamW",
+  "dropout": 0.2,
+  "steps": 4,
+  "bitwise_equal_losses_parameters_optimizer_and_cpu_cuda_rng": true,
+  "default_off_and_explicit_opt_in_verified": true,
+  "scope": "small CUDA validation of cache callback only; not a Llama result or proof of sustained throughput"
+}

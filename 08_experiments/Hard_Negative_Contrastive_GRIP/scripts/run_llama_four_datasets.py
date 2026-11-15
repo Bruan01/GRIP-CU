@@ -21,7 +21,7 @@ DOC=ROOT/'08_experiments/Hard_Negative_Contrastive_GRIP/docs/llama_four_dataset_
 def state(**v):write_json(RUN/'status.json',dict(at=base.now(),**v))
 def env():
  e=os.environ.copy();snap=RUN/'code_snapshot'
- e.update(PYTHONPATH=os.pathsep.join([str(snap),str(snap/base.REL_BASE),str(snap/base.REL_HNG/'src'),str(snap/base.REL_HNG/'scripts')]),GRIP_BASELINE_DIR=str(snap/base.REL_BASE),HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false',PYTHONUNBUFFERED='1',GRIP_REUSE_CACHE=str(RUN/'reuse_cache'))
+ e.update(PYTHONPATH=os.pathsep.join([str(snap),str(snap/base.REL_BASE),str(snap/base.REL_HNG/'src'),str(snap/base.REL_HNG/'scripts')]),GRIP_BASELINE_DIR=str(snap/base.REL_BASE),HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false',PYTHONUNBUFFERED='1',GRIP_REUSE_CACHE=str(RUN/'reuse_cache'),GRIP_CUDA_CACHE_MAINTENANCE='1')
  return e
 
 def execute(dataset,stage,cmd):
