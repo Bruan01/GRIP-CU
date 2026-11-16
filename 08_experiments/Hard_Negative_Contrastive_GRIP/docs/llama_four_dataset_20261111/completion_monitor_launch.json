@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-15T01:03:21.174465+08:00",
+  "at": "2026-11-16T15:39:50.034408+08:00",
   "session": "llama_completion_20261111",
   "argv": [
     "/home/kieran/miniconda3/envs/guardenv/bin/python",
@@ -16,11 +16,13 @@
     "--interval",
     "60"
   ],
-  "monitor_code_sha256": "e758441d6c8c13c85863f0de65f6576f0e651bf4902a78a526fd87ba5d320d7a",
+  "monitor_code_sha256": "f2deafb31f708755c97de60a5639d6818172005988ac00cd515e0039b52949e3",
   "workload_sha256": "95e99d103c9c80fce16c5f0fd3a1c755d88efd92ec4f14a43eefc1f8d7a17c0f",
-  "training_contract_sha256": "6a6cd79cdf45ab9439997dab23d7928c88c72f9d13ac0d1e79da2c623f134ab6",
+  "training_contract_sha256": "9b3a29d86fdc619f3aafecfb2d273edf55f4fbcf95e5b3337900acd60edd7290",
   "policy": "observe until four datasets pass completion validation; no automatic restart or training changes; no assistant wakeup mechanism",
   "interval_seconds": 60,
   "history_interval_seconds": 900,
-  "output_dir": "/home/kieran/grip-cu-runs/llama_four_20261111"
+  "output_dir": "/home/kieran/grip-cu-runs/llama_four_20261111",
+  "pid": 2709272,
+  "restart_reason": "exclude resource waiting from completed-compute ETA"
 }

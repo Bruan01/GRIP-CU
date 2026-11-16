@@ -1174,7 +1174,7 @@
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/run_llama_four_datasets.py",
-      "sha256": "5bd84f677c56404ca84d3ff22fb52359567cf4adbb7d01eb98a4da0c29cb507c"
+      "sha256": "0fedbd5268dccc36e937f7ad81400f26f63bd40a43e6b187cb9f12071604dd35"
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/score_relation_candidates_offline.py",
@@ -1621,7 +1621,7 @@
       "sha256": "44f5899e71fd7a3e3a33c064827b3353eb9814ac3334da9f5b7fa4e5cb5f97b0"
     }
   ],
-  "source_digest": "827ce343d65be36f40e9a38bb353910bb8dbc8d0d656ee1d27534b046eebef5d",
+  "source_digest": "9835b245e7703dde18f8a2e6986fd6638a528ef169a6b5abcce0b1061813bb7c",
   "stage1_epochs": 1.0,
   "policy": "Qwen-selected fixed Stage2 configurations transferred without new HPO; matched B1 uses same Stage1/steps/optimizer, lambda=0; no test-based selection",
   "retention": "one active checkpoint; after final adapter and history identity captured, discard only new campaign checkpoint tensors; retain all final Stage1/B1/SC-CL adapters",
@@ -1724,5 +1724,19 @@
     "previous_completed_WN": "retained; run without maintenance",
     "validation": "small bf16 CUDA AdamW/dropout test gives bitwise-equal loss, parameters, optimizer and CPU/CUDA RNG states; not a full-model equivalence proof",
     "recovery": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/fb_s1_cache_step421"
+  },
+  "launch_resource_wait": {
+    "C_reserve_bytes": 21474836480,
+    "E_reserve_bytes": 4294967296,
+    "poll_seconds": 30,
+    "timeout_seconds": 1200,
+    "runtime_stop_reserve_bytes": 1073741824,
+    "on_timeout": "fail closed; preserve outputs; no automatic training retry",
+    "reason": "post-B1 transient C reserve check stopped before score worker; wait for host release without lowering threshold"
+  },
+  "retention_replay": {
+    "verify_existing_final_adapter_identity": true,
+    "preserve_previous_cleanup_receipts": true,
+    "completed_checkpoint_transients_include_nested_peft_weight": true
   }
 }

@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-16T15:39:49.618924+08:00",
+  "reason": "transient C launch reserve following completed FB B1",
+  "failure_at": "2026-11-16T05:05:06.356161+00:00",
+  "completed_fb_s1": 578,
+  "completed_fb_b1": 32,
+  "completed_b1_schedule_horizon": 120,
+  "recovery_dir": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/post_b1_launch_reserve",
+  "next_stage": "fb15k237_2/score",
+  "score_previously_started": false,
+  "training_data_and_budget_change": false,
+  "fix": {
+    "C_reserve_bytes": 21474836480,
+    "E_reserve_bytes": 4294967296,
+    "poll_seconds": 30,
+    "timeout_seconds": 1200,
+    "runtime_stop_reserve_bytes": 1073741824,
+    "on_timeout": "fail closed; preserve outputs; no automatic training retry",
+    "reason": "post-B1 transient C reserve check stopped before score worker; wait for host release without lowering threshold"
+  },
+  "unit_tests": {
+    "passed": 7,
+    "command": "guardenv python -m unittest discover -s 08_experiments/Hard_Negative_Contrastive_GRIP/tests -p test_llama_queue_recovery.py -v"
+  },
+  "next_stage_progress": "scoring produced full candidate blocks and QA summaries",
+  "validated_at": "2026-11-16T15:44:28.791444+08:00",
+  "teacher_identity_matches_retained_B1": true,
+  "completed_qa_at_validation": 4,
+  "expected_relation_qa": 3109,
+  "actual_relation_label_vocab": 233,
+  "first_qa_full_candidate_block": {
+    "qa_id": "task_qa:4",
+    "rows": 233
+  },
+  "worker_pid": 2709708
+}

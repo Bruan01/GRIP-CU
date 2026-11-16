@@ -87,7 +87,7 @@ def estimate(run, plan, status, current):
             if done.exists() and read(done).get('returncode') == 0:
                 continue
             remaining = seconds
-            if status.get('dataset') == spec['dataset'] and status.get('stage') == stage:
+            if status.get('status') == 'running' and status.get('dataset') == spec['dataset'] and status.get('stage') == stage:
                 if current and current.get('median_step_seconds'):
                     remaining = max(0, spec['steps'][stage] - current['step']) * current['median_step_seconds']
                 else:

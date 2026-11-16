@@ -24,12 +24,26 @@ def env():
  e.update(PYTHONPATH=os.pathsep.join([str(snap),str(snap/base.REL_BASE),str(snap/base.REL_HNG/'src'),str(snap/base.REL_HNG/'scripts')]),GRIP_BASELINE_DIR=str(snap/base.REL_BASE),HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false',PYTHONUNBUFFERED='1',GRIP_REUSE_CACHE=str(RUN/'reuse_cache'),GRIP_CUDA_CACHE_MAINTENANCE='1')
  return e
 
+def await_launch_storage(dataset,stage,timeout_seconds=1200):
+ start=time.monotonic();waited=False
+ while True:
+  free=shutil.disk_usage('/mnt/e').free;c_free=shutil.disk_usage('/mnt/c').free
+  if free>4*1024**3 and c_free>20*1024**3:
+   if waited:print(json.dumps(dict(at=base.now(),dataset=dataset,stage=stage,event='launch_storage_recovered',wait_seconds=time.monotonic()-start,free_c_bytes=c_free,free_e_bytes=free)),flush=True)
+   return
+  elapsed=time.monotonic()-start
+  heartbeat=dict(dataset=dataset,stage=stage,status='waiting_for_resources',elapsed_seconds=elapsed,reason='awaiting unchanged C>20GiB/E>4GiB launch reserves',free_e_bytes=free,free_c_bytes=c_free)
+  state(**heartbeat)
+  with (RUN/'resources.jsonl').open('a') as h:h.write(json.dumps(dict(at=base.now(),**heartbeat))+'\n')
+  if not waited:print(json.dumps(dict(at=base.now(),**heartbeat)),flush=True);waited=True
+  if elapsed>=timeout_seconds:raise RuntimeError('launch storage reserves still insufficient after bounded wait; queue stopped')
+  time.sleep(min(30,timeout_seconds-elapsed))
+
 def execute(dataset,stage,cmd):
  done=RUN/'stages'/f'{dataset}_{stage}.json'
  if done.exists():
   assert read_json(done)['argv']==cmd,'completed stage command changed';return
- assert shutil.disk_usage('/mnt/e').free>4*1024**3,'E storage reserve insufficient'
- assert shutil.disk_usage('/mnt/c').free>20*1024**3,'C startup reserve requires 20 GiB for observed transient model-loading pressure'
+ await_launch_storage(dataset,stage)
  gpu=base.capture(['nvidia-smi','--query-compute-apps=pid,process_name,used_memory','--format=csv,noheader'])
  assert gpu.get('returncode')==0 and not gpu['stdout'].strip(),'another GPU compute process is active'
  log=RUN/'logs'/f'{dataset}_{stage}.log';log.parent.mkdir(exist_ok=True)
@@ -124,14 +138,20 @@ def retain_and_trim(out,variant,expected_steps=None):
  adapter=out/('s1_adapter' if variant=='s1' else f'{variant}/adapter')
  assert (adapter/'adapter_model.safetensors').is_file() and (adapter/'run_metadata.json').is_file()
  if expected_steps is not None:assert read_json(adapter/'run_metadata.json')['trainer_global_step']==expected_steps,'actual optimizer steps differ from frozen budget'
- write_json(out/'retained_adapter_identity.json',{n:sha256(adapter/n) for n in ['adapter_config.json','adapter_model.safetensors']})
- states=[];deleted=[]
+ identity={n:sha256(adapter/n) for n in ['adapter_config.json','adapter_model.safetensors']}
+ identity_path=out/'retained_adapter_identity.json'
+ if identity_path.exists():assert read_json(identity_path)==identity,'completed adapter identity changed'
+ write_json(identity_path,identity)
+ history=read_json(out/'training_history_and_retention.json') if (out/'training_history_and_retention.json').exists() else {}
+ states=history.get('states',[]);deleted={row['path']:row for row in history.get('discarded_new_transient_files',[])}
  for ck in (out/f'trainer_{variant}').glob('checkpoint-*'):
-  if (ck/'trainer_state.json').exists():states.append(read_json(ck/'trainer_state.json'))
-  for name in ['adapter_model.safetensors','optimizer.pt','scheduler.pt','rng_state.pth']:
+  if (ck/'trainer_state.json').exists():
+   checkpoint_state=read_json(ck/'trainer_state.json')
+   if checkpoint_state not in states:states.append(checkpoint_state)
+  for name in ['adapter_model.safetensors','mylora/adapter_model.safetensors','optimizer.pt','scheduler.pt','rng_state.pth']:
    p=ck/name
-   if p.is_file():deleted.append(dict(path=str(p),bytes=p.stat().st_size));p.unlink()
- write_json(out/'training_history_and_retention.json',dict(states=states,discarded_new_transient_files=deleted,final_adapter_retained=True))
+   if p.is_file():deleted[str(p)]=dict(path=str(p),bytes=p.stat().st_size);p.unlink()
+ write_json(out/'training_history_and_retention.json',dict(states=states,discarded_new_transient_files=list(deleted.values()),final_adapter_retained=True))
 
 def ranking(s,work,arm,adapter,predictions,c):
  r=work/'ranking'/arm;r.mkdir(parents=True,exist_ok=True)
