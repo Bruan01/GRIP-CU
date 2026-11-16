@@ -1174,7 +1174,7 @@
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/run_llama_four_datasets.py",
-      "sha256": "0fedbd5268dccc36e937f7ad81400f26f63bd40a43e6b187cb9f12071604dd35"
+      "sha256": "45bd99705ebeef76ddab742e03e1373610dc094cce76393cd588d78d23bebb0a"
     },
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/score_relation_candidates_offline.py",
@@ -1619,9 +1619,13 @@
     {
       "path": "08_experiments/Hard_Negative_Contrastive_GRIP/src/hard_negative_grip/cuda_cache_maintenance.py",
       "sha256": "44f5899e71fd7a3e3a33c064827b3353eb9814ac3334da9f5b7fa4e5cb5f97b0"
+    },
+    {
+      "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/llama_campaign_policy.py",
+      "sha256": "d97e9feb04bc8efd7f32e2b088b90327cc99d937ca7dc0f0ba7b3401a82d1dcf"
     }
   ],
-  "source_digest": "9835b245e7703dde18f8a2e6986fd6638a528ef169a6b5abcce0b1061813bb7c",
+  "source_digest": "dc87220c446012cde04c46638e22461b14da541aa49cc96863f144acdba7692d",
   "stage1_epochs": 1.0,
   "policy": "Qwen-selected fixed Stage2 configurations transferred without new HPO; matched B1 uses same Stage1/steps/optimizer, lambda=0; no test-based selection",
   "retention": "one active checkpoint; after final adapter and history identity captured, discard only new campaign checkpoint tensors; retain all final Stage1/B1/SC-CL adapters",
@@ -1738,5 +1742,94 @@
     "verify_existing_final_adapter_identity": true,
     "preserve_previous_cleanup_receipts": true,
     "completed_checkpoint_transients_include_nested_peft_weight": true
+  },
+  "comparison_scope": "sccl_with_published_reference",
+  "published_reference": {
+    "verified_at": "2026-11-17T01:25:09.089768+08:00",
+    "source_url": "https://arxiv.org/html/2511.07457v2",
+    "version_date": "2026-07-20",
+    "local_pdf": "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/grip-paper.pdf",
+    "local_pdf_sha256": "665713911967c3bb13d7568dbe10360c7a0c5541d2fac014c4c81fc64463f434",
+    "source_check": "arXiv HTML Tables 2 and 3, Sections 5.1 and 5.2; same numbers in repository PDF",
+    "datasets": [
+      {
+        "dataset": "wn18rr",
+        "paper_dataset": "WN18RR",
+        "reported_method": "GRIP-llama-8b",
+        "backbone": "Llama3.1-8B",
+        "direct_em_percent": 63.26,
+        "table": 2,
+        "reported_runs": 5,
+        "metric": "knowledge-graph answer accuracy computed by exact match",
+        "provenance": "paper_reported",
+        "source_url": "https://arxiv.org/html/2511.07457v2",
+        "paper_version": "arXiv:2511.07457v2",
+        "protocol_equivalence_verified": false
+      },
+      {
+        "dataset": "fb15k237_2",
+        "paper_dataset": "FB15K237",
+        "reported_method": "GRIP-llama-8b",
+        "backbone": "Llama3.1-8B",
+        "direct_em_percent": 77.79,
+        "table": 2,
+        "reported_runs": 1,
+        "metric": "knowledge-graph answer accuracy computed by exact match",
+        "provenance": "paper_reported",
+        "source_url": "https://arxiv.org/html/2511.07457v2",
+        "paper_version": "arXiv:2511.07457v2",
+        "protocol_equivalence_verified": false
+      },
+      {
+        "dataset": "codexm",
+        "paper_dataset": "CoDEx-Medium",
+        "reported_method": "GRIP-llama-8b",
+        "backbone": "Llama3.1-8B",
+        "direct_em_percent": 91.58,
+        "table": 3,
+        "reported_runs": 1,
+        "metric": "knowledge-graph answer accuracy computed by exact match",
+        "provenance": "paper_reported",
+        "source_url": "https://arxiv.org/html/2511.07457v2",
+        "paper_version": "arXiv:2511.07457v2",
+        "protocol_equivalence_verified": false
+      },
+      {
+        "dataset": "nell23k",
+        "paper_dataset": "NELL23K",
+        "reported_method": "GRIP-llama-8b",
+        "backbone": "Llama3.1-8B",
+        "direct_em_percent": 77.4,
+        "table": 3,
+        "reported_runs": 1,
+        "metric": "knowledge-graph answer accuracy computed by exact match",
+        "provenance": "paper_reported",
+        "source_url": "https://arxiv.org/html/2511.07457v2",
+        "paper_version": "arXiv:2511.07457v2",
+        "protocol_equivalence_verified": false
+      }
+    ],
+    "limitations": [
+      "external literature reference; do not label as local reproduction or compute paired significance",
+      "WN is reported as five-run mean; current local runs use one seed",
+      "local processed FB15K237-2 cohort and historical WN task restrictions remain disclosed",
+      "paper does not report matching H@1/MRR/H@3 values; leave those cells empty",
+      "keep B1 as train-only frozen teacher required by SC-CL; omit independent B1 test/ranking"
+    ]
+  },
+  "scope_amendment": {
+    "at": "2026-11-17T01:27:21.903011+08:00",
+    "evaluation_arms": [
+      "sccl"
+    ],
+    "local_b1_role": "required frozen train-only teacher; not a reported reproduction",
+    "cancelled_stages": [
+      "test_b1",
+      "rank_b1"
+    ],
+    "preserve_legacy_local_baseline_results": true,
+    "training_contract_change": false,
+    "completed_score_qa_at_pause": 2343,
+    "recovery": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/published_reference_scope_20261117"
   }
 }

@@ -11,6 +11,7 @@ from hard_negative_grip.task_file import load_graph_record,load_counterfactual_m
 from hard_negative_grip.official_lists import load_train_relation_order
 from hard_negative_grip.rerank_audit import validate_choices,SCORE_RULE,read_rows,summary
 from run_fb_rerank_campaign import cache_identity
+from llama_campaign_policy import evaluation_arms,literature_scope,result_filename,literature_table_rows
 PYTHON=Path('/home/kieran/miniconda3/envs/guardenv/bin/python')
 RUN=Path('/home/kieran/grip-cu-runs/llama_four_20261111')
 STORAGE=Path('/mnt/e/GRIP-CU/artifacts/llama_four_20261111')
@@ -173,22 +174,41 @@ def ranking(s,work,arm,adapter,predictions,c):
 def cache_identity_llama():
  p=CACHE/'meta-llama--Llama-3.1-8B-Instruct';return dict(path=str(p),config_sha256=sha256(p/'config.json'),weights={x.name:dict(bytes=x.stat().st_size,mtime_ns=x.stat().st_mtime_ns) for x in p.glob('*.safetensors')})
 
-def summarize(s,work):
- samples=base.eval_samples(load_graph_record(Path(s['test'])));normal=base.normalization(RUN/'code_snapshot');metrics=[];direct={}
- for arm in ['b1','sccl']:
-  direct[arm]=audit_predictions(base.jsonl(work/f'evaluation/{arm}/predictions.jsonl'),samples,normal)
-  r=work/'ranking'/arm;cohort=base.jsonl(r/'inputs/cohort.jsonl');rows=read_rows(r/f'models/{arm}/predictions.jsonl',cohort,expected_candidates=s['candidate_count']);m=summary(rows,len(samples));assert m['status']=='completed'
-  metrics.append(dict(dataset=s['dataset'],method=arm,n=len(samples),direct_em_percent=100*sum(x['correct'] for x in direct[arm].values())/len(samples),h1_percent=100*m['h1'],mrr_percent=100*m['mrr'],h3_percent=100*m['h3']))
- paired,pairs=paired_result(direct['sccl'],direct['b1']);dest=EXPORT/s['dataset'];dest.mkdir(parents=True,exist_ok=True)
- write_csv(dest/'metrics.csv',metrics);write_csv(dest/'paired_direct.csv',pairs)
- write_json(dest/'result.json',dict(status='completed',metrics=metrics,sccl_minus_b1=paired,model='meta-llama/Llama-3.1-8B-Instruct',seed=2026,run_dir=str(work),limitations=['one seed; Qwen-selected frozen hyperparameters transferred without independent Llama tuning','WN historical unverified-pair limitations retained where applicable','local task protocol, not strict reproduction of published GRIP numbers']))
- all_metrics=[]
- for p in sorted(EXPORT.glob('*/result.json')):all_metrics.extend(read_json(p)['metrics'])
+def publish_main_table(c):
+ if literature_scope(c):
+  results={p.parent.name:read_json(p) for p in EXPORT.glob('*/sccl_result.json')}
+  all_metrics=literature_table_rows(c['published_reference']['datasets'],results)
+ else:
+  all_metrics=[]
+  for p in sorted(EXPORT.glob('*/result.json')):all_metrics.extend(read_json(p)['metrics'])
  write_csv(EXPORT/'main_table.csv',all_metrics)
  end=chr(92)*2
  lines=['\\begin{tabular}{llrrrr}','\\hline','Dataset & Method & EM & H@1 & MRR & H@3 '+end,'\\hline']
- for m in all_metrics:lines.append(f"{m['dataset'].replace('_',chr(92)+'_')} & {m['method']} & {m['direct_em_percent']:.2f} & {m['h1_percent']:.2f} & {m['mrr_percent']:.2f} & {m['h3_percent']:.2f} "+end)
+ for m in all_metrics:
+  label={'grip_published':'GRIP (paper)','sccl':'SC-CL (ours)','b1':'B1 (local)'}.get(m['method'],m['method'])
+  values=['--' if m[k] is None else f"{m[k]:.2f}" for k in ['direct_em_percent','h1_percent','mrr_percent','h3_percent']]
+  lines.append(m['dataset'].replace('_',chr(92)+'_')+' & '+label+' & '+' & '.join(values)+' '+end)
  (EXPORT/'main_table.tex').write_text('\n'.join(lines+['\\hline','\\end{tabular}'])+'\n')
+
+def summarize(s,work,c=None):
+ c=config() if c is None else c
+ samples=base.eval_samples(load_graph_record(Path(s['test'])));normal=base.normalization(RUN/'code_snapshot');metrics=[];direct={}
+ for arm in evaluation_arms(c):
+  direct[arm]=audit_predictions(base.jsonl(work/f'evaluation/{arm}/predictions.jsonl'),samples,normal)
+  r=work/'ranking'/arm;cohort=base.jsonl(r/'inputs/cohort.jsonl');rows=read_rows(r/f'models/{arm}/predictions.jsonl',cohort,expected_candidates=s['candidate_count']);m=summary(rows,len(samples));assert m['status']=='completed'
+  metrics.append(dict(dataset=s['dataset'],method=arm,n=len(samples),direct_em_percent=100*sum(x['correct'] for x in direct[arm].values())/len(samples),h1_percent=100*m['h1'],mrr_percent=100*m['mrr'],h3_percent=100*m['h3']))
+ dest=EXPORT/s['dataset'];dest.mkdir(parents=True,exist_ok=True)
+ limitations=['one seed; Qwen-selected frozen hyperparameters transferred without independent Llama tuning','WN historical unverified-pair limitations retained where applicable','local task protocol, not strict reproduction of published GRIP numbers']
+ if literature_scope(c):
+  reference=next(v for v in c['published_reference']['datasets'] if v['dataset']==s['dataset'])
+  limitations+=['paper-reported GRIP is an external reference, not a locally matched control; no causal attribution of the numerical gap','WN paper reports five-run average; local result is one seed']
+  write_csv(dest/'metrics_sccl.csv',metrics)
+  write_json(dest/result_filename(c),dict(status='completed',metrics=metrics,comparison_scope=c['comparison_scope'],published_reference=reference,model='meta-llama/Llama-3.1-8B-Instruct',seed=2026,run_dir=str(work),limitations=limitations))
+  publish_main_table(c);return
+ paired,pairs=paired_result(direct['sccl'],direct['b1'])
+ write_csv(dest/'metrics.csv',metrics);write_csv(dest/'paired_direct.csv',pairs)
+ write_json(dest/'result.json',dict(status='completed',metrics=metrics,sccl_minus_b1=paired,model='meta-llama/Llama-3.1-8B-Instruct',seed=2026,run_dir=str(work),limitations=limitations))
+ publish_main_table(c)
 
 
 def main():
@@ -223,10 +243,11 @@ def main():
     build_qa_assets_from_task_texts(payload['qa_samples'],seed=2026,relation_order=load_train_relation_order(Path(s['raw']),relation_text_file=Path(s['relation_text_file']) if s['relation_text_file'] else None),listed_negative_source='structure_counterfactual',counterfactual_manifest=manifest,eligible_question_ids=eligible)
     cli_preflight(s,work,work/'sccl','listed')
     execute(d,'sccl',args_for(s,work,work/'sccl','listed'));retain_and_trim(work/'sccl','listed',s['reference']['stop_after_step'])
-    for arm,adapter in [('b1',work/'b1/b1/adapter'),('sccl',work/'sccl/listed/adapter')]:
+    for arm in evaluation_arms(c):
+     adapter=work/('b1/b1/adapter' if arm=='b1' else 'sccl/listed/adapter')
      ev=[str(PYTHON),str(RUN/'code_snapshot'/base.REL_HNG/'scripts/evaluate_adapter.py'),'--adapter',str(adapter),'--eval_file',s['test'],'--output_dir',str(work/'evaluation'/arm),'--model_name','llama3-8b','--model_cache_dir',str(CACHE),'--gen_max_length',str(s['gen_max_length']),'--progress_every','100','--resume']
      execute(d,'test_'+arm,ev);ranking(s,work,arm,adapter,work/f'evaluation/{arm}/predictions.jsonl',c)
-    summarize(s,work)
+    summarize(s,work,c)
    state(stage='completed',status='completed');write_json(EXPORT/'completion.json',read_json(RUN/'status.json'))
   except BaseException as e:state(stage='campaign',status='failed',error=repr(e));raise
 

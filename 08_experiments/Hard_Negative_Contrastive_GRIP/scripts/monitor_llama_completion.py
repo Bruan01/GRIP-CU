@@ -15,9 +15,9 @@ import statistics
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from llama_campaign_policy import (STAGES, evaluation_arms, literature_scope,
+    result_filename, required_stages)
 
-STAGES = ('preflight_s1', 's1', 'preflight_b1', 'b1', 'score', 'bank',
-          'preflight_listed', 'sccl', 'test_b1', 'rank_b1', 'test_sccl', 'rank_sccl')
 METRICS = ('direct_em_percent', 'h1_percent', 'mrr_percent', 'h3_percent')
 
 
@@ -87,7 +87,20 @@ def estimate(run, plan, status, current):
             if done.exists() and read(done).get('returncode') == 0:
                 continue
             remaining = seconds
-            if status.get('status') == 'running' and status.get('dataset') == spec['dataset'] and status.get('stage') == stage:
+            score_file = Path(spec['score_summary']) if spec.get('score_summary') else None
+            if stage == 'score' and score_file and score_file.is_file():
+                completed = set()
+                with score_file.open() as stream:
+                    for line in stream:
+                        if not line.strip():
+                            continue
+                        try:
+                            completed.add(json.loads(line)['qa_id'])
+                        except json.JSONDecodeError:
+                            if line.endswith('\n'):
+                                raise
+                remaining = max(0, spec['eligible_relation_qa'] - len(completed)) / spec['score_qa_per_second']
+            elif status.get('status') == 'running' and status.get('dataset') == spec['dataset'] and status.get('stage') == stage:
                 if current and current.get('median_step_seconds'):
                     remaining = max(0, spec['steps'][stage] - current['step']) * current['median_step_seconds']
                 else:
@@ -112,13 +125,17 @@ def audit_dataset(storage, export, run, spec):
             errors.append(message)
 
     try:
-        result = read(export / d / 'result.json')
+        result = read(export / d / result_filename(spec))
         check(result.get('status') == 'completed', 'result not completed')
         check(result.get('model') == 'meta-llama/Llama-3.1-8B-Instruct', 'wrong backbone')
         check(result.get('seed') == 2026, 'wrong seed')
         metrics = result['metrics']
-        check(len(metrics) == 2 and {m['method'] for m in metrics} == {'b1', 'sccl'}, 'missing paired arms')
-        for stage in STAGES:
+        arms = evaluation_arms(spec)
+        check(len(metrics) == len(arms) and {m['method'] for m in metrics} == set(arms), 'missing required measured arms')
+        if literature_scope(spec):
+            check(result.get('comparison_scope') == spec['comparison_scope'], 'comparison scope differs')
+            check(result.get('published_reference') == spec['published_reference'], 'paper reference differs')
+        for stage in required_stages(spec):
             marker = read(run / 'stages' / (d + '_' + stage + '.json'))
             check(marker.get('returncode') == 0 and bool(marker.get('argv')), 'failed/missing command ' + stage)
         for arm in ('s1', 'b1', 'sccl'):
@@ -186,11 +203,22 @@ def observe(args, plan):
             with (args.export / 'main_table.csv').open() as f:
                 rows = list(csv.DictReader(f))
             assert len(rows) == 8
-            expected = {(p['dataset'], arm) for p in plan['datasets'] for arm in ('b1', 'sccl')}
+            methods = ('grip_published', 'sccl') if literature_scope(plan) else ('b1', 'sccl')
+            expected = {(p['dataset'], arm) for p in plan['datasets'] for arm in methods}
             assert {(m['dataset'], m['method']) for m in rows} == expected
             for row in rows:
-                source = read(args.export / row['dataset'] / 'result.json')
+                spec = next(p for p in plan['datasets'] if p['dataset'] == row['dataset'])
+                if row['method'] == 'grip_published':
+                    ref = spec['published_reference']
+                    assert row['provenance'] == 'paper_reported'
+                    assert row['source_url'] == ref['source_url'] and row['reference_table'] == str(ref['table'])
+                    assert math.isclose(float(row['direct_em_percent']), ref['direct_em_percent'], abs_tol=1e-8)
+                    assert row['n'] == '' and all(row[k] == '' for k in METRICS[1:])
+                    continue
+                source = read(args.export / row['dataset'] / result_filename(spec))
                 matching = next(m for m in source['metrics'] if m['method'] == row['method'])
+                if literature_scope(plan):
+                    assert row['provenance'] == 'local_measured' and int(row['n']) == matching['n']
                 for key in METRICS:
                     assert math.isclose(float(row[key]), matching[key], abs_tol=1e-8)
             assert (args.export / 'main_table.tex').stat().st_size > 0

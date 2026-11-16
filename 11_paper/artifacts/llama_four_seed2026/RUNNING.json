@@ -1,22 +1,20 @@
 {
-  "at": "2026-11-16T15:39:50.003251+08:00",
-  "status": "resuming_fb_score_after_completed_s1_b1",
-  "pid": 2709261,
+  "at": "2026-11-17T01:27:55.467562+08:00",
+  "status": "resuming_fb_score_sccl_only_with_published_reference",
+  "pid": 2828583,
   "session": "llama_four_20261111",
   "controller_argv": [
     "/home/kieran/miniconda3/envs/guardenv/bin/python",
     "-u",
     "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/scripts/run_llama_four_datasets.py"
   ],
-  "contract_sha256": "9b3a29d86fdc619f3aafecfb2d273edf55f4fbcf95e5b3337900acd60edd7290",
+  "contract_sha256": "0a7271144db52a8f05d49a575a501977c3b8cc61e8c7c00cf1ebc3ec51fedeeb",
+  "comparison_scope": "sccl_with_published_reference",
+  "evaluation_arms": [
+    "sccl"
+  ],
+  "B1_role": "method-required frozen teacher, not independent baseline evaluation",
   "training_complete": false,
   "completed_wn_result_retained": true,
-  "completed_fb_stages": [
-    "s1",
-    "b1"
-  ],
-  "run_dir": "/home/kieran/grip-cu-runs/llama_four_20261111",
-  "maintenance_environment": {
-    "GRIP_CUDA_CACHE_MAINTENANCE": "1"
-  }
+  "run_dir": "/home/kieran/grip-cu-runs/llama_four_20261111"
 }

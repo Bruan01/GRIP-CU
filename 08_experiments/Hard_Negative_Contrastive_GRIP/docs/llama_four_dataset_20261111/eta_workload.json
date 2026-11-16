@@ -20,7 +20,9 @@
     "teacher scoring scales by eligible QA x train relation count; relation text/token lengths can change throughput",
     "direct and ranking evaluation scale WN elapsed time by test count",
     "planning range 0.8x to 1.5x is a heuristic scheduling allowance, not a confidence interval",
-    "no new HPO, seed, precision, model, data or training-budget change; no duration-based cancellation"
+    "no new HPO, seed, precision, model, data or training-budget change; no duration-based cancellation",
+    "user amendment: published GRIP Llama EM reference; only SC-CL is tested/ranked locally; B1 train-only teacher remains required",
+    "active/resumed teacher scoring uses completed unique QA summaries rather than reset worker wall time; FB uses previously measured 0.067 QA/s, other datasets use WN candidate throughput"
   ],
   "datasets": [
     {
@@ -40,17 +42,32 @@
         "score": 2439.186488389969,
         "bank": 30.16710487595992,
         "sccl": 48771.322260738,
-        "test_b1": 3101.699786445999,
         "test_sccl": 3010.30406910897,
-        "rank_b1": 3073.1192995950114,
         "rank_sccl": 2890.419929081982
-      }
+      },
+      "comparison_scope": "sccl_with_published_reference",
+      "published_reference": {
+        "dataset": "wn18rr",
+        "paper_dataset": "WN18RR",
+        "reported_method": "GRIP-llama-8b",
+        "backbone": "Llama3.1-8B",
+        "direct_em_percent": 63.26,
+        "table": 2,
+        "reported_runs": 5,
+        "metric": "knowledge-graph answer accuracy computed by exact match",
+        "provenance": "paper_reported",
+        "source_url": "https://arxiv.org/html/2511.07457v2",
+        "paper_version": "arXiv:2511.07457v2",
+        "protocol_equivalence_verified": false
+      },
+      "score_summary": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/scores/qa_summary.jsonl",
+      "score_qa_per_second": 1.1991041969849046
     },
     {
       "dataset": "fb15k237_2",
       "context_count": 295613,
       "eligible_relation_qa": 3109,
-      "relation_count": 237,
+      "relation_count": 233,
       "expected_test": 10000,
       "steps": {
         "s1": 578,
@@ -63,11 +80,27 @@
         "score": 56042.38322761992,
         "bank": 30.16710487595992,
         "sccl": 12485.458498748929,
-        "test_b1": 9896.936140542435,
         "test_sccl": 9605.309729128814,
-        "rank_b1": 9805.741223978977,
         "rank_sccl": 9222.782160440272
-      }
+      },
+      "comparison_scope": "sccl_with_published_reference",
+      "published_reference": {
+        "dataset": "fb15k237_2",
+        "paper_dataset": "FB15K237",
+        "reported_method": "GRIP-llama-8b",
+        "backbone": "Llama3.1-8B",
+        "direct_em_percent": 77.79,
+        "table": 2,
+        "reported_runs": 1,
+        "metric": "knowledge-graph answer accuracy computed by exact match",
+        "provenance": "paper_reported",
+        "source_url": "https://arxiv.org/html/2511.07457v2",
+        "paper_version": "arXiv:2511.07457v2",
+        "protocol_equivalence_verified": false
+      },
+      "score_summary": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/scores/qa_summary.jsonl",
+      "score_qa_per_second": 0.067,
+      "raw_relation_count": 237
     },
     {
       "dataset": "codexm",
@@ -86,11 +119,26 @@
         "score": 10677.609218930738,
         "bank": 30.16710487595992,
         "sccl": 12485.458498748929,
-        "test_b1": 10204.730854513304,
         "test_sccl": 9904.034861704718,
-        "rank_b1": 10110.699776044723,
         "rank_sccl": 9509.610685629965
-      }
+      },
+      "comparison_scope": "sccl_with_published_reference",
+      "published_reference": {
+        "dataset": "codexm",
+        "paper_dataset": "CoDEx-Medium",
+        "reported_method": "GRIP-llama-8b",
+        "backbone": "Llama3.1-8B",
+        "direct_em_percent": 91.58,
+        "table": 3,
+        "reported_runs": 1,
+        "metric": "knowledge-graph answer accuracy computed by exact match",
+        "provenance": "paper_reported",
+        "source_url": "https://arxiv.org/html/2511.07457v2",
+        "paper_version": "arXiv:2511.07457v2",
+        "protocol_equivalence_verified": false
+      },
+      "score_summary": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/codexm/scores/qa_summary.jsonl",
+      "score_qa_per_second": 0.2586303169967441
     },
     {
       "dataset": "nell23k",
@@ -109,11 +157,29 @@
         "score": 44823.326355294135,
         "bank": 30.16710487595992,
         "sccl": 12485.458498748929,
-        "test_b1": 4892.0555342701255,
         "test_sccl": 4747.904599108372,
-        "rank_b1": 4846.977887012808,
         "rank_sccl": 4558.821221905627
-      }
+      },
+      "comparison_scope": "sccl_with_published_reference",
+      "published_reference": {
+        "dataset": "nell23k",
+        "paper_dataset": "NELL23K",
+        "reported_method": "GRIP-llama-8b",
+        "backbone": "Llama3.1-8B",
+        "direct_em_percent": 77.4,
+        "table": 3,
+        "reported_runs": 1,
+        "metric": "knowledge-graph answer accuracy computed by exact match",
+        "provenance": "paper_reported",
+        "source_url": "https://arxiv.org/html/2511.07457v2",
+        "paper_version": "arXiv:2511.07457v2",
+        "protocol_equivalence_verified": false
+      },
+      "score_summary": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/nell23k/scores/qa_summary.jsonl",
+      "score_qa_per_second": 0.06661689983249469
     }
-  ]
+  ],
+  "comparison_scope": "sccl_with_published_reference",
+  "amendment_at": "2026-11-17T01:27:21.989896+08:00",
+  "estimated_remaining_evaluation_hours_removed": 13.82142817121177
 }

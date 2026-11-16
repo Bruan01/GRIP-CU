@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-16T15:39:50.034408+08:00",
+  "at": "2026-11-17T01:33:11.450358+08:00",
   "session": "llama_completion_20261111",
   "argv": [
     "/home/kieran/miniconda3/envs/guardenv/bin/python",
@@ -16,13 +16,15 @@
     "--interval",
     "60"
   ],
-  "monitor_code_sha256": "f2deafb31f708755c97de60a5639d6818172005988ac00cd515e0039b52949e3",
-  "workload_sha256": "95e99d103c9c80fce16c5f0fd3a1c755d88efd92ec4f14a43eefc1f8d7a17c0f",
-  "training_contract_sha256": "9b3a29d86fdc619f3aafecfb2d273edf55f4fbcf95e5b3337900acd60edd7290",
+  "monitor_code_sha256": "c071ffe7eb62eba9c728ee314b4524ed3e46951d1edc9e42ee0898265a0a36ee",
+  "workload_sha256": "597adcced8175d6d218bb58976269b346b3e05bb87815a529f731fc67097027b",
+  "training_contract_sha256": "0a7271144db52a8f05d49a575a501977c3b8cc61e8c7c00cf1ebc3ec51fedeeb",
   "policy": "observe until four datasets pass completion validation; no automatic restart or training changes; no assistant wakeup mechanism",
   "interval_seconds": 60,
   "history_interval_seconds": 900,
   "output_dir": "/home/kieran/grip-cu-runs/llama_four_20261111",
-  "pid": 2709272,
-  "restart_reason": "exclude resource waiting from completed-compute ETA"
+  "pid": 2832264,
+  "restart_reason": "account for preserved QA score blocks in resumed ETA; no worker restart",
+  "policy_code_sha256": "d97e9feb04bc8efd7f32e2b088b90327cc99d937ca7dc0f0ba7b3401a82d1dcf",
+  "comparison_scope": "sccl_with_published_reference"
 }
