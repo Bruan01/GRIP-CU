@@ -15,3 +15,5 @@
 使用单份meta-llama/Llama-3.1-8B-Instruct底座；各图最终Stage1/教师/SC-CL adapter、原始预测、train分数、bank、配置、代码和SHA保留在运行存储，不重复复制大权重到论文目录。完成阶段只清理已核对最终模型身份的本轮临时检查点，并保留训练历史及清理回执。详见计划目录PLAN.md。
 
 运行根为`/home/kieran/grip-cu-runs/llama_four_20261111`。status.json、completion_monitor.json、eta.json和alerts.jsonl记录进度、告警与滚动排期。独立监控每分钟观察，每15分钟或状态变化保存历史，直到四图SC-CL和文献主表完成核验；它不自动重试，也不能唤醒离线助手。C/E启动门为20/4GiB，最多等待20分钟回升，运行保护1GiB。GPU训练在每优化步后释放空闲缓存并保留显存日志。WSL及宿主须持续运行。
+
+用户2026-11-17授权条件式超参搜索：先完成四图固定配置，未超过文献EM的图才进入验证集选择的有界搜索。最多4组LR/lambda组合、184优化步/图，完整验证集至少+0.2个百分点才做选中模型的一次测试；已见原测试结果的自适应开发标记保留。备用控制器在llama_validation_followup_20261117待机，当前未启动GPU搜索。搜索外存上限6GiB，共享底座/S1/教师/bank，保护原始结果；后续产物另存adaptive_hpo，不覆盖本表。策略、就绪检查及启动记录见计划目录validation_hpo_*.json。

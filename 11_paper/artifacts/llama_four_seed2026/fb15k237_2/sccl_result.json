@@ -1,0 +1,39 @@
+{
+  "status": "completed",
+  "metrics": [
+    {
+      "dataset": "fb15k237_2",
+      "method": "sccl",
+      "n": 10000,
+      "direct_em_percent": 74.42,
+      "h1_percent": 95.22,
+      "mrr_percent": 97.40200000000002,
+      "h3_percent": 99.57000000000001
+    }
+  ],
+  "comparison_scope": "sccl_with_published_reference",
+  "published_reference": {
+    "dataset": "fb15k237_2",
+    "paper_dataset": "FB15K237",
+    "reported_method": "GRIP-llama-8b",
+    "backbone": "Llama3.1-8B",
+    "direct_em_percent": 77.79,
+    "table": 2,
+    "reported_runs": 1,
+    "metric": "knowledge-graph answer accuracy computed by exact match",
+    "provenance": "paper_reported",
+    "source_url": "https://arxiv.org/html/2511.07457v2",
+    "paper_version": "arXiv:2511.07457v2",
+    "protocol_equivalence_verified": false
+  },
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "seed": 2026,
+  "run_dir": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2",
+  "limitations": [
+    "one seed; Qwen-selected frozen hyperparameters transferred without independent Llama tuning",
+    "WN historical unverified-pair limitations retained where applicable",
+    "local task protocol, not strict reproduction of published GRIP numbers",
+    "paper-reported GRIP is an external reference, not a locally matched control; no causal attribution of the numerical gap",
+    "WN paper reports five-run average; local result is one seed"
+  ]
+}
