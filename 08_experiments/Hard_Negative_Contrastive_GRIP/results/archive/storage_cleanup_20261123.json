@@ -1,0 +1,61 @@
+{
+  "format_version": 1,
+  "status": "COMPLETE",
+  "principal": "ubuntu2",
+  "repository_head": "ae4e95f6110c5acd06cff57c705209ec61069590",
+  "started_at_utc": "2026-11-23T08:25:47+00:00",
+  "scope": "Three user approved intermediate checkpoints",
+  "targets": [
+    {
+      "path": "results/runs/codexm_three_configs_seed2026/trainer_s1/checkpoint-460",
+      "allocated_bytes": 2281316352,
+      "files": 15,
+      "status": "deleted",
+      "retained_checkpoint": "results/runs/codexm_three_configs_seed2026/trainer_s1/checkpoint-467",
+      "retained_export": "results/runs/codexm_three_configs_seed2026/s1_adapter",
+      "retained_weights_sha256": "8c96cae6bd800302eaae18fdfa0bf39bb0af3a612360b934b18f628d5f4eef3e",
+      "evaluation": {
+        "test_rows": 10311
+      },
+      "deleted_at_utc": "2026-11-23T08:25:47+00:00"
+    },
+    {
+      "path": "results/runs/paper_nell23k/trainer_s1/checkpoint-150",
+      "allocated_bytes": 2281267200,
+      "files": 15,
+      "status": "deleted",
+      "retained_checkpoint": "results/runs/paper_nell23k/trainer_s1/checkpoint-159",
+      "retained_export": "results/runs/paper_nell23k/s1_adapter",
+      "retained_weights_sha256": "384e8cc566279ea3bc53b369f462eb377142545de94e46bd91f74a2df7746ace",
+      "evaluation": {
+        "test_rows_per_arm": 4944,
+        "evaluated_arms": 3
+      },
+      "deleted_at_utc": "2026-11-23T08:25:47+00:00"
+    },
+    {
+      "path": "results/runs/ccfb/nell23k/seed2028/b1/trainer_b1/checkpoint-110",
+      "allocated_bytes": 2281295872,
+      "files": 15,
+      "status": "deleted",
+      "retained_checkpoint": "results/runs/ccfb/nell23k/seed2028/b1/trainer_b1/checkpoint-117",
+      "retained_export": "results/runs/ccfb/nell23k/seed2028/b1/b1/adapter",
+      "retained_weights_sha256": "f4639116b98e4ff2773e3a3b237cb8fced440b5afe12f8a97e09ac50726111cc",
+      "evaluation": {
+        "b1_validation_rows": 4951
+      },
+      "deleted_at_utc": "2026-11-23T08:25:47+00:00"
+    }
+  ],
+  "filesystem": {
+    "free_bytes_before": 6519869440,
+    "allocated_bytes_targeted": 6843879424,
+    "free_bytes_after": 13363744768
+  },
+  "verification": {
+    "retained_files_checked": 44,
+    "retained_files_verified": true,
+    "tracked_worktree_diff_preserved": true
+  },
+  "finished_at_utc": "2026-11-23T08:25:47+00:00"
+}
