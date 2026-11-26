@@ -1,0 +1,16 @@
+% All values are percent. -- denotes unmeasured. WN is historical/exploratory.
+\begin{tabular}{lllrrrr}
+\toprule
+Backbone & Dataset & Phase & EM & H@1 & MRR & H@3 \\
+\midrule
+Qwen2.5-7B-Instruct & WN18RR & historical\_exploratory & 86.89 & 88.42 & 93.15 & 97.83 \\
+Qwen2.5-7B-Instruct & FB15K237-2 & selected\_local & 89.90 & 94.85 & 97.25 & 99.75 \\
+Qwen2.5-7B-Instruct & CoDEx-M & selected\_local & 96.58 & -- & -- & -- \\
+Qwen2.5-7B-Instruct & NELL23K & selected\_local & 87.80 & 90.33 & 94.53 & 98.73 \\
+Llama-3.1-8B-Instruct & WN18RR & fixed\_transfer & 84.21 & 85.23 & 91.60 & 98.02 \\
+Llama-3.1-8B-Instruct & FB15K237-2 & fixed\_transfer & 74.42 & 95.22 & 97.40 & 99.57 \\
+Llama-3.1-8B-Instruct & CoDEx-M & fixed\_transfer & 94.88 & 95.97 & 97.80 & 99.67 \\
+Llama-3.1-8B-Instruct & NELL23K & fixed\_transfer & 85.88 & 88.10 & 93.41 & 98.93 \\
+Llama-3.1-8B-Instruct & FB15K237-2 & adaptive\_hpo & 77.60 & 88.92 & 93.94 & 99.11 \\
+\bottomrule
+\end{tabular}

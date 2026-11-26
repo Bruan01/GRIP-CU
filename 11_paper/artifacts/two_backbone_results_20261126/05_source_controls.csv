@@ -1,0 +1,13 @@
+﻿backbone,dataset,variant,seed,n,direct_em_percent,h1_percent,mrr_percent,h3_percent,note,source_file,source_pointer
+Qwen2.5-7B-Instruct,WN18RR,full,2026,3134,86.88576898532227,88.41735800893427,93.1465339418435,97.83024888321634,WN为历史11选项条件；频率配额来自Full逐题频率桶；非独立训练频次规则。,11_paper/artifacts/wn18rr_source_controls_seed2026/result.json,metrics
+Qwen2.5-7B-Instruct,WN18RR,random9,2026,3134,74.98404594767071,76.99425654116145,86.74443634079887,96.04339502233567,WN为历史11选项条件；频率配额来自Full逐题频率桶；非独立训练频次规则。,11_paper/artifacts/wn18rr_source_controls_seed2026/result.json,metrics
+Qwen2.5-7B-Instruct,WN18RR,frequency_matched,2026,3134,78.39821314613911,80.3446075303127,88.97169801764572,97.47925973197192,WN为历史11选项条件；频率配额来自Full逐题频率桶；非独立训练频次规则。,11_paper/artifacts/wn18rr_source_controls_seed2026/result.json,metrics
+Qwen2.5-7B-Instruct,NELL23K,full,2026,4943,87.80093060894194,90.32975925551284,94.53137192566685,98.72547036212826,Full配额随机与独立训练频次比例采样是不同对照。,11_paper/artifacts/nell23k_source_controls_seed2026/result.json,metrics
+Qwen2.5-7B-Instruct,NELL23K,random9,2026,4943,87.17378110459235,90.16791422213231,94.42434226371103,98.8266235079911,Full配额随机与独立训练频次比例采样是不同对照。,11_paper/artifacts/nell23k_source_controls_seed2026/result.json,metrics
+Qwen2.5-7B-Instruct,NELL23K,frequency_matched,2026,4943,87.53793242969856,90.63321869310136,94.72977659605209,98.86708476633623,Full配额随机与独立训练频次比例采样是不同对照。,11_paper/artifacts/nell23k_source_controls_seed2026/result.json,metrics
+Qwen2.5-7B-Instruct,FB15K237-2,full,2026,10000,89.9,94.85,97.24994047619045,99.75,Full配额随机与独立训练频次比例采样是不同对照。,11_paper/artifacts/fb_frequency_only_control_seed2026/result.json,metrics
+Qwen2.5-7B-Instruct,FB15K237-2,frequency_matched,2026,10000,89.83,94.72,97.15165079365077,99.66000000000001,Full配额随机与独立训练频次比例采样是不同对照。,11_paper/artifacts/fb_frequency_only_control_seed2026/result.json,metrics
+Qwen2.5-7B-Instruct,FB15K237-2,random9,2026,10000,86.48,93.67999999999999,96.57224206349207,99.56,Full配额随机与独立训练频次比例采样是不同对照。,11_paper/artifacts/fb_frequency_only_control_seed2026/result.json,metrics
+Qwen2.5-7B-Instruct,FB15K237-2,frequency_only,2026,10000,70.57,87.01,92.1324166666666,96.72,Full配额随机与独立训练频次比例采样是不同对照。,11_paper/artifacts/fb_frequency_only_control_seed2026/result.json,metrics
+Qwen2.5-7B-Instruct,FB15K237-2,Profile-only-9,2026,10000,84.89,,,,组件消融，固定Full获选配置；尚无完整重排。,11_paper/artifacts/fb_component_ablation_seed2026/result.json,methods
+Qwen2.5-7B-Instruct,FB15K237-2,Violation-only-9,2026,10000,87.09,,,,组件消融，固定Full获选配置；尚无完整重排。,11_paper/artifacts/fb_component_ablation_seed2026/result.json,methods
