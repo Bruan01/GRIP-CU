@@ -63,7 +63,12 @@
         "component ablations deferred",
         "independent per-method tuning absent"
       ],
-      "falsifier": "SC-CL-9 is not better than frequency-matched random or EM drops beyond the preregistered threshold."
+      "falsifier": "SC-CL-9 is not better than frequency-matched random or EM drops beyond the preregistered threshold.",
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_MAIN_CORE_FB",
@@ -99,7 +104,12 @@
         "single Full-selected configuration",
         "frequency alternative not excluded"
       ],
-      "falsifier": "The effect disappears after adapter and task-format parity checks."
+      "falsifier": "The effect disappears after adapter and task-format parity checks.",
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_MAIN_WN18RR",
@@ -133,7 +143,12 @@
         "55 unverified historical training entity pairs",
         "B1 reproduction discrepancy",
         "Full-selected rather than independently tuned controls"
-      ]
+      ],
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_MAIN_CODEX_M",
@@ -168,7 +183,12 @@
       "falsifier": "No transfer benefit after matched task, adapter, and candidate checks.",
       "evidence_refs": [
         "11_paper/artifacts/codexm_single_seed_test_20261103.json"
-      ]
+      ],
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_CTRL_ATTRIBUTION",
@@ -201,7 +221,12 @@
       "known_gaps": [
         "frequency mediation not excluded",
         "no cross-seed interaction claim"
-      ]
+      ],
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_CTRL_FREQMATCH",
@@ -235,7 +260,12 @@
       "section_id": "experiments",
       "item_id": "SC_CTRL_FREQMATCH",
       "paper_role": "claim-carrying",
-      "takeaway": "Full-induced train-frequency quotas preserve near-Full overall EM; not independent generic frequency algorithm or causal explanation"
+      "takeaway": "Full-induced train-frequency quotas preserve near-Full overall EM; not independent generic frequency algorithm or causal explanation",
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_ABL_FILTER",
@@ -437,7 +467,12 @@
       "known_gaps": [
         "descriptive after overall inspection",
         "single seed and one selected configuration"
-      ]
+      ],
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_FB_MATCHED_RERANK",
@@ -470,7 +505,12 @@
       ],
       "scope": "frozen existing weights; same original ten options; no training; retain prior direct-EM and low-frequency evidence",
       "manuscript_display": "tab:fb-rerank",
-      "manuscript_section": "experiments"
+      "manuscript_section": "experiments",
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_SENS_K",
@@ -509,7 +549,12 @@
       ],
       "recovery_ref": "08_experiments/Hard_Negative_Contrastive_GRIP/docs/fb_rerank_to_k_chain/recovery_20261107.json",
       "manuscript_display": "tab:fb-k-sensitivity",
-      "manuscript_section": "analysis"
+      "manuscript_section": "analysis",
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_CTRL_SOURCES_NELL23K",
@@ -546,7 +591,12 @@
       "reporting_policy": "research-question-based placement; preserve relevant positive/null/negative evidence and all three rows",
       "manuscript_display": "tab:cross-dataset-sources; tab:cross-source-pairs",
       "manuscript_section": "experiments; appendix",
-      "takeaway": "Full minus quota direct +0.262998pp but H@1 -0.303459pp; answer-selection rule changes the direction."
+      "takeaway": "Full minus quota direct +0.262998pp but H@1 -0.303459pp; answer-selection rule changes the direction.",
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_CTRL_SOURCES_WN18RR",
@@ -584,7 +634,12 @@
       "reporting_policy": "research-question-based placement; preserve relevant positive/null/negative evidence and all three rows",
       "manuscript_display": "tab:cross-dataset-sources; tab:cross-source-pairs",
       "manuscript_section": "experiments; appendix",
-      "takeaway": "Full minus quota direct +8.487556pp and H@1 +8.072750pp; exploratory historical-pool conditional evidence, not repaired-B1 main comparison."
+      "takeaway": "Full minus quota direct +8.487556pp and H@1 +8.072750pp; exploratory historical-pool conditional evidence, not repaired-B1 main comparison.",
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_CTRL_FREQONLY_FB",
@@ -636,7 +691,12 @@
         "11_paper/artifacts/fb_frequency_only_control_seed2026/selected_candidates.csv",
         "11_paper/artifacts/fb_frequency_only_control_seed2026/preparation_audit.json"
       ],
-      "takeaway": "Exponent-1 global train-edge-frequency sampling reaches 70.57% direct EM and 87.01% original-list H@1, below Uniform and Full in this seed/config; this tests one rule and does not establish structural causality or invalidate other frequency methods."
+      "takeaway": "Exponent-1 global train-edge-frequency sampling reaches 70.57% direct EM and 87.01% original-list H@1, below Uniform and Full in this seed/config; this tests one rule and does not establish structural causality or invalidate other frequency methods.",
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_DIST_SAMPLING_FOUR_DATASETS",
@@ -684,7 +744,12 @@
         "marginal closeness does not establish performance or mechanism"
       ],
       "takeaway": "Full has lower marginal JSD than corresponding Uniform reference in all four datasets; in FB, exponent-1 frequency-only sampling matches train-edge marginals closely (JS 0.0032 vs Full 0.2715) but has lower direct EM (70.57% vs 89.90%). Descriptive, not causal.",
-      "evidence_status": "completed descriptive seed2026; four dataset panels integrated; the FB panel overlays the independent frequency-proportional bank in marginal CDF, frequency-bin mass, and JS distance"
+      "evidence_status": "completed descriptive seed2026; four dataset panels integrated; the FB panel overlays the independent frequency-proportional bank in marginal CDF, frequency-bin mass, and JS distance",
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     },
     {
       "id": "SC_SAMPLER_SIGNALS_FOUR_DATASETS",
@@ -727,10 +792,33 @@
         "generation-time B1 difficulty is not final-model score or false-negative truth",
         "selection enrichment does not prove a causal performance mechanism"
       ],
-      "takeaway": "Full shifts structure/hardness ranks upward most clearly on NELL/CoDEx/FB; WN shifts weakly and remains close to quota. FB single-signal selection attributes follow their design directions."
+      "takeaway": "Full shifts structure/hardness ranks upward most clearly on NELL/CoDEx/FB; WN shifts weakly and remains close to quota. FB single-signal selection attributes follow their design directions.",
+      "paper_display": {
+        "full_induced_quota_random9": "excluded_from_body_and_appendix",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
     }
   ],
   "execution_roadmap": "11_paper/EXPERIMENT_ROADMAP.md",
   "updated_at": "2026-11-11",
-  "current_writing_scope": "FB independent train-frequency control and its empirical distribution overlay integrated in the manuscript; no new runs or HPO."
+  "current_writing_scope": "FB independent train-frequency control and its empirical distribution overlay integrated in the manuscript; no new runs or HPO.",
+  "manuscript_presentation": {
+    "updated_at": "2026-11-26",
+    "scope": "manuscript body and appendix only",
+    "excluded_comparator": "Qwen2.5-7B Full-induced per-query frequency-bin-quota-matched Random-9",
+    "datasets": [
+      "FB15K237-2",
+      "NELL23K",
+      "WN18RR"
+    ],
+    "evidence_retained": true,
+    "existing_experiment_status_and_results_unchanged": true,
+    "included_frequency_control": "independent global train-edge-proportional sampling, exponent 1; no general rejection of frequency explanations",
+    "figure_views": [
+      "main/figures/sampling_diagnostics_paper_20261126",
+      "main/figures/sampling_distribution_paper_20261126"
+    ],
+    "audit": "artifacts/manuscript_presentation_20261126/validation.json"
+  }
 }

@@ -1,5 +1,15 @@
 # SC-CL experiment matrix
 
+## 当前论文展示状态（2026-11-26）
+
+仅调整展示：Qwen2.5-7B 的FB15K237-2、NELL23K、WN18RR中，Full诱导逐题频率桶配额匹配Random-9不进入正文或附录。已完成实测状态、原始数值、日志、配置和审计均保留；下方历史矩阵行不改写为未运行或删除。
+
+当前展示保留Full、均匀随机、FB两个单信号分支及独立全局训练边频次比例规则。FB来源表为五行、排名表为三行；NELL/WN各展示Full与Uniform。频次切片和宏平均仅筛选原有已测方法，未生成新训练结果。原图另存，论文引用独立展示版。独立频次规则只检验指数1全局PPS，不排除其他频率解释，也不证明结构独立因果收益。
+
+详细展示字段见同名JSON的`manuscript_presentation`与各实验`paper_display`；本次验证和修改清单见`artifacts/manuscript_presentation_20261126/`。以下为保留的实测与计划记录，不能据其历史“已进入正文”字样覆盖上述当前展示状态。
+
+## 历史实测与计划矩阵（保留原记录）
+
 2026-11-11更新`SC_CTRL_FREQONLY_FB`：FB独立train边频次比例无放回采样已完成，seed2026、K9、32/120；直接EM70.57%、同原十选项H@1=87.01%、MRR=92.1324%。该指数1全局频次规则低于Full和Uniform，只支持对该具体规则的结论。结果、逐题配对与构库审计见`artifacts/fb_frequency_only_control_seed2026/`；计划见`../08_experiments/Hard_Negative_Contrastive_GRIP/docs/fb_frequency_only_control/PLAN.md`。`section_id=experiments`、`paper_role=claim-carrying`、`claim_links=[C2]`，已进入主文三张表与附录复现设置。
 
 2026-11-10当前状态：NELL/WN三来源完整结果已写入正文表`tab:cross-dataset-sources`及附录配对表`tab:cross-source-pairs`；WN为历史候选池条件下的单种子探索性证据。

@@ -1,0 +1,20 @@
+{
+  "display_only": true,
+  "excluded_method": "quota_observed",
+  "surface": "paper_main_and_appendix",
+  "source_builder": "11_paper/main/figures/sampling_diagnostics_seed2026/build_figures.py",
+  "wrapper": "11_paper/tools/build_manuscript_presentation_figures_20261126.py",
+  "claim": "Descriptive sampling diagnostics of the displayed, retained methods; no causal attribution.",
+  "render_inspection": "passed; embedded final PDF pages inspected",
+  "exports_sha256": {
+    "diagnostics_fb15k237_2.pdf": "631241abf2df1d040c58703272a57f17bc2d0801fc141fc6af3bb3e783c93be4",
+    "diagnostics_nell23k.pdf": "2a235da9f50e78b8e5a3cd3101246cad91439b45f191900875af0ee2e3d17287",
+    "diagnostics_wn18rr.pdf": "c247e48c3358bd0032d267a5cee4f82616d161046a9a505e122724aac1bbd340",
+    "fig01_selection_distributions.pdf": "18ce3effca07fb0b965f26d208924b5fa8faf8c26c41c851b56e6ad777f88fae",
+    "fig02_joint_selection_lift.pdf": "09fa4436aebd372c6746382e602129ae2aa6965ea32e454bc7373cba3ab45158",
+    "fig03_relation_marginals.pdf": "c83a2c9958dfe962dcab42fca762b1cb3fbfe3ca2d55309d7a4ca43579391fdb",
+    "fig04_fb_component_fingerprints.pdf": "0b94e855e2aeee32e78cc896517d5d46218f16a522b88dec96de9251dfe146b4",
+    "sampling_diagnostics_all.pdf": "9b579686143b26def6d7e659fea874d6b0a959b48558354af4d4aac084778be8"
+  },
+  "review_record": "11_paper/artifacts/manuscript_presentation_20261126/render_review.json"
+}

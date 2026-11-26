@@ -1,0 +1,115 @@
+{
+  "fig01_cumulative_four_datasets": {
+    "svg_editable_text_nodes": 63,
+    "png_pixels": [
+      2161,
+      1724
+    ],
+    "width_mm": 183.0,
+    "height_mm": 146.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "76a5b2b56029f79f1636b2546fa0af161dad045556afc43b5ca67c97618285c8",
+      "pdf": "407ca27152f414be11fe739ab928d3fdd312d1b10ebaa7bdfcc8ba76291238fa",
+      "png": "9292ae718c88df6ecbee19640320c7bc5d5469fe4a8e1d59fcbf5d9b46109576"
+    }
+  },
+  "fig02_distribution_distance": {
+    "svg_editable_text_nodes": 62,
+    "png_pixels": [
+      2161,
+      1570
+    ],
+    "width_mm": 183.0,
+    "height_mm": 133.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "7313178be7c1f5549c575799f9ec4f4d580cc0d74f18d42f26197ea80b151ae7",
+      "pdf": "2e3c8b1c1655e77da7e7ae912d30ade18be3b00f6a6fe509e9b629658dc87dc0",
+      "png": "918b749b77ee19bd28d951d1250b4baa81c7ca0024457b03a1192637c26de01b"
+    }
+  },
+  "distribution_nell23k": {
+    "svg_editable_text_nodes": 98,
+    "png_pixels": [
+      2161,
+      1818
+    ],
+    "width_mm": 183.0,
+    "height_mm": 154.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "77a8d10d79e5ebbbab1b7c2209a073221ca66d36b7dfe59db7fdf6cad07701f6",
+      "pdf": "a7fc443a47031f558198358fb84efca4bbab589e36fdef5ca3611ef3e947ff76",
+      "png": "b193d99d07c2155129959b44e0d3a5a888d12190d31f30d666fcc56db136c68c"
+    }
+  },
+  "distribution_codexm": {
+    "svg_editable_text_nodes": 100,
+    "png_pixels": [
+      2161,
+      1818
+    ],
+    "width_mm": 183.0,
+    "height_mm": 154.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "2db6ae5aced5d01569bbfc8341dccaa2a670ce072575373278d340c42d974b29",
+      "pdf": "2c11d0ae39b0b93eee3dfccd5dd02633147d687ea82165edd83ad50d0a7318b8",
+      "png": "663fc5d621a1bfdcf0497e44ffaf5ea778a0d4c6b1f2d583055b9f4c2e73a6a9"
+    }
+  },
+  "distribution_fb15k237_2": {
+    "svg_editable_text_nodes": 100,
+    "png_pixels": [
+      2161,
+      1818
+    ],
+    "width_mm": 183.0,
+    "height_mm": 154.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "5b858d56483a07ddad024258826d8fcd2e09ebb37dd985977b366527ad809b62",
+      "pdf": "ffdcff7ad526dcf10f425ed67e093793f9357e25bfaad3e26abfc34bb207684e",
+      "png": "51309a9d9d74d2225a984254e1fc8f2af06bc2519e2dbcd6b38b02dd09dda3e2"
+    }
+  },
+  "distribution_wn18rr": {
+    "svg_editable_text_nodes": 105,
+    "png_pixels": [
+      2161,
+      1818
+    ],
+    "width_mm": 183.0,
+    "height_mm": 154.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "ae320410a69ab4cdaa6c5c504111c07c98a08a07309f215e543925da32112431",
+      "pdf": "8596cfb11c2b9b621ce57cb4ffdd4d5b348835cb4fff7dfdfdcced94c72f12a0",
+      "png": "4d870b0ee62c8101cec26045938ae12d7cd9fff7719d4415ec9ad76d7f91e580"
+    }
+  },
+  "scope": "Python-only generation/export from frozen-bank aggregates and the completed frequency-only bank; no new sampling or training",
+  "frequency_only_distribution": {
+    "source": "artifacts/fb_frequency_only_control_seed2026/selected_candidates.csv",
+    "source_sha256": "a14b4c5f65d9338c9d7cbf3cd4759fc13fe460fd60bea2e25f5c222c7ae4ce52",
+    "candidate_slots": 27981,
+    "top_train_frequency_relations": 24,
+    "top_frequency_mass_percent": 53.10031807297809,
+    "full_top_frequency_mass_percent": 11.164718916407562,
+    "js_divergence_bits_to_train_edges": 0.0032153260733597485
+  },
+  "additional_source_sha256": {
+    "artifacts/fb_frequency_only_control_seed2026/selected_candidates.csv": "a14b4c5f65d9338c9d7cbf3cd4759fc13fe460fd60bea2e25f5c222c7ae4ce52"
+  },
+  "combined_pdf_pages": 6,
+  "source_data_sha256": {
+    "conditional_frequency_distribution.csv": "658562e6d03882d66c6201e4c0c9e567dbd4a34a211581e81fa7673160e8d896",
+    "distribution_metrics.csv": "f6c79f21fb9e1ba74b079dfbe44a177916358e54c84172d3bc49a757b2b3eab3",
+    "eligible_question_summary.csv": "5b80678a1c77035bf19745526cc0da51379ef7cd6f83f47ac3d2a5c48757a54f",
+    "frequency_bin_distribution.csv": "93e07331891c61a74dd1024dce1fe0a866cf4fe16dac3d4ae90196ec1948c4b5",
+    "relation_distribution.csv": "db51cd33d0ea46d52a0e04d842610b8c1f97ff0488ba8aa2ea73711ef6be004e"
+  },
+  "render_inspection": "passed; embedded final PDF pages inspected",
+  "review_record": "11_paper/artifacts/manuscript_presentation_20261126/render_review.json"
+}
