@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-26T15:23:18.770333+08:00",
+  "status": "pass",
+  "selected_generation_and_ranking_identity_match_locked_model": true,
+  "all_phases_rows": 9,
+  "fixed_and_adaptive_FB_metrics_separate": true,
+  "floating_point_comparison": "math.isclose; no exact-decimal equality required"
+}

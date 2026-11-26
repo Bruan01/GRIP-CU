@@ -1,0 +1,1097 @@
+{
+  "status": "pass",
+  "audited_at": 1795677432.3586085,
+  "main_datasets": [
+    {
+      "dataset": "wn18rr",
+      "status": "pass",
+      "errors": [],
+      "at": "2026-11-26T07:15:14.555756+00:00"
+    },
+    {
+      "dataset": "fb15k237_2",
+      "status": "pass",
+      "errors": [],
+      "at": "2026-11-26T07:15:20.573559+00:00"
+    },
+    {
+      "dataset": "codexm",
+      "status": "pass",
+      "errors": [],
+      "at": "2026-11-26T07:15:22.553896+00:00"
+    },
+    {
+      "dataset": "nell23k",
+      "status": "pass",
+      "errors": [],
+      "at": "2026-11-26T07:15:24.094502+00:00"
+    }
+  ],
+  "selected_test_em": 0.776,
+  "parent_test_em": 0.7442,
+  "delta_test_em_pp": 3.180000000000005,
+  "selected_rank": {
+    "status": "completed",
+    "n": 10000,
+    "expected": 10000,
+    "h1": 0.8892,
+    "mrr": 0.9393646031746035,
+    "h3": 0.9911,
+    "h10": 1.0
+  },
+  "selected_full_validation": [
+    {
+      "step": 64,
+      "em": 0.7770744225834046
+    },
+    {
+      "step": 120,
+      "em": 0.7360136869118905
+    }
+  ],
+  "parent_full_validation_em": 0.7368120901055033,
+  "selected_step": 64,
+  "selected_trial": 2,
+  "selection_based_on_full_validation": true,
+  "selected_adapter_identity": {
+    "adapter_config.json": "5e121d9c407c3ae585a9147293a186b9bada041ab7f63cba668647031f5dddf1",
+    "adapter_model.safetensors": "285cc7b23835948f6c162c7f290da6c2171ae0c4ae2be1791372353f465ff1bf"
+  },
+  "new_test_jobs": [
+    "fb15k237_2_selected_test.json"
+  ],
+  "total_search_optimizer_steps": 184,
+  "local_parent_vs_selected_counts": {
+    "both_correct": 6472,
+    "rescue": 1288,
+    "regression": 970,
+    "both_wrong": 1270
+  },
+  "adaptive_after_test_exposure": true,
+  "current_hpo_storage_bytes": 1339778148,
+  "storage_limit_bytes": 6442450944,
+  "free_e_bytes": 18067877888,
+  "artifact_inventory": [
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/task.json",
+      "bytes": 205724155,
+      "sha256": "c3f11ab0010153221c371a1366f8651433f4feaf96a7852f3c5dc1d436d934e8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/scores/score_identity.json",
+      "bytes": 2904,
+      "sha256": "08cb9e1a22b09a45598cdca0f08a957e9a2613c4bdcd48949a2678d5bd344e85"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/scores/candidate_scores.jsonl",
+      "bytes": 31129874,
+      "sha256": "d4c981e38d032484bb57c18c0249171064ce6d4d952bed13f2c9c41b2b6cdf12"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/bank/counterfactual_bank.jsonl",
+      "bytes": 12754885,
+      "sha256": "eb9e2276f81c7d7806bde898b64f7e4c707bcdcc6399921a0ac27e553448235a"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/evaluation/sccl/predictions.jsonl",
+      "bytes": 2281038,
+      "sha256": "8bc282a927ac1b86cb6fa43fd3b8905a31e0adc9fd46718f890a01b34bea2199"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/ranking/sccl/models/sccl/predictions.jsonl",
+      "bytes": 5470326,
+      "sha256": "d61044e9ac7fd17dcedbe0a83ec1da8ba25a88afd290063675f22d67bb16c987"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/task.json",
+      "bytes": 72659322,
+      "sha256": "a0bbb19a7272cedbb5a08a4d0c005775920f5b9766c7fe301c858956d96601a4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/scores/score_identity.json",
+      "bytes": 2966,
+      "sha256": "5ffbd8088bfe78b5a066bee74bd991e512b23a7914bfa778c5e88bcd12466bd1"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/scores/candidate_scores.jsonl",
+      "bytes": 654474314,
+      "sha256": "fcc08ce4e73053aa99447ee7c6aa536bd0c47cbc1f31e8ba10ec5603e2d234d1"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/bank/counterfactual_bank.jsonl",
+      "bytes": 15552615,
+      "sha256": "a52d0f81fe509a9b0fdd274a6f228586dc4d0c747e462b0f4c01f624b8ae40cf"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/evaluation/sccl/predictions.jsonl",
+      "bytes": 7889414,
+      "sha256": "bf01fdba0eb06dd7a2d34c5bec72e7507425d12595dedbcbc4ad4cdcd868628a"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/ranking/sccl/models/sccl/predictions.jsonl",
+      "bytes": 18503240,
+      "sha256": "659af3e312927d7be1373297ed4ee3b646d5d4461dcf609e5ed82669a5161edc"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/codexm/task.json",
+      "bytes": 254120810,
+      "sha256": "b9c17cb1dee75d3a1ce8c13a8c403d428a0195711b5b174cf5342dbcfec73a00"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/codexm/scores/score_identity.json",
+      "bytes": 2966,
+      "sha256": "4cbc28075425052386a890cac7bfa86ce3a5bfd4b63824f65ef0a0b843fdeb06"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/codexm/scores/candidate_scores.jsonl",
+      "bytes": 122312879,
+      "sha256": "d65cf8ac6b6b090922fd46a0ded8b185a8e72c63ce8dd2acb67e18a4431255f1"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/codexm/bank/counterfactual_bank.jsonl",
+      "bytes": 12591949,
+      "sha256": "0373b5b2774dbeadf07921d697c5832c30e1e25753e9dc6ddf07142132830958"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/codexm/evaluation/sccl/predictions.jsonl",
+      "bytes": 6241101,
+      "sha256": "234b269dff0977f386c981072d6a31d0f171a9a637ee6f107170f938c6cde13a"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/codexm/ranking/sccl/models/sccl/predictions.jsonl",
+      "bytes": 16042916,
+      "sha256": "cbe0ae7eb0cf95f004c57f9e895faa4e63743fcc88d6f88630d2e75816659272"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/nell23k/task.json",
+      "bytes": 90872610,
+      "sha256": "8b96453e50b69bc6e187567daee325e4a007d09a7f71f336b295cd6376e2cf41"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/nell23k/scores/score_identity.json",
+      "bytes": 2842,
+      "sha256": "ba3db8398efe2adc2299403d702c9b2d66a1041b6fb70376d011abf938471ffc"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/nell23k/scores/candidate_scores.jsonl",
+      "bytes": 474427717,
+      "sha256": "66ded1a3508a623eeb2841038f501048fdd131345f2a906ab7eb053f54339841"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/nell23k/bank/counterfactual_bank.jsonl",
+      "bytes": 15102779,
+      "sha256": "e00852309f6828e7229d11c5072b8f1212529ceae62d8e88e38ff3d0e3d44f8a"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/nell23k/evaluation/sccl/predictions.jsonl",
+      "bytes": 3652447,
+      "sha256": "0c2bdd63ecf538a1c76a0fc4cfd0642c41723729ac73959e55989738edbe904c"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/nell23k/ranking/sccl/models/sccl/predictions.jsonl",
+      "bytes": 9149200,
+      "sha256": "48afcfe7c09178ac8a25b1bbdbd8e2338d8e56e783f1d8569fd83b33036d61b2"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/contract.json",
+      "bytes": 4593,
+      "sha256": "04b9edf64053271c9e8f8efee2675026fba2be4a313e30f448dcb3ab42f43a1b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/final_result.json",
+      "bytes": 2076,
+      "sha256": "293c0cb21deb0392772c7d2070df4af74ae9fd3b5362612965b6de607958bda0"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/promotion_016.json",
+      "bytes": 2675,
+      "sha256": "b97b890332f100f79ec95dfed26bd6df385279ea00402785535365e65ac6785f"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/promotion_032.json",
+      "bytes": 1381,
+      "sha256": "1873b31e71023baf07bc57554315ff673a4d9f9c7d18dba0483f38d0b6431f33"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/promotion_064.json",
+      "bytes": 737,
+      "sha256": "a716bae7543a90927a86022fbf2e6773abc2f9e18cc3143cc8006624ea4a7897"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/promotion_120.json",
+      "bytes": 738,
+      "sha256": "5719f81d01c226a67a4643e4fd79d3d4662ca7e27ec59ef40118d5eda00a9470"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selection.json",
+      "bytes": 1547,
+      "sha256": "60ca571b443e03fa2b562d95f9c7e287a1d587947c11f9639165a2b1742c7f67"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/started.json",
+      "bytes": 31,
+      "sha256": "83efe06566982baa9ae9096a3c7a946db88bab44d682e7460ae0c53112f66bb8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/valid_screen_1000.json",
+      "bytes": 62945777,
+      "sha256": "2bfc21a0279ac7d3b8e8813dfd56edfc3f1512092b9b27691018b08732a17f71"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/valid_screen_1000.manifest.json",
+      "bytes": 10736,
+      "sha256": "21cd10bb6bada1d4c48e1dcd557dc76e090f48e1c1b8f24649bacd9f8f30f5b0"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_064/adapter_config.json",
+      "bytes": 1159,
+      "sha256": "5e121d9c407c3ae585a9147293a186b9bada041ab7f63cba668647031f5dddf1"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_064/adapter_model.safetensors",
+      "bytes": 169894736,
+      "sha256": "285cc7b23835948f6c162c7f290da6c2171ae0c4ae2be1791372353f465ff1bf"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_064/chat_template.jinja",
+      "bytes": 4614,
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_064/README.md",
+      "bytes": 5274,
+      "sha256": "b0a24dfca5b84248c3e77555e42b7ad7b597c9e89b1c433830cc8df7f832bee8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_064/run_metadata.json",
+      "bytes": 1022,
+      "sha256": "ee5464bb758134842af381a58e7403c5d96a2ea6db0a013d378fab3c3720ee64"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_064/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_064/tokenizer_config.json",
+      "bytes": 485,
+      "sha256": "638a3b4938b7b92098c06ab8b7250a91ccd54ea9b9988decfeb6ec2afa90a2f4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_120/adapter_config.json",
+      "bytes": 1159,
+      "sha256": "92902dafaca322c2405a47ff164ae9a8b7e63b8f7819f9743d870d024ca60a19"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_120/adapter_model.safetensors",
+      "bytes": 169894736,
+      "sha256": "5341cd95b21765031a4fe4fcd69a94cbed69be7a0bf088a8550397a7d229f925"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_120/chat_template.jinja",
+      "bytes": 4614,
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_120/README.md",
+      "bytes": 5274,
+      "sha256": "b0a24dfca5b84248c3e77555e42b7ad7b597c9e89b1c433830cc8df7f832bee8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_120/run_metadata.json",
+      "bytes": 1042,
+      "sha256": "c7d538e5063759b977b39c511e30a7d267e139519f5aa7b75a37627c2a43589f"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_120/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_120/tokenizer_config.json",
+      "bytes": 485,
+      "sha256": "638a3b4938b7b92098c06ab8b7250a91ccd54ea9b9988decfeb6ec2afa90a2f4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/full_validation_064/metadata.json",
+      "bytes": 323,
+      "sha256": "06b224b5ac5390da5f35419bd1fca9831e484d96cee311142fff011fa29fb2ec"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/full_validation_064/predictions.jsonl",
+      "bytes": 13746563,
+      "sha256": "9b0381c6db1f902d4f927c55cd29d9c6ffe95a8d9d711c5f0d6de628b77c6487"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/full_validation_064/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "5165282218f6fd6573871ed324060cb14888aba687bd5cc055f0a0ee33bba129"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/full_validation_064/reuse_stats.json",
+      "bytes": 132,
+      "sha256": "a6b6b3c3b0cb29bb92f2924f25ea6609af8018f8cf20cb40c65623f6c2638742"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/full_validation_064/summary.json",
+      "bytes": 565,
+      "sha256": "994e481f846845fdaed38dea6a25a996db09fdd44b3b6d07ab8c8b4c30fdd5b9"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/full_validation_120/metadata.json",
+      "bytes": 323,
+      "sha256": "5e0e035cdec8ea3f285e4dbc899dc21fe4b11e2206a15047cb735787514e7838"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/full_validation_120/predictions.jsonl",
+      "bytes": 13800889,
+      "sha256": "2533350a4be5e6b407951892af0567374b207e7e2c87e3ab029fa6e7b420872b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/full_validation_120/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "dfdafa98cdb9bb65a516854e94bb3b67aa506221b790857e4a9d287f14ee9eab"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/full_validation_120/reuse_stats.json",
+      "bytes": 132,
+      "sha256": "a6b6b3c3b0cb29bb92f2924f25ea6609af8018f8cf20cb40c65623f6c2638742"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/full_validation_120/summary.json",
+      "bytes": 564,
+      "sha256": "36cd8f85e6f0c22a224acda376257f4e92b0fa9866971582d4591c21e925d6fe"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/parent_validation/metadata.json",
+      "bytes": 315,
+      "sha256": "6ba1ac15300d32eadb076d8ce3cf743f9bbfd3726508ee08f2c8ccf475c521b6"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/parent_validation/predictions.jsonl",
+      "bytes": 13849455,
+      "sha256": "95c9d541790d2114ae81f6301ec2654d806ace685a55f6ba33e1c601b250ef83"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/parent_validation/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "51d398e7120bef2c46c7dc615a613f4892326740ad0159b0641b3111b97ddb3a"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/parent_validation/reuse_stats.json",
+      "bytes": 126,
+      "sha256": "9f6abb0a0d5c1c67ef3b4d6b061541fe84a8d51e6751f2bf3d3ad1c01605267e"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/parent_validation/summary.json",
+      "bytes": 556,
+      "sha256": "929363517d29720c06acda07a345c97c89e2146f6445a92a70fd05bcd5c57ba7"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/evaluation/sccl/metadata.json",
+      "bytes": 334,
+      "sha256": "f62a1750f42304269b9e2eccf0c7f9ea47f7c609caf5fad84b81c816067c5b06"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/evaluation/sccl/predictions.jsonl",
+      "bytes": 7837331,
+      "sha256": "9be77a25e432b8e694946ddffb6680c112d1e0f29b458447ad5c4065b5e5ed3a"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/evaluation/sccl/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "3357bc4d8aa0ea8228c136f09be01dd3e38cb7b139216f82374d2be96592f69a"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/evaluation/sccl/reuse_stats.json",
+      "bytes": 126,
+      "sha256": "f235f6bce068f5366cb664136e7d1a135384ff17ad3b5253636df2699f24f3a6"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/evaluation/sccl/summary.json",
+      "bytes": 537,
+      "sha256": "4db622a2f437a82fa11c6b16138ad538b33dda13290e01e735c609b08b9aa793"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/ranking/sccl/contract.json",
+      "bytes": 1525,
+      "sha256": "370c8b017063143dd6bf39c51ae2e18177ab307a0d8575ab966b86d45121795a"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/ranking/sccl/inputs/cohort.jsonl",
+      "bytes": 10535730,
+      "sha256": "012f440dd3ae87b8a53e81fc62a008f112f64b11cb1fe081cdb9eb4c5733b6ce"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/ranking/sccl/models/sccl/heartbeat.json",
+      "bytes": 115,
+      "sha256": "4dce846a8518cb985c510e885c039b8ee263eabd2fc4d7dce46287b25a108ce0"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/ranking/sccl/models/sccl/identity.json",
+      "bytes": 1387,
+      "sha256": "ad86e2cfe4a9e3eec81ffe953b5e5387909fbf627cbee4316d06f140f2d674fb"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/ranking/sccl/models/sccl/pilot.json",
+      "bytes": 437,
+      "sha256": "c865e6c7e0c8fef55d2ef6962c5b3182f4c0ec4fafa816e8c39d65fd426043ea"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/ranking/sccl/models/sccl/predictions.jsonl",
+      "bytes": 18598922,
+      "sha256": "11d53caca399954d2d44ef5b96072bef3a32e595540d260cec11adda15eb2858"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/ranking/sccl/models/sccl/run.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/ranking/sccl/models/sccl/summary.json",
+      "bytes": 256,
+      "sha256": "3a328d7d9578efd45a5280d1bbc5eb47e5d8dd40b41a0a37fc4ee91f2ad2ce3e"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/rung_016.json",
+      "bytes": 594,
+      "sha256": "4ab1d9e31895d16981cd2e3a19b991a49452901f1f4a27535791e2883188df00"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/trainer_state_016.json",
+      "bytes": 11974,
+      "sha256": "36ed4cd85bc24e4a6fc3752006e8a0af6f0e4ede250875d2f20e524546122f6c"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/screen_016/metadata.json",
+      "bytes": 328,
+      "sha256": "9ef3cccdf38f8607c77ef743238d7471d40ddc86f90926fa554a6dce7102df15"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/screen_016/predictions.jsonl",
+      "bytes": 777039,
+      "sha256": "02e13983158a9e9ee7bffbe6d4986fe4c818aa3114c907856dc6fbad546be8b6"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/screen_016/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "3177486afc19a55fc6597a570853f6fe12f54bb794b51e404aac2b284c5fc1ce"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/screen_016/reuse_stats.json",
+      "bytes": 124,
+      "sha256": "4a4d8e0241b6099f304ca76996c1ada64ff73139f674284af24ddb8a6770c087"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/screen_016/summary.json",
+      "bytes": 526,
+      "sha256": "6272ebb154bb49ffcec62a16c1b8a9e3ee45124a4e2ad969d59f6575392fe651"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/budget.json",
+      "bytes": 302,
+      "sha256": "a541bcdb9a7fac7c46b92e6688118d2bfc9e58f97603b7844b44919c516d0a97"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/retained_adapter_identity.json",
+      "bytes": 195,
+      "sha256": "64a7c655dcf7ce654124b63b265f85401bcf8f92af82e843da347575797c4bbc"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/run_config.json",
+      "bytes": 3476,
+      "sha256": "11441ee98a47867e8efb0d0a7e882585ac40f672382e1808ae42f70e684fb677"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/training_history_and_retention.json",
+      "bytes": 14108,
+      "sha256": "e1f84387318735f2074c3f0a595ea3d92f9c950cf034e8c4afcb99fa88ba6a3c"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/listed/adapter/adapter_config.json",
+      "bytes": 1159,
+      "sha256": "f2db4d0e91d19396df0706f355f5405ca2c1454fcbb94d7cbeaac03b51f5a1dd"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/listed/adapter/adapter_model.safetensors",
+      "bytes": 169894736,
+      "sha256": "66906ee1ef12087099593f83ef5b351997657c6324efb0d2a4a7a2afbd322726"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/listed/adapter/chat_template.jinja",
+      "bytes": 4614,
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/listed/adapter/README.md",
+      "bytes": 5274,
+      "sha256": "b0a24dfca5b84248c3e77555e42b7ad7b597c9e89b1c433830cc8df7f832bee8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/listed/adapter/run_metadata.json",
+      "bytes": 905,
+      "sha256": "978cb465db4d9a69462085624f9a7e5c0107894e889db56a1eacf1e766b182bb"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/listed/adapter/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/listed/adapter/tokenizer_config.json",
+      "bytes": 485,
+      "sha256": "638a3b4938b7b92098c06ab8b7250a91ccd54ea9b9988decfeb6ec2afa90a2f4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/trainer_listed/checkpoint-16/adapter_config.json",
+      "bytes": 1159,
+      "sha256": "f2db4d0e91d19396df0706f355f5405ca2c1454fcbb94d7cbeaac03b51f5a1dd"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/trainer_listed/checkpoint-16/chat_template.jinja",
+      "bytes": 4614,
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/trainer_listed/checkpoint-16/README.md",
+      "bytes": 5274,
+      "sha256": "b0a24dfca5b84248c3e77555e42b7ad7b597c9e89b1c433830cc8df7f832bee8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/trainer_listed/checkpoint-16/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/trainer_listed/checkpoint-16/tokenizer_config.json",
+      "bytes": 485,
+      "sha256": "638a3b4938b7b92098c06ab8b7250a91ccd54ea9b9988decfeb6ec2afa90a2f4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/trainer_listed/checkpoint-16/trainer_state.json",
+      "bytes": 11974,
+      "sha256": "36ed4cd85bc24e4a6fc3752006e8a0af6f0e4ede250875d2f20e524546122f6c"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_00/training/trainer_listed/checkpoint-16/training_args.bin",
+      "bytes": 5329,
+      "sha256": "758dad0d5f896c2e50dbbea9bd83fa811286d715a507f22eae24f05c96229f8c"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/rung_016.json",
+      "bytes": 579,
+      "sha256": "2f7cb1a16f8975f5eaa9df262da4108c54f1743855ae02e0933cb9322a90d7b6"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/rung_032.json",
+      "bytes": 579,
+      "sha256": "88d7fdd44414ec7496dca52fd1eca45868204fe0e9e2a1c36da4b0dd97703c01"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/trainer_state_016.json",
+      "bytes": 11468,
+      "sha256": "5080f5af682b6d585b7684a80818a217c8d8eef4ad52c4c2f5f34e01e7812f29"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/trainer_state_032.json",
+      "bytes": 22228,
+      "sha256": "67d8cdbab9cbf90a67567c4d8f7a09158ac09c53bf173202a8fd9a972b5f1e69"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/screen_016/metadata.json",
+      "bytes": 328,
+      "sha256": "8370858829931a2850b259f7397c5a209407950c13006ae67bc5b653b75e05e8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/screen_016/predictions.jsonl",
+      "bytes": 779440,
+      "sha256": "4312b671af1d61a630c723bfbab5ed51ad2b03f50656e1e87811f32b8413ed39"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/screen_016/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "09a018920f3d0fe9a6443c43466dcff053b930343b726d84cc37a7351863aa65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/screen_016/reuse_stats.json",
+      "bytes": 124,
+      "sha256": "4a4d8e0241b6099f304ca76996c1ada64ff73139f674284af24ddb8a6770c087"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/screen_016/summary.json",
+      "bytes": 526,
+      "sha256": "0028394cbec81493a8549fedfefe9fcd4f3a44d814ea76ce7013b66e0e022ed0"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/screen_032/metadata.json",
+      "bytes": 328,
+      "sha256": "8370858829931a2850b259f7397c5a209407950c13006ae67bc5b653b75e05e8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/screen_032/predictions.jsonl",
+      "bytes": 780226,
+      "sha256": "72a90fca6bcf92de4b95db33b2e6860b9e1aa726be7070745b2c0238271944af"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/screen_032/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "04fa0e2ee5a278bc54aff0258beadfe59a88972f80717a10c9881b25b4aeeda7"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/screen_032/reuse_stats.json",
+      "bytes": 124,
+      "sha256": "4a4d8e0241b6099f304ca76996c1ada64ff73139f674284af24ddb8a6770c087"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/screen_032/summary.json",
+      "bytes": 526,
+      "sha256": "99913a4bac8fc7e1fb6f1fb60c3c519e4b050bbd6c14a1014b7f9feaadb5e8a7"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/budget.json",
+      "bytes": 302,
+      "sha256": "6af1d6e646a0bcab060caf3d59780d6daec9801d579ef64cddfb77c1fae96709"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/retained_adapter_identity.json",
+      "bytes": 195,
+      "sha256": "b8ca303dc660b1fccbd082aa5bf8a31979886fd1d8021d9cf221352a1aa74532"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/run_config.json",
+      "bytes": 3576,
+      "sha256": "c8c9d1a84d7d9a79f4bed6792dc66e98f78dce0bb963522b6862ba5c77268854"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/training_history_and_retention.json",
+      "bytes": 25514,
+      "sha256": "837ebfe98475b8b3b10ee33593d6437a2eb588031bbb2f59c1ba3fe762e89198"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/listed/adapter/adapter_config.json",
+      "bytes": 1159,
+      "sha256": "06beea0c34b011dd5a7375e62e2a309985dd3dfd6b6e10dd569fed60fdcfbe08"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/listed/adapter/adapter_model.safetensors",
+      "bytes": 169894736,
+      "sha256": "fe70305170b457e3d042dc57b419129c32d7838aab597b4ce6fcbad6ca670865"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/listed/adapter/chat_template.jinja",
+      "bytes": 4614,
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/listed/adapter/README.md",
+      "bytes": 5274,
+      "sha256": "b0a24dfca5b84248c3e77555e42b7ad7b597c9e89b1c433830cc8df7f832bee8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/listed/adapter/run_metadata.json",
+      "bytes": 1007,
+      "sha256": "af3fc94aa1c68aa4c8facfca1d8af0e1cc35f8f21c56318ca5d7d12c7cd988b0"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/listed/adapter/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/listed/adapter/tokenizer_config.json",
+      "bytes": 485,
+      "sha256": "638a3b4938b7b92098c06ab8b7250a91ccd54ea9b9988decfeb6ec2afa90a2f4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/trainer_listed/checkpoint-32/adapter_config.json",
+      "bytes": 1159,
+      "sha256": "06beea0c34b011dd5a7375e62e2a309985dd3dfd6b6e10dd569fed60fdcfbe08"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/trainer_listed/checkpoint-32/chat_template.jinja",
+      "bytes": 4614,
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/trainer_listed/checkpoint-32/README.md",
+      "bytes": 5274,
+      "sha256": "b0a24dfca5b84248c3e77555e42b7ad7b597c9e89b1c433830cc8df7f832bee8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/trainer_listed/checkpoint-32/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/trainer_listed/checkpoint-32/tokenizer_config.json",
+      "bytes": 485,
+      "sha256": "638a3b4938b7b92098c06ab8b7250a91ccd54ea9b9988decfeb6ec2afa90a2f4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/trainer_listed/checkpoint-32/trainer_state.json",
+      "bytes": 22228,
+      "sha256": "67d8cdbab9cbf90a67567c4d8f7a09158ac09c53bf173202a8fd9a972b5f1e69"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_01/training/trainer_listed/checkpoint-32/training_args.bin",
+      "bytes": 5329,
+      "sha256": "ff76808ff3e20775cdcaabfd110665d4061df9e65a3f96be31349a6585509563"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/rung_016.json",
+      "bytes": 580,
+      "sha256": "5810e7a16a258728099e67d78b817704ddd8675b77cce54f48990ed10b46cc15"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/rung_032.json",
+      "bytes": 580,
+      "sha256": "2560317a924221d0bbdc9a8b158ce04f99bf6b782c15caa523cbc5a96f652eda"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/rung_064.json",
+      "bytes": 580,
+      "sha256": "e8e30bcd4c3492aaa56c12b7ae0868036e7b537fa7c7634f78eff801814e5d00"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/rung_120.json",
+      "bytes": 581,
+      "sha256": "30ac44ac7893c1d945c22ea04a4b7f2491ce51f1d0ab6decc9197b2ab8a8d3af"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/trainer_state_016.json",
+      "bytes": 11848,
+      "sha256": "803c3a3a02ea605779597cc04d244fc230be84e85762ce86b0b722012a768a2e"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/trainer_state_032.json",
+      "bytes": 23029,
+      "sha256": "f0785e4b2870337f5386451ca97d19a364ef6800ea3f2a7bb389ec912ed6f8ed"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/trainer_state_064.json",
+      "bytes": 45484,
+      "sha256": "ca9ff2a3738b29112f6e78133f8f327d86ed0a2574689177184f75a3ef967dd8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/trainer_state_120.json",
+      "bytes": 84798,
+      "sha256": "664317656e04108ae012f4ef8f46af3710e065c30f7dbd81e4258704e4f2555c"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_016/metadata.json",
+      "bytes": 328,
+      "sha256": "6c8870c48918e0e8ae74484c5d5cf7d2ff936f59bfc8e8baf8484bcac9d2b02f"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_016/predictions.jsonl",
+      "bytes": 783671,
+      "sha256": "fe5dbbfcf461374ae5e571c8c4c0fc05d3d284b5a64f2a4b97f095694c4248a4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_016/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "2f5e326742ad1ee871c5d477a292c8defcdb81fcf0615995c02554040723a1d9"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_016/reuse_stats.json",
+      "bytes": 124,
+      "sha256": "4a4d8e0241b6099f304ca76996c1ada64ff73139f674284af24ddb8a6770c087"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_016/summary.json",
+      "bytes": 526,
+      "sha256": "e10aa147222874d06ed159ac1f211094fba3131995a31e23088dc95a5b852b54"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_032/metadata.json",
+      "bytes": 328,
+      "sha256": "6c8870c48918e0e8ae74484c5d5cf7d2ff936f59bfc8e8baf8484bcac9d2b02f"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_032/predictions.jsonl",
+      "bytes": 779368,
+      "sha256": "1226e958110f15e12af4079e3d2054173cb0c0d7136fff0e1554ea0270e4ea92"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_032/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "796cc6d4d9ba70845b907da342c1da74a50b289aa47ff1ab0643e1c3f0d14ca2"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_032/reuse_stats.json",
+      "bytes": 124,
+      "sha256": "4a4d8e0241b6099f304ca76996c1ada64ff73139f674284af24ddb8a6770c087"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_032/summary.json",
+      "bytes": 526,
+      "sha256": "46a826165d7c0ea36851488c7ab9f5cf7ba77467a8065ecc4aa717ccdaefaf8f"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_064/metadata.json",
+      "bytes": 328,
+      "sha256": "6c8870c48918e0e8ae74484c5d5cf7d2ff936f59bfc8e8baf8484bcac9d2b02f"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_064/predictions.jsonl",
+      "bytes": 780977,
+      "sha256": "f09eee6a1c30f26010991c71d659e7b723d906290f9ec7031e696306e8a152d2"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_064/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "5165282218f6fd6573871ed324060cb14888aba687bd5cc055f0a0ee33bba129"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_064/reuse_stats.json",
+      "bytes": 124,
+      "sha256": "4a4d8e0241b6099f304ca76996c1ada64ff73139f674284af24ddb8a6770c087"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_064/summary.json",
+      "bytes": 526,
+      "sha256": "65d872749dc9bde8acdd602ce3d8ff51b4f4b4d52d940bd454f605044a528560"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_120/metadata.json",
+      "bytes": 328,
+      "sha256": "6c8870c48918e0e8ae74484c5d5cf7d2ff936f59bfc8e8baf8484bcac9d2b02f"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_120/predictions.jsonl",
+      "bytes": 783098,
+      "sha256": "6b0c978bcce4289015fee091984e5e7f2e9ec94f218ca7f158c7a9d31f397f7d"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_120/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "dfdafa98cdb9bb65a516854e94bb3b67aa506221b790857e4a9d287f14ee9eab"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_120/reuse_stats.json",
+      "bytes": 124,
+      "sha256": "4a4d8e0241b6099f304ca76996c1ada64ff73139f674284af24ddb8a6770c087"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/screen_120/summary.json",
+      "bytes": 526,
+      "sha256": "81bce9c8ec9d37f536df679b0928963e3e19941aad23b4e7a5c705bcdd89a53c"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/budget.json",
+      "bytes": 303,
+      "sha256": "245ec1ea7af1ad832bf65b69ad36a069ff2c97f01964e25ee3df4a65543080db"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/retained_adapter_identity.json",
+      "bytes": 195,
+      "sha256": "289a3b77df59698ba843eb05889092ccf29d23de1ce5277c6f85305cfbff3c3c"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/run_config.json",
+      "bytes": 3578,
+      "sha256": "293f5dca27056ba00b7258ea91a4b90e9364b5351823c3f0d7c5387803aa3a67"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/training_history_and_retention.json",
+      "bytes": 94424,
+      "sha256": "7f4309dc84b2cb1aac54a1dda46d6cf1d6917181e00ca0cf7340f9476741138d"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/listed/adapter/adapter_config.json",
+      "bytes": 1159,
+      "sha256": "92902dafaca322c2405a47ff164ae9a8b7e63b8f7819f9743d870d024ca60a19"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/listed/adapter/adapter_model.safetensors",
+      "bytes": 169894736,
+      "sha256": "5341cd95b21765031a4fe4fcd69a94cbed69be7a0bf088a8550397a7d229f925"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/listed/adapter/chat_template.jinja",
+      "bytes": 4614,
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/listed/adapter/README.md",
+      "bytes": 5274,
+      "sha256": "b0a24dfca5b84248c3e77555e42b7ad7b597c9e89b1c433830cc8df7f832bee8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/listed/adapter/run_metadata.json",
+      "bytes": 1042,
+      "sha256": "c7d538e5063759b977b39c511e30a7d267e139519f5aa7b75a37627c2a43589f"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/listed/adapter/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/listed/adapter/tokenizer_config.json",
+      "bytes": 485,
+      "sha256": "638a3b4938b7b92098c06ab8b7250a91ccd54ea9b9988decfeb6ec2afa90a2f4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/trainer_listed/checkpoint-120/adapter_config.json",
+      "bytes": 1159,
+      "sha256": "92902dafaca322c2405a47ff164ae9a8b7e63b8f7819f9743d870d024ca60a19"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/trainer_listed/checkpoint-120/chat_template.jinja",
+      "bytes": 4614,
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/trainer_listed/checkpoint-120/README.md",
+      "bytes": 5274,
+      "sha256": "b0a24dfca5b84248c3e77555e42b7ad7b597c9e89b1c433830cc8df7f832bee8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/trainer_listed/checkpoint-120/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/trainer_listed/checkpoint-120/tokenizer_config.json",
+      "bytes": 485,
+      "sha256": "638a3b4938b7b92098c06ab8b7250a91ccd54ea9b9988decfeb6ec2afa90a2f4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/trainer_listed/checkpoint-120/trainer_state.json",
+      "bytes": 84798,
+      "sha256": "664317656e04108ae012f4ef8f46af3710e065c30f7dbd81e4258704e4f2555c"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_02/training/trainer_listed/checkpoint-120/training_args.bin",
+      "bytes": 5329,
+      "sha256": "360c95cf1ecbb18f7936efdae10f0e7b12197f4793c356e665db86d2a3ff41e8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/rung_016.json",
+      "bytes": 563,
+      "sha256": "0246d7dcc52ec66f488040e751f9ad1b83e4d8a127e1aed41b1d3979f6b2668d"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/trainer_state_016.json",
+      "bytes": 11345,
+      "sha256": "9a953a01655a36235fe9986044b746f451ddbaa522084bcc249ef53a3cce70a8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/screen_016/metadata.json",
+      "bytes": 328,
+      "sha256": "cdf010c75fd74a167e51317e1198aecf56a4bf26f3d935b8df9ed41bc8641fa2"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/screen_016/predictions.jsonl",
+      "bytes": 787907,
+      "sha256": "e55bc8bd0742f65bfee41bcb0e621dd779dd3f3acd1a75c3a4836043672cafe1"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/screen_016/reuse_identity.json",
+      "bytes": 3398,
+      "sha256": "3bb756e9ca397b4106d90445c6780081a4c2bae6e43132c3ece04ef52e17ca83"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/screen_016/reuse_stats.json",
+      "bytes": 124,
+      "sha256": "4a4d8e0241b6099f304ca76996c1ada64ff73139f674284af24ddb8a6770c087"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/screen_016/summary.json",
+      "bytes": 522,
+      "sha256": "674c405a27cc5f304c69299526ff2a99107758e9d8acf4f5365ff45d40bda38a"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/budget.json",
+      "bytes": 302,
+      "sha256": "a541bcdb9a7fac7c46b92e6688118d2bfc9e58f97603b7844b44919c516d0a97"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/retained_adapter_identity.json",
+      "bytes": 195,
+      "sha256": "0ccf56320d38923f3c59243c50decdc3b85d2804d9a45745125f37e5df380b90"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/run_config.json",
+      "bytes": 3447,
+      "sha256": "c5b5aec0d4c6321606e610a274ff1f108fead4c4702004f6a5065f955d20303a"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/training_history_and_retention.json",
+      "bytes": 13479,
+      "sha256": "9995a1a34cf0055a7bdff8f8dc2e0f1116a3fced1e5e12ce7843bcef64ee445e"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/listed/adapter/adapter_config.json",
+      "bytes": 1159,
+      "sha256": "06beea0c34b011dd5a7375e62e2a309985dd3dfd6b6e10dd569fed60fdcfbe08"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/listed/adapter/adapter_model.safetensors",
+      "bytes": 169894736,
+      "sha256": "d0c686c01607fdcb84d447c6cb40fad401285e36f1084454c0108c4954be2846"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/listed/adapter/chat_template.jinja",
+      "bytes": 4614,
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/listed/adapter/README.md",
+      "bytes": 5274,
+      "sha256": "b0a24dfca5b84248c3e77555e42b7ad7b597c9e89b1c433830cc8df7f832bee8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/listed/adapter/run_metadata.json",
+      "bytes": 876,
+      "sha256": "77507c742fd3c86cfc78fbd0125b833695f3fdcb549018adb7131df0cede7df1"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/listed/adapter/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/listed/adapter/tokenizer_config.json",
+      "bytes": 485,
+      "sha256": "638a3b4938b7b92098c06ab8b7250a91ccd54ea9b9988decfeb6ec2afa90a2f4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/trainer_listed/checkpoint-16/adapter_config.json",
+      "bytes": 1159,
+      "sha256": "06beea0c34b011dd5a7375e62e2a309985dd3dfd6b6e10dd569fed60fdcfbe08"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/trainer_listed/checkpoint-16/chat_template.jinja",
+      "bytes": 4614,
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/trainer_listed/checkpoint-16/README.md",
+      "bytes": 5274,
+      "sha256": "b0a24dfca5b84248c3e77555e42b7ad7b597c9e89b1c433830cc8df7f832bee8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/trainer_listed/checkpoint-16/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/trainer_listed/checkpoint-16/tokenizer_config.json",
+      "bytes": 485,
+      "sha256": "638a3b4938b7b92098c06ab8b7250a91ccd54ea9b9988decfeb6ec2afa90a2f4"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/trainer_listed/checkpoint-16/trainer_state.json",
+      "bytes": 11345,
+      "sha256": "9a953a01655a36235fe9986044b746f451ddbaa522084bcc249ef53a3cce70a8"
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/trial_03/training/trainer_listed/checkpoint-16/training_args.bin",
+      "bytes": 5329,
+      "sha256": "e3cbf1f8a0a33ca817c1c3392cebd06af9671ee26eedf12a98d13735d18e609f"
+    }
+  ],
+  "limitation": "current retained bytes, not a measured peak; published references are cross-implementation; no paired inference against paper"
+}

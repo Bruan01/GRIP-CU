@@ -1,0 +1,50 @@
+{
+  "dataset": "fb15k237_2",
+  "status": "completed",
+  "selected_test_em": 0.776,
+  "selected_h1": 0.8892,
+  "selected_mrr": 0.9393646031746035,
+  "selected_h3": 0.9911,
+  "parent_main_result": "/mnt/c/users/administrator/desktop/实验/grip-cu/11_paper/artifacts/llama_four_seed2026/fb15k237_2/sccl_result.json",
+  "selection": {
+    "step": 64,
+    "trial": 2,
+    "adapter": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_064",
+    "adapter_sha256": {
+      "adapter_config.json": "5e121d9c407c3ae585a9147293a186b9bada041ab7f63cba668647031f5dddf1",
+      "adapter_model.safetensors": "285cc7b23835948f6c162c7f290da6c2171ae0c4ae2be1791372353f465ff1bf"
+    },
+    "full_validation_em": 0.7770744225834046,
+    "dataset": "fb15k237_2",
+    "parent_full_validation_em": 0.7368120901055033,
+    "validation_gate_passed": true,
+    "candidates": [
+      {
+        "step": 64,
+        "trial": 2,
+        "adapter": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_064",
+        "adapter_sha256": {
+          "adapter_config.json": "5e121d9c407c3ae585a9147293a186b9bada041ab7f63cba668647031f5dddf1",
+          "adapter_model.safetensors": "285cc7b23835948f6c162c7f290da6c2171ae0c4ae2be1791372353f465ff1bf"
+        },
+        "full_validation_em": 0.7770744225834046
+      },
+      {
+        "step": 120,
+        "trial": 2,
+        "adapter": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/finalist_120",
+        "adapter_sha256": {
+          "adapter_config.json": "92902dafaca322c2405a47ff164ae9a8b7e63b8f7819f9743d870d024ca60a19",
+          "adapter_model.safetensors": "5341cd95b21765031a4fe4fcd69a94cbed69be7a0bf088a8550397a7d229f925"
+        },
+        "full_validation_em": 0.7360136869118905
+      }
+    ],
+    "selection_metric": "full validation free-generation EM",
+    "test_available_to_selector": false,
+    "adaptive_after_test_exposure": true
+  },
+  "adaptive_after_test_exposure": true,
+  "test_used_for_hyperparameter_selection": false,
+  "no_reopen_after_test": true
+}

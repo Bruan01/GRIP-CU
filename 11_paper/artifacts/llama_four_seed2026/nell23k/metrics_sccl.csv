@@ -1,0 +1,2 @@
+dataset,method,n,direct_em_percent,h1_percent,mrr_percent,h3_percent
+nell23k,sccl,4943,85.87902083754805,88.10439004653044,93.41095633074191,98.92777665385394

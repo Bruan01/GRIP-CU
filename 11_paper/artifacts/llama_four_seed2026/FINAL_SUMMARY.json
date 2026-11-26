@@ -1,0 +1,71 @@
+{
+  "status": "completed_and_audited",
+  "finalized_at": "2026-11-26T15:21:10.156052+08:00",
+  "main_completed_at": "2026-11-20T06:03:04.722273+08:00",
+  "followup_completed_at": "2026-11-21T23:46:15.352031+08:00",
+  "main_metrics": [
+    {
+      "dataset": "wn18rr",
+      "method": "sccl",
+      "n": 3134,
+      "direct_em_percent": 84.20548819400128,
+      "h1_percent": 85.22654754307594,
+      "mrr_percent": 91.60067375367309,
+      "h3_percent": 98.02169751116784
+    },
+    {
+      "dataset": "fb15k237_2",
+      "method": "sccl",
+      "n": 10000,
+      "direct_em_percent": 74.42,
+      "h1_percent": 95.22,
+      "mrr_percent": 97.40200000000002,
+      "h3_percent": 99.57000000000001
+    },
+    {
+      "dataset": "codexm",
+      "method": "sccl",
+      "n": 10311,
+      "direct_em_percent": 94.87925516438754,
+      "h1_percent": 95.96547376588109,
+      "mrr_percent": 97.80456378070576,
+      "h3_percent": 99.67025506740374
+    },
+    {
+      "dataset": "nell23k",
+      "method": "sccl",
+      "n": 4943,
+      "direct_em_percent": 85.87902083754805,
+      "h1_percent": 88.10439004653044,
+      "mrr_percent": 93.41095633074191,
+      "h3_percent": 98.92777665385394
+    }
+  ],
+  "adaptive_fb_metrics": {
+    "dataset": "fb15k237_2",
+    "phase": "adaptive_validation_selected",
+    "method": "SC-CL",
+    "provenance": "local_measured",
+    "n": 10000,
+    "direct_em_percent": 77.60000000000001,
+    "h1_percent": 88.92,
+    "mrr_percent": 93.93646031746034,
+    "h3_percent": 99.11,
+    "published_reference_em_percent": 77.79,
+    "delta_vs_published_pp": -0.18999999999999773,
+    "selection_basis": "full validation EM; trial02 step64",
+    "adaptive_after_test_exposure": true,
+    "source": "/mnt/c/users/administrator/desktop/实验/grip-cu/11_paper/artifacts/llama_four_seed2026/adaptive_hpo/fb15k237_2/result.json"
+  },
+  "main_reference_greater_count": 3,
+  "FB_EM_improvement_pp": 3.180000000000005,
+  "FB_H1_change_pp": -6.299999999999997,
+  "current_hpo_retained_gib": 1.2477656342089176,
+  "free_e_gib": 16.827022552490234,
+  "new_training_started_during_audit": false,
+  "all_results_preserved": true,
+  "all_metrics_recomputed_from_predictions": true,
+  "source_comparability": "cross-implementation paper reference, not fully matched causal comparison",
+  "search_scope": "bounded adaptive development after initial test exposure; selected once on validation; no reopen after selected test",
+  "next_action": "write/report using phase-separated results; no additional GPU jobs authorized by this closeout"
+}

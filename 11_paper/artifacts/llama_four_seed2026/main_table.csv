@@ -4,4 +4,6 @@ wn18rr,sccl,local_measured,3134,84.20548819400128,85.22654754307594,91.600673753
 fb15k237_2,grip_published,paper_reported,,77.79,,,,https://arxiv.org/html/2511.07457v2,2,sccl_with_published_reference
 fb15k237_2,sccl,local_measured,10000,74.42,95.22,97.40200000000002,99.57000000000001,,,sccl_with_published_reference
 codexm,grip_published,paper_reported,,91.58,,,,https://arxiv.org/html/2511.07457v2,3,sccl_with_published_reference
+codexm,sccl,local_measured,10311,94.87925516438754,95.96547376588109,97.80456378070576,99.67025506740374,,,sccl_with_published_reference
 nell23k,grip_published,paper_reported,,77.4,,,,https://arxiv.org/html/2511.07457v2,3,sccl_with_published_reference
+nell23k,sccl,local_measured,4943,85.87902083754805,88.10439004653044,93.41095633074191,98.92777665385394,,,sccl_with_published_reference

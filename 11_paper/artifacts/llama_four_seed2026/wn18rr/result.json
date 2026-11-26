@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "metrics": [
+    {
+      "dataset": "wn18rr",
+      "method": "b1",
+      "n": 3134,
+      "direct_em_percent": 80.18506700701978,
+      "h1_percent": 80.82322910019145,
+      "mrr_percent": 88.35706297177268,
+      "h3_percent": 95.66049776643267
+    },
+    {
+      "dataset": "wn18rr",
+      "method": "sccl",
+      "n": 3134,
+      "direct_em_percent": 84.20548819400128,
+      "h1_percent": 85.22654754307594,
+      "mrr_percent": 91.60067375367309,
+      "h3_percent": 98.02169751116784
+    }
+  ],
+  "sccl_minus_b1": {
+    "n": 3134,
+    "sccl_correct": 2639,
+    "random9_correct": 2513,
+    "sccl_em": 0.8420548819400128,
+    "random9_em": 0.8018506700701978,
+    "delta_sccl_minus_random9_pp": 4.020421186981493,
+    "net_correct": 126,
+    "paired_counts": {
+      "both_correct": 2214,
+      "rescue": 425,
+      "regression": 299,
+      "both_wrong": 196
+    }
+  },
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "seed": 2026,
+  "run_dir": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr",
+  "limitations": [
+    "one seed; Qwen-selected frozen hyperparameters transferred without independent Llama tuning",
+    "WN historical unverified-pair limitations retained where applicable",
+    "local task protocol, not strict reproduction of published GRIP numbers"
+  ]
+}
