@@ -1,26 +1,27 @@
 # Section plan：SC-CL
 
-更新日期：2026-11-26。仅修订论文展示；方法和实测记录不变。当前为单种子中期稿，不代表投稿就绪。
+更新日期：2026-11-10。当前稿为已有证据的中期整合，不代表投稿就绪。
 
 | 章节 | 论证职责 | 当前证据与展示 |
 |---|---|---|
-| Abstract / Introduction | 提出关系判别扩展，区分系统结果与机制归因 | 三主图直接EM；FB Full/Uniform/单信号及独立频次规则；保留频率未排除限制 |
-| Method | 如实定义画像、B1违例、混合采样与固定bank | 公式、参数、伪代码不变，仅更新后续实验指向句 |
-| Experiments: configurations | 展示验证选定配置相对本地B1 | tab:latest-direct不变；不隔离调参与候选目标贡献 |
-| Experiments: controls | 比较固定Full配置下的来源 | tab:fb-controls五行；保留Profile低于Uniform负结果 |
-| Experiments: ranking | 区分生成和原选项内排序 | tab:fb-rerank为Full、Uniform、独立频次比例三行 |
-| Experiments: cross-dataset | 比较NELL/WN的Full--Uniform | tab:cross-dataset-sources四行；WN仅历史候选池探索性 |
-| Appendix: cross-source pairs | 保留Full--Uniform逐题变化 | 两行；WN55实体对/B1差异、NELL早期检查点缺失 |
-| Analysis: transitions | 同时报纠错、退化及净差 | Full对Uniform/单信号/独立频次、Uniform对独立频次 |
-| Analysis: frequency slices | 检查目标频次层级 | Full与Uniform低/中/高频净10/85/247；不外推长尾或因果收益 |
-| Analysis: sampling | 描述冻结库实际选择行为 | 原CSV导出独立paper_20261126图版，区分解析与实测Uniform |
-| Analysis: K | 检验更多负例是否单调改善排序 | K3/9/15不变，同十测试选项、非等FLOPs |
-| Discussion / Conclusion | 依据剩余证据界定结论 | 指数1频次规则不代表其他频率解释；独立结构因果收益与跨种子稳定性未建立 |
-| Appendix: reproducibility | 区分历史与当前参数 | 主设置不变；宏平均保留四方法，不伪造独立频次分层 |
-| Appendix: historical | 保留旧NELL模型与成本 | 历史身份、前200题范围、旧版负结果不改 |
+| Abstract / Introduction | 提出可追溯候选学习问题，区分设计与独有机制收益 | 三数据集当前直接解码；FBFull89.90/Uniform86.48/Full配额匹配89.83；明确机制边界 |
+| Method | 如实定义训练图画像、B1违例、混合采样与固定bank | 五维均log1p；度对不同头/尾实体取均值；相似度分母1+两特征绝对值；不改变算法 |
+| Experiments: configurations | 展示当前验证选定配置相对本地B1的表现 | 表tab:latest-direct；与候选损失/采样纯效应分开 |
+| Experiments: controls | 识别固定Full配置下的候选来源差异 | 表tab:fb-controls；保留Profile负结果及频率控制近零差异 |
+| Experiments: matched ranking | 检验频率配额近零差是否仅来自解码方式 | tab:fb-rerank；Full/配额/Uniform H@1=94.85/94.72/93.68；Full−配额净13题 |
+| Experiments: cross-dataset sources | 比较NELL与WN候选来源、解释FB观察的外推范围 | tab:cross-dataset-sources；NELL方向反转，WN历史池条件正差；WN保持探索性 |
+| Appendix: cross-source pairs | 完整报告两图三来源配对及核验限制 | tab:cross-source-pairs；WN11选项、55条未核实实体对、B1差异；NELL检查点例外 |
+| Analysis: transitions | 展示纠错、退化及净变化 | 表tab:fb-paired；Full与配额匹配348/341，689题不同 |
+| Analysis: frequency slices | 检查是否存在低频补偿性收益 | 表tab:fb-frequency-slices；train边界215/689；净−17/+1/+23，未显示低频优势 |
+| Analysis: sampling distributions (prepared) | 比较原始关系边质量与实际负库，区分边缘与条件变化 | 六图与插入片段已导出；四图JS/TV及QA计数核验完成；未自动增加正文篇幅 |
+| Analysis: K sensitivity | 检验更多训练负例是否单调改善排序 | tab:fb-k-sensitivity；K3/9/15同十选项；非等FLOPs、不重新选K |
+| Discussion / Conclusion | 把机制解释限定在证据允许范围 | 频率替代解释未排除，配额来源Full且非独立通用频率方法；不宣称统计等效/因果/跨seed稳定 |
+| Appendix: reproducibility | 区分历史与当前参数，完整报告关系等权指标 | FB32/120、实际loss温度权重；表tab:fb-macro；所有层级和方法 |
+| Appendix: historical ranking | 保留独立模型的NELL重排、旧直接解码与成本 | tab:nell-results/tab:direct-decode/tab:cost，明确旧模型身份；WN与历史FB i0亦单列 |
 
-论文展示排除Full诱导逐题频率桶配额Random-9的正文/附录结果、曲线、协议和解释。该实验仍为已完成实测，原结果、日志与审计不删除；矩阵只追加展示状态。原图及旧稿PDF保留内部，不是当前论文输入。
+证据状态：主文的配置、来源、重排、跨图比较、逐题、频率分层与K敏感性显示中，逐题与频率分层复用同一五模型测试结果，不作独立重复计数。NELL/WN来源控制和当前模型完整原选项重排均已完成并写入；CoDEx来源控制与当前模型完整重排、多种子及完整开放世界风险审计仍未完成。结果陈述不等于稿件已达到投稿证据门。
 
-叙事顺序：关系判别扩展与可审计候选 → 当前配置结果 → 来源与独立频次控制 → Full--Uniform跨图与分层 → K与采样诊断 → 单种子和归因限制。
+叙事顺序：候选可追溯构造 → 当前配置表现 → 更严格的FB候选替换控制 → FB频率配额近零差与低频负结果 → NELL/WN跨图及协议差异 → 条件性解释和适用范围。
 
-仍缺：CoDEx-M主模型完整重排与Uniform控制、严格优化配置对齐的generation-only控制、等预算选模、多种子、WN核验/B1复现解释和持出正例重叠审计。本次不启动这些实验；复用结果不计作重复训练。
+
+正式稿新增analysis.tex；训练频率分层与K敏感性分设两小节，各保留主文显示。三来源排序与K分析均为单seed，不能将复用K9计作重复实验。

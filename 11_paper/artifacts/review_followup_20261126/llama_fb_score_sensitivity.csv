@@ -1,0 +1,9 @@
+﻿model,policy,n,h1_percent,mrr_percent,h3_percent,clipping_rows,top_tie_rows,scope
+llama_FB_fixed,original_mean_clip20,10000,95.22,97.40200000000002,99.57000000000001,0,7,CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference
+llama_FB_fixed,mean_unclipped,10000,95.22,97.40200000000002,99.57000000000001,0,7,CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference
+llama_FB_fixed,sum_unclipped,10000,95.3,97.42208333333332,99.58,0,7,CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference
+llama_FB_fixed,mean_reverse_ties,10000,95.26,97.41866666666667,99.57000000000001,0,7,CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference
+llama_FB_adaptive,original_mean_clip20,10000,88.92,93.93646031746032,99.11,0,5,CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference
+llama_FB_adaptive,mean_unclipped,10000,88.92,93.93646031746032,99.11,0,5,CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference
+llama_FB_adaptive,sum_unclipped,10000,89.21,94.1194126984127,99.2,0,5,CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference
+llama_FB_adaptive,mean_reverse_ties,10000,88.96,93.96396031746032,99.11,0,5,CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference

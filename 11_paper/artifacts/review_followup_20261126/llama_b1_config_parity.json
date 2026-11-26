@@ -1,0 +1,45 @@
+{
+  "status": "completed",
+  "comparisons": [
+    {
+      "dataset": "fb15k237_2",
+      "differences": [
+        {
+          "field": "lambda_candidate",
+          "B1": 0.0,
+          "SC_CL_fixed": 0.11229873660012951
+        }
+      ],
+      "same_recorded_inputs_and_Stage1": true,
+      "same_recorded_optimization_except_loss": true,
+      "scope": "fixed transfer SC-CL only; adaptive FB64 is different budget"
+    },
+    {
+      "dataset": "codexm",
+      "differences": [
+        {
+          "field": "lambda_candidate",
+          "B1": 0.0,
+          "SC_CL_fixed": 0.11229873660012951
+        }
+      ],
+      "same_recorded_inputs_and_Stage1": true,
+      "same_recorded_optimization_except_loss": true,
+      "scope": "fixed transfer SC-CL only; adaptive FB64 is different budget"
+    },
+    {
+      "dataset": "nell23k",
+      "differences": [
+        {
+          "field": "lambda_candidate",
+          "B1": 0.0,
+          "SC_CL_fixed": 0.11229873660012951
+        }
+      ],
+      "same_recorded_inputs_and_Stage1": true,
+      "same_recorded_optimization_except_loss": true,
+      "scope": "fixed transfer SC-CL only; adaptive FB64 is different budget"
+    }
+  ],
+  "not_an_equal_FLOPs_claim": true
+}

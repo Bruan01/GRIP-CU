@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\caption{固定模型下Full减逐题频率桶配额匹配随机的配对差值及95\%区间，单位为百分点。按题目进行10,000次配对bootstrap，随机种子2026；不覆盖训练种子方差及图内依赖，不是等效检验。WN保留历史候选池与核验限制。}
+\label{tab:quota-paired-uncertainty}
+\centering\small
+\begin{tabular}{llrr}
+\toprule
+数据集 & 指标 & Full减配额 & 95\%区间 \\
+\midrule
+FB15K237-2 & 直接EM & +0.07 & [-0.46, +0.59] \\
+FB15K237-2 & H@1 & +0.13 & [-0.22, +0.49] \\
+NELL23K & 直接EM & +0.26 & [-0.14, +0.67] \\
+NELL23K & H@1 & -0.30 & [-0.67, +0.06] \\
+WN18RR & 直接EM & +8.49 & [+7.12, +9.86] \\
+WN18RR & H@1 & +8.07 & [+6.70, +9.41] \\
+\bottomrule
+\end{tabular}
+\end{table}

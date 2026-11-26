@@ -1,0 +1,14 @@
+{
+  "pid": 1440669,
+  "program": "/home/kieran/grip-cu-runs/sccl_review_followup_20261126/controller_v2.py",
+  "controller_sha256": "ebff51e1945113021d339fa813464183332ba6f0df495ff69c6ecd95d01c837e",
+  "worker_pid_unchanged": 1417742,
+  "reason": "missing training-stage name repaired before training; stage completion recorded only after validation",
+  "previous_controller": {
+    "pid": 1417663,
+    "program": "/home/kieran/grip-cu-runs/sccl_review_followup_20261126/controller.py",
+    "repository": "/mnt/c/users/administrator/desktop/实验/grip-cu",
+    "started_unix": 1795708705.9074142,
+    "controller_sha256": "ea29e2d357340a6b19e8b21da59e95df2bdf683d31ea06074d8be29e355b0318"
+  }
+}

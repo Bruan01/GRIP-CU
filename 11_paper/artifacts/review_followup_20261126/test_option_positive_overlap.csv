@@ -1,0 +1,5 @@
+﻿dataset,n,unresolved_pair_rows,resolved_but_gold_not_confirmed,rows_with_other_known_positive,clean_known_label_rows,note
+fb15k237_2,10000,13,0,8,9979,absence of known overlaps is not proof of negative truth; mapped-label audit
+nell23k,4943,0,0,11,4932,absence of known overlaps is not proof of negative truth; mapped-label audit
+wn18rr,3134,0,0,8,3126,absence of known overlaps is not proof of negative truth; mapped-label audit
+codexm,10311,0,0,6,10305,absence of known overlaps is not proof of negative truth; mapped-label audit

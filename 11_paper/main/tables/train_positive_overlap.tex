@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\caption{训练负候选的已知正例重叠诊断。按既有映射关系文本与实体描述核对；未核验槽位不计作通过。持出信息只用于本次审计，不改变训练候选。}
+\label{tab:train-positive-overlap}
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+数据集 & 候选来源 & 已核验槽位 & 未核验槽位 & 训练正例命中 & 持出正例命中 \\
+\midrule
+FB15K237-2 & Full & 27981 & 0 & 0 & 0 \\
+FB15K237-2 & Uniform & 27981 & 0 & 0 & 0 \\
+FB15K237-2 & 配额随机 & 27981 & 0 & 0 & 0 \\
+FB15K237-2 & 全局频次比例 & 27981 & 0 & 0 & 0 \\
+NELL23K & Full & 26766 & 0 & 0 & 11 \\
+NELL23K & Uniform & 26766 & 0 & 0 & 1 \\
+NELL23K & 配额随机 & 26766 & 0 & 0 & 6 \\
+WN18RR & Full & 23886 & 495 & 0 & 2 \\
+WN18RR & Uniform & 23886 & 495 & 0 & 2 \\
+WN18RR & 配额随机 & 23886 & 495 & 0 & 2 \\
+CoDEx-M & Full & 24435 & 0 & 0 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}

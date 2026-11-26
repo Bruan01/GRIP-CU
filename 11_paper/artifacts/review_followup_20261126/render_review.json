@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "PDF_sha256": "1c23ed11fa316fe2b33e382b9b4d06b73164b08c04f35329ce4b221294c0bffa",
+  "pages": 23,
+  "contact_sheets": [
+    "review_01_04.png",
+    "review_05_08.png",
+    "review_09_12.png",
+    "review_13_16.png",
+    "review_17_20.png",
+    "review_21_23.png"
+  ],
+  "preview_directory": "/tmp/sccl_review_restore_20261127",
+  "findings": "Text, tables and captions fit page boundaries. Strong comparator and negative findings visible. No undefined references, overfull boxes or missing glyphs in build checks. Font fallback/one underfull-vbox warnings remain; no visible clipping.",
+  "scope": "Visual inspection verifies presentation, not truth of unseen GPU experiments."
+}

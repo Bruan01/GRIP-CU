@@ -1,5 +1,9 @@
 # Evidence ledger：SC-CL
 
+2026-11-27补证已完成：配对bootstrap/精确McNemar及Holm、Llama–FB评分CPU重算、逐来源已知正例重叠审计已保存review_followup_20261126并写回稿件，风险核验仍有WN55训练QA及FB13测试实体对限制。12个GPU阶段仅启动，不计为已完成结果；每项验证后自动写入实验补充11.27。
+
+2026-11-27当前展示更新：依据新一轮评审补证任务，恢复Full诱导逐题频率桶配额Random-9至正文结果表及附录，包含FB/NELL/WN、宏平均、频率切片及全部配对差异。下方2026-11-26的排除展示记录为历史状态；原始实测及训练配置未改。新增补证队列与结果见artifacts/review_followup_20261126/。
+
 2026-11-26论文展示修订：Qwen FB/NELL/WN的Full诱导逐题频率桶配额Random-9不进入当前正文或附录；以下实测与历史写入记录原样保留，不表示当前展示状态。该实验未被删除或改为未运行。独立全局训练边频次比例规则保留，结论仅针对该规则，不排除其他频率解释；方法及训练结果未改。当前展示见实验矩阵的paper_display字段，验证见manuscript_presentation_20261126/。
 
 2026-11-11完成记录：`SC_CTRL_FREQONLY_FB`为seed2026、K=9、32/120步的独立训练边频次比例控制，不使用Full逐题配额、结构画像或B1分数。10,000题直接EM=70.57%，原十选项重排H@1/MRR/H@3=87.01/92.1324/96.72；仅说明该指数1全局规则在Full选定配置下未复现Full或Uniform，不推断结构因果或所有频率方法。范围、结果与配对证据见[独立频次对照](fb_frequency_only_control_seed2026/README.md)。`section_id=experiments`、`paper_role=claim-carrying`、`claim_links=[C2]`。
