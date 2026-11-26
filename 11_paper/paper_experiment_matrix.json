@@ -852,8 +852,8 @@
     }
   ],
   "execution_roadmap": "11_paper/EXPERIMENT_ROADMAP.md",
-  "updated_at": "2026-11-11",
-  "current_writing_scope": "FB independent train-frequency control and its empirical distribution overlay integrated in the manuscript; no new runs or HPO.",
+  "updated_at": "2026-11-27",
+  "current_writing_scope": "Strong Full-induced per-query frequency-quota control, paired uncertainty and label-overlap audits are restored/reported; current 12-stage B1/loss-control/ranking queue is running; no repeated bootstrap/audit planned. Next stage prioritizes FB joint frequency+difficulty matching and CoDEx-M source controls, then separate equal-FLOPs/equal-HPO comparisons.",
   "manuscript_presentation": {
     "updated_at": "2026-11-27",
     "scope": "main text and appendix",
@@ -876,6 +876,79 @@
       "FB13 test query pairs"
     ],
     "same_configuration_generation_only": "queued; preflight passed; only candidate-loss weight differs",
-    "new_HPO": false
+    "new_HPO": false,
+    "direction_update": {
+      "status": "planning_updated_stage2_not_launched",
+      "basis": "author-provided reviewer triage; existing CPU evidence already complete",
+      "do_not_repeat": [
+        "paired question bootstrap and McNemar/Holm",
+        "mapped known-positive overlap and post-hoc clean subset audit",
+        "Llama-FB clipping/mean-sum/tie CPU score sensitivity"
+      ],
+      "current_stage1": "continue already-running 12-stage queue; do not interrupt active Llama-NELL B1 test; queue is not equal-FLOPs or equal-HPO evidence",
+      "priorities_after_stage1": [
+        {
+          "id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
+          "status": "design_and_candidate_support_preflight_required",
+          "question": "Does Full retain an identity-selection advantage after matching each training QA jointly on relation-frequency bin and frozen-B1 difficulty/score-gap bin?",
+          "control": "per-query joint-bin quotas from Full; randomize eligible candidate identities within bins; filter train-known positives; freeze thresholds before test; report unmatched slots and stop or predeclared coarsening below 95% support",
+          "metrics": [
+            "direct EM",
+            "original-option H@1",
+            "MRR",
+            "H@3"
+          ],
+          "training": "one fixed Qwen-FB configuration, same QA/Stage1/seed/steps"
+        },
+        {
+          "id": "SC_REVIEW_CODEXM_SOURCE_CONTROLS_20261127",
+          "status": "candidate-bank-feasibility-preflight-required",
+          "question": "Do Full, Uniform Random-9, and Full-induced per-query frequency-quota Random-9 differ on CoDEx-M?",
+          "training": "reuse existing Full; add Random-9 and quota-matched groups under one fixed Qwen-CoDEx configuration; evaluate direct and original-option ranking"
+        },
+        {
+          "id": "SC_REVIEW_EQUAL_COMPUTE_TUNING_20261127",
+          "status": "planned_after_fixed_controls",
+          "question": "Separate fixed-optimizer comparison from equal-FLOPs and equal-validation-search-budget system comparisons.",
+          "guardrail": "profile operator coverage first; do not label equal-FLOPs unless measured; equal tuning uses identical trial counts/ranges/stopping and validation-only selection"
+        }
+      ],
+      "preliminary_gpu_budget": {
+        "stage1_remaining_gpu_hours": [
+          23,
+          35
+        ],
+        "stage2_core_gpu_hours": [
+          24,
+          40
+        ],
+        "stage2_cpu_preflight_hours": [
+          2,
+          4
+        ],
+        "stage1_plus_stage2_core_gpu_hours": [
+          47,
+          75
+        ],
+        "all_relation_FB_difficulty_rescore_extra_gpu_hours": [
+          48,
+          60
+        ],
+        "equal_flops_and_equal_hpo_extra_gpu_hours": [
+          40,
+          80
+        ],
+        "assumption": "single RTX 3090 serialized; estimates only; no extra stages launched"
+      },
+      "explicitly_deferred": [
+        "multi-seed",
+        "full-relation filtered ranking",
+        "prompt/label/order robustness",
+        "complete current-config cost audit",
+        "new held-out dataset"
+      ]
+    },
+    "next_stage_training_launched": false,
+    "current_priority": "finish in-flight first-stage queue; then preflight FB joint frequency+difficulty matching and CoDEx-M source-control banks"
   }
 }

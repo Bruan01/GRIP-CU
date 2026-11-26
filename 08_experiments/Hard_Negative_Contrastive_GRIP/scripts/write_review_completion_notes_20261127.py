@@ -55,8 +55,15 @@ def update():
            '当前阶段：'+state.get('job','—'),f'GPU阶段已完成：{len(completed)}/{len(contract["jobs"])}','',
            '## 已有完成记录','']
     for p in sorted(NOTES.glob('*.md')):
-        if p.name.startswith('00_') or p.name.startswith('运行异常'):continue
-        lines.append(f'- [{p.stem}]({p.name})')
+        is_stage_note=p.name.startswith('GPU') or (not p.name.startswith('00_') and len(p.name)>3 and p.name[:2].isdigit() and p.name[2]=='_')
+        if is_stage_note:
+            lines.append(f'- [{p.stem}]({p.name})')
+    prompt=NOTES/'PROMPT_论文写作_回应审稿意见.md'
+    if prompt.exists():
+        lines+=['','## 写作材料','',f'- [{prompt.stem}]({prompt.name})']
+    direction=NOTES/'PLAN_补实验方向调整_20261127.md'
+    if direction.exists():
+        lines+=['','## 实验方向更新','',f'- [{direction.stem}]({direction.name})']
     lines+=['','计划与队列：`11_paper/artifacts/review_followup_20261126/campaign_contract.json`。',
             '日志与状态：`/home/kieran/grip-cu-runs/sccl_review_followup_20261126/`。',
             '当前仅排第一阶段12个串行任务；更多条件匹配、HPO和种子未冒充已完成。']
