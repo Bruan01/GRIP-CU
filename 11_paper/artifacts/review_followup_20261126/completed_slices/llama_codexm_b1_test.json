@@ -1,0 +1,7 @@
+{
+  "dataset": "codexm",
+  "method": "llama_codexm_b1",
+  "job": "llama_codexm_b1_test",
+  "n": 10311,
+  "direct_em_percent": 87.45999418097178
+}

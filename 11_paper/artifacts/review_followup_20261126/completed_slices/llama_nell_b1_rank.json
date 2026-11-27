@@ -1,0 +1,9 @@
+{
+  "dataset": "nell23k",
+  "method": "llama_nell_b1",
+  "job": "llama_nell_b1_rank",
+  "n": 4943,
+  "h1_percent": 82.13635444062311,
+  "mrr_percent": 89.3199377667313,
+  "h3_percent": 96.2371029739025
+}

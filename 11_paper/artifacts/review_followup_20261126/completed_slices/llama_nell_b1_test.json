@@ -1,0 +1,7 @@
+{
+  "dataset": "nell23k",
+  "method": "llama_nell_b1",
+  "job": "llama_nell_b1_test",
+  "n": 4943,
+  "direct_em_percent": 82.62188954076471
+}

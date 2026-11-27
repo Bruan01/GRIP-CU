@@ -1,0 +1,6 @@
+{
+  "dataset": "fb15k237_2",
+  "method": "qwen_fb_generation_only",
+  "job": "qwen_fb_generation_only_train",
+  "optimizer_steps": 32
+}

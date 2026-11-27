@@ -852,8 +852,8 @@
     }
   ],
   "execution_roadmap": "11_paper/EXPERIMENT_ROADMAP.md",
-  "updated_at": "2026-11-27",
-  "current_writing_scope": "Strong Full-induced per-query frequency-quota control, paired uncertainty and label-overlap audits are restored/reported; current 12-stage B1/loss-control/ranking queue is running; no repeated bootstrap/audit planned. Next stage prioritizes FB joint frequency+difficulty matching and CoDEx-M source controls, then separate equal-FLOPs/equal-HPO comparisons.",
+  "updated_at": "2026-11-28",
+  "current_writing_scope": "First reviewer-follow-up GPU stage completed with matched-config B1/loss controls and missing rankings. Strong Full-induced frequency control remains near-null on FB/NELL; phase 2 still targets FB frequency×B1-difficulty matching and CoDEx-M source controls.",
   "manuscript_presentation": {
     "updated_at": "2026-11-27",
     "scope": "main text and appendix",
@@ -869,7 +869,7 @@
   "review_followup_20261127": {
     "plan": "11_paper/artifacts/review_followup_20261126/RUN_PLAN.md",
     "CPU_results_status": "completed_with_identity_limits",
-    "GPU_status": "running_first_stage_no_new_full_metric_yet",
+    "GPU_status": "first_stage_complete_12_of_12; second_stage_not_launched",
     "completed_notes_folder": "实验补充11.27",
     "candidate_audit_unresolved": [
       "WN55 training QA / 495 slots",
@@ -949,6 +949,113 @@
       ]
     },
     "next_stage_training_launched": false,
-    "current_priority": "finish in-flight first-stage queue; then preflight FB joint frequency+difficulty matching and CoDEx-M source-control banks"
+    "current_priority": "finish in-flight first-stage queue; then preflight FB joint frequency+difficulty matching and CoDEx-M source-control banks",
+    "completed_stage_ids": [
+      "llama_nell_b1_test",
+      "llama_nell_b1_rank",
+      "qwen_fb_generation_only_train",
+      "qwen_fb_generation_only_test",
+      "qwen_fb_generation_only_rank",
+      "qwen_codex_full_rank",
+      "qwen_fb_profile_rank",
+      "qwen_fb_violation_rank",
+      "llama_fb15k237_2_b1_test",
+      "llama_fb15k237_2_b1_rank",
+      "llama_codexm_b1_test",
+      "llama_codexm_b1_rank"
+    ],
+    "latest_progress_evidence": "11_paper/artifacts/review_followup_20261126/GPU_PROGRESS_20261127.md",
+    "current_progress_snapshot": {
+      "at_utc": "2026-11-27T17:10:14Z",
+      "at_asia_shanghai": "2026-11-28T01:10:14+08:00",
+      "status": "completed",
+      "jobs_completed": 12,
+      "jobs_total": 12,
+      "actual_sum_of_stage_hours": 23.0664,
+      "free_C_GiB_approx": 29.8,
+      "free_E_GiB_approx": 12.1,
+      "new_training_configs": 1,
+      "new_checkpoint_limit": 1
+    },
+    "observed_completed_results": [
+      {
+        "job": "llama_nell_b1_test",
+        "n": 4943,
+        "direct_em_percent": 82.62188954
+      },
+      {
+        "job": "llama_nell_b1_rank",
+        "n": 4943,
+        "h1_percent": 82.13635444,
+        "mrr_percent": 89.31993777,
+        "h3_percent": 96.23710297
+      },
+      {
+        "job": "qwen_fb_generation_only_train",
+        "optimizer_steps": 32
+      },
+      {
+        "job": "qwen_fb_generation_only_test",
+        "n": 10000,
+        "direct_em_percent": 86.17
+      },
+      {
+        "job": "qwen_fb_generation_only_rank",
+        "n": 10000,
+        "h1_percent": 93.93,
+        "mrr_percent": 96.66393651,
+        "h3_percent": 99.42
+      },
+      {
+        "job": "qwen_codex_full_rank",
+        "n": 10311,
+        "h1_percent": 96.72194743,
+        "mrr_percent": 98.22026253,
+        "h3_percent": 99.73814373
+      },
+      {
+        "job": "qwen_fb_profile_rank",
+        "n": 10000,
+        "h1_percent": 94.55,
+        "mrr_percent": 97.05904762,
+        "h3_percent": 99.6
+      },
+      {
+        "job": "qwen_fb_violation_rank",
+        "n": 10000,
+        "h1_percent": 95.51,
+        "mrr_percent": 97.5518254,
+        "h3_percent": 99.63
+      },
+      {
+        "job": "llama_fb15k237_2_b1_test",
+        "n": 10000,
+        "direct_em_percent": 64.22
+      },
+      {
+        "job": "llama_fb15k237_2_b1_rank",
+        "n": 10000,
+        "h1_percent": 84.55,
+        "mrr_percent": 90.93730556,
+        "h3_percent": 97.11
+      },
+      {
+        "job": "llama_codexm_b1_test",
+        "n": 10311,
+        "direct_em_percent": 87.45999418
+      },
+      {
+        "job": "llama_codexm_b1_rank",
+        "n": 10311,
+        "h1_percent": 87.02356706,
+        "mrr_percent": 92.47110883,
+        "h3_percent": 97.91484822
+      }
+    ],
+    "phase2_status": "planning_and_preflight_only; no training launched",
+    "remaining_gpu_hours_estimate": [
+      0,
+      0
+    ]
   }
 }

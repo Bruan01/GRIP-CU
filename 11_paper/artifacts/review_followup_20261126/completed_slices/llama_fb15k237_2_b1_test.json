@@ -1,0 +1,7 @@
+{
+  "dataset": "fb15k237_2",
+  "method": "llama_fb15k237_2_b1",
+  "job": "llama_fb15k237_2_b1_test",
+  "n": 10000,
+  "direct_em_percent": 64.22
+}

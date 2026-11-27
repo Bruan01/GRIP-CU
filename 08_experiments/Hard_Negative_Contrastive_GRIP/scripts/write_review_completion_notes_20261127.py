@@ -64,9 +64,13 @@ def update():
     direction=NOTES/'PLAN_补实验方向调整_20261127.md'
     if direction.exists():
         lines+=['','## 实验方向更新','',f'- [{direction.stem}]({direction.name})']
+    batch_summary=NOTES/'SUMMARY_首批12阶段补评测完成.md'
+    if batch_summary.exists():
+        lines+=['','## 批次总结','',f'- [{batch_summary.stem}]({batch_summary.name})']
     lines+=['','计划与队列：`11_paper/artifacts/review_followup_20261126/campaign_contract.json`。',
             '日志与状态：`/home/kieran/grip-cu-runs/sccl_review_followup_20261126/`。',
-            '当前仅排第一阶段12个串行任务；更多条件匹配、HPO和种子未冒充已完成。']
+            ('首批12阶段已完成；第二阶段频率×难度匹配及CoDEx来源对照尚未启动。' if state.get('status')=='completed' else
+             '当前队列按状态文件继续执行；更多条件匹配、HPO和种子未冒充已执行。')]
     atomic(NOTES/'00_进度索引.md','\n'.join(lines)+'\n')
     if state.get('status')=='failed':
         atomic(NOTES/'运行异常_未标记完成.md','# 运行异常\n\n以下是未完成任务的失败状态，不记为完成：\n\n```json\n'+json.dumps(state,ensure_ascii=False,indent=2)+'\n```\n')

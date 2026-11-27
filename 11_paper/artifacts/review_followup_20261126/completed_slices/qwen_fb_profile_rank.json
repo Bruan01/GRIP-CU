@@ -1,0 +1,9 @@
+{
+  "dataset": "fb15k237_2",
+  "method": "qwen_fb_profile",
+  "job": "qwen_fb_profile_rank",
+  "n": 10000,
+  "h1_percent": 94.55,
+  "mrr_percent": 97.05904761904756,
+  "h3_percent": 99.6
+}
