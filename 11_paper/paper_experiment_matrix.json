@@ -849,6 +849,44 @@
         "FB13 test pairs unresolved",
         "no heldout feedback to training"
       ]
+    },
+    {
+      "id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
+      "status": "candidate_support_preflight_passed; training_not_started",
+      "dataset": "FB15K237-2",
+      "paper_role": "claim-carrying",
+      "section_id": "experiments",
+      "item_id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
+      "claim_links": [
+        "C2"
+      ],
+      "comparison_baselines": [
+        "Full SC-CL-9"
+      ],
+      "control": "Preserve each listed training QA exact joint quota floor(log2(train_edge_count)) × per-query frozen Qwen-B1 score_gap quintile; randomize eligible relation identities without replacement; filter train-known positives; keep unavoidable Full identities explicit.",
+      "preflight_result": {
+        "full_candidate_slots": 27981,
+        "maximum_distinct_identity_replacements": 27267,
+        "maximum_replacement_fraction": 0.9744826846788892,
+        "minimum_threshold": 0.95,
+        "strict_log2_passed": true,
+        "preset_log4_coarsening_used": false,
+        "fully_disjoint_query_fraction": 0.7963975554840785
+      },
+      "metrics": [
+        "direct EM",
+        "original-option H@1",
+        "MRR",
+        "H@3"
+      ],
+      "evidence_refs": [
+        "11_paper/artifacts/review_followup_20261126/frequency_difficulty_support_preflight.json",
+        "实验补充11.27/07_FB频率与冻结B1难度联合匹配预检.md"
+      ],
+      "evaluation_summary": "Training-side feasibility only: strict frequency × frozen-B1 difficulty bins support replacement of 97.4483% of Full candidate slots. No model performance evidence yet.",
+      "takeaway": "The joint-matched Random-9 control is feasible without re-scoring B1 or coarsening the planned frequency bins.",
+      "comparability": "No training run; train-only Qwen-B1 score cache and existing Full K=9 train bank were audited. Validation/test labels and outcomes were not read.",
+      "next_action": "Freeze the joint-bin randomization bank and identical Qwen-FB optimizer/seed/step contract; train and evaluate once."
     }
   ],
   "execution_roadmap": "11_paper/EXPERIMENT_ROADMAP.md",
@@ -885,20 +923,21 @@
         "mapped known-positive overlap and post-hoc clean subset audit",
         "Llama-FB clipping/mean-sum/tie CPU score sensitivity"
       ],
-      "current_stage1": "continue already-running 12-stage queue; do not interrupt active Llama-NELL B1 test; queue is not equal-FLOPs or equal-HPO evidence",
+      "current_stage1": "first-stage queue completed 12/12; actual cumulative GPU time 23.0664 hours",
       "priorities_after_stage1": [
         {
           "id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
-          "status": "design_and_candidate_support_preflight_required",
+          "status": "candidate_support_preflight_passed_97.4483_percent; strict_log2_bins_ready; training_not_started",
           "question": "Does Full retain an identity-selection advantage after matching each training QA jointly on relation-frequency bin and frozen-B1 difficulty/score-gap bin?",
-          "control": "per-query joint-bin quotas from Full; randomize eligible candidate identities within bins; filter train-known positives; freeze thresholds before test; report unmatched slots and stop or predeclared coarsening below 95% support",
+          "control": "per-query exact floor_log2(train_edge_count) × five-bin frozen B1 score_gap quotas from Full; randomize eligible relation identities within bins without replacement; train-only known-positive filtering; retain/report the unavoidable 2.5517% of slots; do not enable preset coarsening unless support changes before training.",
           "metrics": [
             "direct EM",
             "original-option H@1",
             "MRR",
             "H@3"
           ],
-          "training": "one fixed Qwen-FB configuration, same QA/Stage1/seed/steps"
+          "training": "one fixed Qwen-FB configuration, same QA/Stage1/seed/steps",
+          "preflight_evidence": "11_paper/artifacts/review_followup_20261126/frequency_difficulty_support_preflight.json"
         },
         {
           "id": "SC_REVIEW_CODEXM_SOURCE_CONTROLS_20261127",
@@ -915,30 +954,30 @@
       ],
       "preliminary_gpu_budget": {
         "stage1_remaining_gpu_hours": [
-          23,
-          35
+          0,
+          0
         ],
         "stage2_core_gpu_hours": [
-          24,
-          40
+          18,
+          28
         ],
         "stage2_cpu_preflight_hours": [
-          2,
-          4
+          0,
+          0.1
         ],
         "stage1_plus_stage2_core_gpu_hours": [
-          47,
-          75
+          41,
+          51
         ],
         "all_relation_FB_difficulty_rescore_extra_gpu_hours": [
-          48,
-          60
+          0,
+          0
         ],
         "equal_flops_and_equal_hpo_extra_gpu_hours": [
           40,
           80
         ],
-        "assumption": "single RTX 3090 serialized; estimates only; no extra stages launched"
+        "assumption": "single RTX 3090 serialized; first stage completed in 23.0664 GPU hours; existing full-vocabulary FB Qwen-B1 scores remove the previously budgeted rescoring cost; FB new control is estimated at 4–6 GPU hours from prior phases and CoDEx controls remain conservatively estimated at 14–22 GPU hours; estimates only."
       },
       "explicitly_deferred": [
         "multi-seed",
@@ -949,7 +988,7 @@
       ]
     },
     "next_stage_training_launched": false,
-    "current_priority": "finish in-flight first-stage queue; then preflight FB joint frequency+difficulty matching and CoDEx-M source-control banks",
+    "current_priority": "freeze and validate the FB joint-bin randomization bank; preflight CoDEx-M source-control pools; then run fixed-budget GPU controls serially",
     "completed_stage_ids": [
       "llama_nell_b1_test",
       "llama_nell_b1_rank",
@@ -1052,10 +1091,11 @@
         "h3_percent": 97.91484822
       }
     ],
-    "phase2_status": "planning_and_preflight_only; no training launched",
+    "phase2_status": "FB_joint_frequency_difficulty_support_preflight_passed_97.45_percent; FB training and CoDEx bank preflight remain pending",
     "remaining_gpu_hours_estimate": [
-      0,
-      0
-    ]
+      18,
+      28
+    ],
+    "latest_preflight_evidence": "11_paper/artifacts/review_followup_20261126/frequency_difficulty_support_preflight.json"
   }
 }
