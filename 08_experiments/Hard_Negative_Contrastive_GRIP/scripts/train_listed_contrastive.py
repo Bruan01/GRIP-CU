@@ -90,6 +90,7 @@ from hard_negative_grip.task_file import (  # noqa: E402
     validate_structure_counterfactual_manifest,
     validate_error_memory_manifest,
     validate_frozen_random_manifest,
+    validate_joint_manifest,
     validate_frequency_manifest,
     validate_frequency_only_manifest,
 )
@@ -248,7 +249,7 @@ def parse_args() -> argparse.Namespace:
         help="Immutable ErrorMemory-9 JSONL manifest; required for error_memory.",
     )
     parser.add_argument("--random_manifest", type=Path, default=None,
-                        help="Immutable train-only bank; required for frozen_random, frequency_matched or frequency_only.")
+                        help="Immutable train-only bank; required for frozen_random and matched-random sources.")
     parser.add_argument(
         "--counterfactual_manifest",
         type=Path,
@@ -1201,6 +1202,7 @@ def resolve_training_assets(args: argparse.Namespace) -> tuple[dict | None, list
         if args.listed_negative_source in {
             "frozen_random",
             "frequency_matched",
+            "frequency_difficulty_matched",
             "frequency_only",
             "train_graph",
             "error_memory",
@@ -1226,11 +1228,12 @@ def resolve_training_assets(args: argparse.Namespace) -> tuple[dict | None, list
             counterfactual_manifest = load_counterfactual_manifest(
                 args.counterfactual_manifest
             )
-        if args.listed_negative_source in {"frozen_random", "frequency_matched", "frequency_only"}:
+        if args.listed_negative_source in {"frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only"}:
             if args.random_manifest is None:
                 raise ValueError(f"{args.listed_negative_source} requires --random_manifest")
             random_manifest = load_error_memory_manifest(args.random_manifest)
             validator = {"frequency_matched": validate_frequency_manifest,
+                         "frequency_difficulty_matched": validate_joint_manifest,
                          "frequency_only": validate_frequency_only_manifest,
                          "frozen_random": validate_frozen_random_manifest}[args.listed_negative_source]
             validator(random_manifest, k=args.listed_negative_k)

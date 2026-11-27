@@ -1,0 +1,30 @@
+{
+  "experiment_id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
+  "variant": "frequency_difficulty_matched",
+  "dataset": "fb15k237_2",
+  "seed": 2026,
+  "k": 9,
+  "optimizer_steps": 32,
+  "scheduler_max_steps": 120,
+  "qa_count": 12136,
+  "listed_qa_count": 3109,
+  "test_count": 10000,
+  "source_control_run": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026",
+  "source_contract_sha256": "ce3b6485f664b7d43ee19ef6d2a4bb57cf5de6221fb9c87e39966d5b68a219da",
+  "source_archive_sha256": "19badeaebe9b873b20d9670ec514dd6f8109a33bfd26664f76f0592236e9cdf5",
+  "evaluation_policy": "fixed_step32_then_one_full_test; full_validation_not_run; no_search_or_repeated_seeds",
+  "default_run_dir": "/home/kieran/grip-cu-runs/fb_frequency_difficulty_matched_control_20261128_seed2026",
+  "scope": "Test whether Full retains a query-specific relation-identity advantage after each listed training QA is matched on floor(log2 train-edge frequency) x five per-query frozen-Qwen-B1 score-gap bins; train-only filter; maximum novel identities sampled without replacement; one fixed Qwen-FB config; no validation search or repeated seeds.",
+  "frequency_bin_rule": "floor_log2_train_edge_count",
+  "component_reference_sha256": {
+    "result.json": "7a0021afb13b456eeeb0baf6d7f7396e62aedd420e50bfc089a17f6b22f231da",
+    "paired_four_methods.csv": "3f6043884fda551f3d97fd57dc85f02c521afb3eb4aad0ff2dc335b19240c12f"
+  },
+  "difficulty_bin_rule": "five_per_query_train_only_score_gap_quantiles_equal_gaps_together",
+  "difficulty_bin_count": 5,
+  "minimum_support_threshold": 0.95,
+  "support_preflight_path": "11_paper/artifacts/review_followup_20261126/frequency_difficulty_support_preflight.json",
+  "support_preflight_sha256": "7bf4b392410816ed93f2c5028230414d9f7d8ecd77f1ec686c1f46c8199b12f1",
+  "ranking_reference_run": "/home/kieran/grip-cu-runs/fb_matched_rerank_20261106_seed2026",
+  "ranking_contract_sha256": "e7d14aefcb4c3fd1d7fef81b4ebacbcc1aae1d2585b995894cad795120569eff"
+}

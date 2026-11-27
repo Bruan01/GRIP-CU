@@ -79,6 +79,7 @@ def assert_listed_training_budget(
     """Require a full task budget for the selected listed-negative method."""
     if skip_train or allow_underfit or listed_negative_source not in {
         "frozen_random",
+        "frequency_difficulty_matched",
         "error_memory",
         "structure_counterfactual",
     }:
