@@ -14,6 +14,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import signal
 import sys
 import subprocess
 import time
@@ -44,6 +45,9 @@ SOURCES = dict(random9='frozen_random', frequency_matched='frequency_matched')
 LABELS = dict(full='Full SC-CL-9', random9='Uniform Random-9',
               frequency_matched='Full-quota-matched Random-9')
 require = base.require
+GIB = 1024**3
+MIN_FREE_C_GIB = 15.0
+MIN_FREE_E_GIB = 3.0
 
 
 def cache_identity(cache):
@@ -71,7 +75,8 @@ def relation_parser(code_root):
 
 def checked_design(d):
     expected = dict(nell23k=(32, 240, 12014, 2974, 4943, 10, 32),
-                    wn18rr=(125, 125, 12334, 2709, 3134, 11, 1000))
+                    wn18rr=(125, 125, 12334, 2709, 3134, 11, 1000),
+                    codexm=(32, 125, 12300, 2715, 10311, 10, 32))
     require(d['dataset'] in expected and d['seed'] == 2026 and d['k'] == 9,
             'unregistered dataset/seed/K')
     fields = ('optimizer_steps', 'scheduler_max_steps', 'qa_count', 'listed_qa_count',
@@ -79,6 +84,64 @@ def checked_design(d):
     require(tuple(d[f] for f in fields) == expected[d['dataset']], 'unregistered experiment budget')
     require(d['max_new_training_runs'] == 2 and d['arms'] == list(ARMS), 'unbounded arm list')
     return d
+
+
+def guarded_execute(run, stage, argv):
+    """Run one serial stage while protecting the C:/E: storage reserve."""
+    c_path, e_path = Path('/mnt/c'), Path('/mnt/e')
+    if not c_path.exists() or not e_path.exists():
+        raise RuntimeError('cannot verify C:/E: disk reserves; refusing execution')
+    free = lambda p: shutil.disk_usage(p).free/GIB
+    c_free, e_free = free(c_path), free(e_path)
+    if c_free < MIN_FREE_C_GIB or e_free < MIN_FREE_E_GIB:
+        raise RuntimeError(f'storage reserve already reached: C={c_free:.2f} GiB, E={e_free:.2f} GiB')
+    logs = run/'logs'
+    logs.mkdir(exist_ok=True)
+    attempt = len(list(logs.glob(stage+'_*.log')))+1
+    log = logs/f'{stage}_{attempt:02d}.log'
+    started = time.monotonic()
+    event = dict(stage=stage, status='running', argv=argv, log=str(log), attempt=attempt,
+                 free_C_GiB=round(c_free,2), free_E_GiB=round(e_free,2))
+    base.append_event(run, event)
+    base.write_json(run/'environment_latest.json', base.environment(run))
+    with log.open('a', encoding='utf-8') as stream:
+        stream.write(json.dumps({'at':base.now(),'argv':argv})+'\n')
+        stream.flush()
+        process = subprocess.Popen(argv, cwd=run/'code_snapshot', env=base.runtime_env(run),
+                                   stdout=stream, stderr=subprocess.STDOUT)
+        try:
+            while True:
+                c_free, e_free = free(c_path), free(e_path)
+                code = process.poll()
+                state = dict(at=base.now(), stage=stage, status='running' if code is None else 'finished',
+                             pid=process.pid, elapsed_seconds=round(time.monotonic()-started,1),
+                             free_C_GiB=round(c_free,2), free_E_GiB=round(e_free,2), log=str(log))
+                base.write_json(run/'status.json', state)
+                with (run/'resources.jsonl').open('a', encoding='utf-8') as resources:
+                    resources.write(json.dumps({**state,'gpu':base.capture(
+                        ['nvidia-smi','--query-gpu=memory.used,utilization.gpu,power.draw','--format=csv,noheader'])})+'\n')
+                if code is not None:
+                    break
+                if c_free < MIN_FREE_C_GIB or e_free < MIN_FREE_E_GIB:
+                    process.send_signal(signal.SIGTERM)
+                    try:
+                        process.wait(timeout=45)
+                    except subprocess.TimeoutExpired:
+                        process.kill(); process.wait()
+                    raise RuntimeError(f'storage reserve reached: C={c_free:.2f} GiB, E={e_free:.2f} GiB')
+                time.sleep(20)
+        except BaseException:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=45)
+                except subprocess.TimeoutExpired:
+                    process.kill(); process.wait()
+            raise
+    elapsed = round(time.monotonic()-started,1)
+    base.append_event(run,{**event,'status':'completed' if code==0 else 'failed',
+                           'returncode':code,'elapsed_seconds':elapsed})
+    require(code==0,f'{stage} failed (exit {code}); see {log}')
 
 
 def group_known_relations(group, known, dataset):
@@ -190,8 +253,13 @@ def prepare(run, config):
     base.freeze(run, d['test_file'], 'inputs/test.json', artifacts, d['test_sha256'])
     raw = base.resolve_source(ref['raw_dir'])
     base.freeze(run, raw/'train.txt', 'inputs/raw/train.txt', artifacts)
-    if ref.get('relation_text_file'):
-        base.freeze(run, ref['relation_text_file'], 'inputs/raw/rel2text.json', artifacts)
+    relation_text_source = ref.get('relation_text_file')
+    if not relation_text_source and d['dataset'] == 'codexm' and (raw/'rel2text.json').is_file():
+        # CoDEx-M's historical run_config omitted this path even though the
+        # task labels and train graph require the official relation-name map.
+        relation_text_source = raw/'rel2text.json'
+    if relation_text_source:
+        base.freeze(run, relation_text_source, 'inputs/raw/rel2text.json', artifacts)
     if ref.get('relation_eligibility'):
         base.freeze(run, ref['relation_eligibility'], 'inputs/relation_eligibility.json', artifacts)
     entity = ref.get('paths', {}).get('entity_text_file')
@@ -362,7 +430,7 @@ def cli_check(run, c):
                 "verify_cli(read_json(arm/'reference/run_config.json'),read_json(arm/'training/run_config.json'),name,arm);"
                 "write_json(arm/'checks/cli.json',{'n_qa':len(assets[2]),'listed_qa':sum(bool(r['listed_relations']) for r in assets[3]),'model_loaded':False})"
             )
-            base.execute(arm, 'cli_preflight', [str(base.PYTHON), '-c', program, c.get('runtime_contract_path',str(run/'contract.json')), name])
+            guarded_execute(arm, 'cli_preflight', [str(base.PYTHON), '-c', program, c.get('runtime_contract_path',str(run/'contract.json')), name])
         check = read_json(path)
         require(check == dict(n_qa=c['design']['qa_count'], listed_qa=c['design']['listed_qa_count'], model_loaded=False), 'CPU preflight coverage mismatch')
         verify_cli(read_json(run/'reference/run_config.json'), read_json(arm/'training/run_config.json'), name, arm)
@@ -373,9 +441,10 @@ def cli_check(run, c):
 
 def prerequisite(c):
     d = c['design']
-    parent = Path(d['prerequisite_queue'])
-    require(sha256(parent/'plan.json') == d['prerequisite_plan_sha256']
-            and read_json(parent/'status.json')['status'] == 'completed', 'FB K prerequisite incomplete/changed')
+    if d.get('prerequisite_queue'):
+        parent = Path(d['prerequisite_queue'])
+        require(sha256(parent/'plan.json') == d['prerequisite_plan_sha256']
+                and read_json(parent/'status.json')['status'] == 'completed', 'FB K prerequisite incomplete/changed')
     if d.get('previous_dataset_run'):
         previous = Path(d['previous_dataset_run'])
         require(sha256(previous/'contract.json') == d['previous_dataset_contract_sha256']
@@ -405,7 +474,7 @@ def train(run, c, name):
     for checkpoint in (arm/'training/trainer_listed').glob('checkpoint-*'):
         for filename in ('adapter_model.safetensors','optimizer.pt','scheduler.pt','rng_state.pth','trainer_state.json'):
             require((checkpoint/filename).is_file(), 'incomplete checkpoint; preserve and inspect before recovery')
-    base.execute(arm, 'train', c['training_argv'][name])
+    guarded_execute(arm, 'train', c['training_argv'][name])
     validate_training(run, c, name)
 
 
@@ -438,8 +507,8 @@ def ranking_view(run, c, name):
 
 def evaluate_ranking(run, c, name):
     view = ranking_view(run, c, name)
-    base.execute(view, 'rerank', [str(base.PYTHON), '-u', str(run/'code_snapshot'/base.REL_HNG/'scripts/evaluate_matched_candidate_rerank.py'),
-                                 '--run-dir', str(view), '--model', name])
+    guarded_execute(view, 'rerank', [str(base.PYTHON), '-u', str(run/'code_snapshot'/base.REL_HNG/'scripts/evaluate_matched_candidate_rerank.py'),
+                                     '--run-dir', str(view), '--model', name])
 
 
 def evaluate_direct(run, c, name):
@@ -457,11 +526,11 @@ def evaluate_direct(run, c, name):
             time.sleep(15)
     arm = run/name
     out = arm/'evaluation/test'
-    base.execute(arm, 'eval_test', [str(base.PYTHON), str(run/'code_snapshot'/base.REL_HNG/'scripts/evaluate_adapter.py'),
-                                  '--adapter', str(arm/'training/listed/adapter'), '--eval_file', str(run/'inputs/test.json'),
-                                  '--output_dir', str(out), '--model_name', 'qwen-7b', '--model_cache_dir', c['model_cache'],
-                                  '--dtype', 'bfloat16', '--gen_max_length', str(c['design']['generation_max_length']),
-                                  '--progress_every', '100', '--resume', '--label', c['experiment_id']+'_'+name])
+    guarded_execute(arm, 'eval_test', [str(base.PYTHON), str(run/'code_snapshot'/base.REL_HNG/'scripts/evaluate_adapter.py'),
+                                       '--adapter', str(arm/'training/listed/adapter'), '--eval_file', str(run/'inputs/test.json'),
+                                       '--output_dir', str(out), '--model_name', 'qwen-7b', '--model_cache_dir', c['model_cache'],
+                                       '--dtype', 'bfloat16', '--gen_max_length', str(c['design']['generation_max_length']),
+                                       '--progress_every', '100', '--resume', '--label', c['experiment_id']+'_'+name])
 
 
 def report(run, c):
@@ -517,7 +586,7 @@ def report(run, c):
     result = dict(status='completed', at=base.now(), experiment_id=c['experiment_id'], dataset=d['dataset'],
                   seed=2026, metrics=metrics, comparisons=comparisons, new_training_runs=2,
                   reused_full=True, original_candidate_count=d['candidate_count'],
-                  paper_role='claim-carrying' if d['dataset']=='nell23k' else 'supporting', section_id='experiments',
+                  paper_role='claim-carrying' if d['dataset'] in ('nell23k','codexm') else 'supporting', section_id='experiments',
                   item_id='SC_CTRL_SOURCES_'+d['dataset'].upper(), claim_links=['C2'],
                   limitations=d['limitations'], reporting_policy='retain every arm and signed difference; no score-based inclusion or test-based retuning',
                   checkpoint_retention=retention_audits,
@@ -531,7 +600,7 @@ def report(run, c):
     (paper/'RESULTS.md').write_text('# '+d['dataset']+' source controls\n\nAll three methods and every signed paired difference are retained. '
         'The quota control inherits Full per-question frequency bins, not an independent frequency-only method. '
         'One Full-selected configuration/seed; direct decoding and original-list ranking are distinct protocols. '
-        'WN has eleven original evaluation options; NELL has ten. No full-graph filtered MRR claim.\n')
+        'The original evaluation list contains '+str(d['candidate_count'])+' choices in this dataset. No full-graph filtered MRR claim.\n')
     if any(a['missing_steps'] for a in retention_audits.values()):
         with (paper/'RESULTS.md').open('a') as stream:
             stream.write('\nRetention failure: NELL Random early checkpoints 8/16/24 were deleted by the original effective save limit=1. Final32 weights/optimizer/scheduler/RNG and full training logs survive; earlier weights are irrecoverable. No retraining or model replacement. See checkpoint_retention.json.\n')

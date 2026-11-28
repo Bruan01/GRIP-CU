@@ -33,7 +33,7 @@ seed=2026 的可审计 SC-CL 实测，FB15K237-2 已有当前SC-CL完整测试�
 | SC_MAIN_CORE_NELL | R1/R6 | 核心主效果 | NELL23K | B1 / Random-9 / Freq-Random-9 / SC-CL-9 | observed-single-seed；三来源完整直接/排序已完成，组件控制待补 | EM, OOV, MRR, H@1/3/10, NLL |
 | SC_MAIN_CORE_FB | R1/R6 | 核心跨图验证 | FB15K237-2 | 同上 | observed-single-seed；Random/单信号/配额匹配及三模型完整重排已完成 | 同上 |
 | SC_MAIN_WN18RR | R2 | 标准小关系集迁移 | WN18RR | B1 / Random-9 / SC-CL-9 | exploratory single-seed three-source direct/ranking completed; historical-pool conditional | EM, MRR, Hits, false-negative audit |
-| SC_MAIN_CODEX_M | R2/R3/R7 | 中规模跨图关系候选排序 | CoDEx-M | B1 / Random-9 / SC-CL-9；同一关系候选协议 | observed-single-seed SC-CL/B1 direct decoding；Random和完整协议对齐待完成 | EM, MRR, Hits, candidate audit |
+| SC_MAIN_CODEX_M | R2/R3/R7 | 中规模跨图关系候选排序 | CoDEx-M | B1 / Random-9 / SC-CL-9；同一关系候选协议 | observed-single-seed SC-CL/B1 direct decoding；Uniform与Full逐题频率桶匹配对照候选库/入口预检通过，GPU运行待完成 | EM, MRR, Hits, candidate audit |
 | SC_FUTURE_FB_CANON | R2 | canonical FB 控制 | FB15K-237 | 同上；不与 FB15K237-2 合并 | deferred | MRR, Hits, EM |
 | SC_FUTURE_YAGO | R2/R7 | 大规模迁移与成本 | YAGO3-10 | B1 / Random-9 / SC-CL-9 | deferred | MRR, Hits, wall-clock |
 | SC_FUTURE_CODEX_S | R2/R3 | 可选小规模补充 | CoDEx-S | 单独转换与关系候选协议 | deferred | MRR, candidate audit |

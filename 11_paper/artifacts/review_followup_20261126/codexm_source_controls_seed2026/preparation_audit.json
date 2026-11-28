@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "training_inputs_train_only": true,
+  "all_train_pairs_verified": true,
+  "unverified_parent_pair_rows": 0,
+  "comparison_scope": "verified_train_pair_source_control",
+  "qa_count": 12300,
+  "listed_qa_count": 2715,
+  "exact_eligibility_and_noncandidate_metadata": true,
+  "pool_size_counts": {
+    "50": 2624,
+    "49": 89,
+    "48": 2
+  },
+  "mean_full_random_overlap": 1.8832412523020259,
+  "mean_full_frequency_overlap": 3.4209944751381216,
+  "forced_frequency_slots": 966,
+  "exact_bin_match_rows": 2715,
+  "fallback_count": 0,
+  "model_loaded": false
+}

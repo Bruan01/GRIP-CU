@@ -1,0 +1,18 @@
+{
+  "experiment_id": "SC_REVIEW_CODEXM_SOURCE_CONTROLS_20261127",
+  "stage": "candidate_banks_and_cli_preflight_passed_training_not_started",
+  "run_dir": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_attempt05_seed2026",
+  "contract_sha256": "ec9cb7712ddedeb818ad4f1e59358c28092f49537e26b4ca9af312e9f33915e3",
+  "candidate_bank_sha256": {
+    "random9": "504ce3f8710293761a80947f73b98cecd5d5b4d4032b157ec825113a6bdb6dfd",
+    "frequency_matched": "8d4f27f3d6de023386bd972192667bcbadbd53c05a33cde3fdeb5baf11c78832"
+  },
+  "external_raw_candidate_banks_retained": true,
+  "external_failed_attempt_retained": true,
+  "repo_artifacts": [
+    "preflight_summary.json",
+    "preparation_audit.json",
+    "diagnostics.csv"
+  ],
+  "training_started": false
+}
