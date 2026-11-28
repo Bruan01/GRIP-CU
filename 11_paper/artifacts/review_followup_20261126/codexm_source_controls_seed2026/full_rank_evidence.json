@@ -1,0 +1,53 @@
+{
+  "experiment_id": "SC_REVIEW_CODEXM_SOURCE_CONTROLS_20261127",
+  "run_dir": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_attempt05_seed2026",
+  "rank_output": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_attempt05_seed2026/ranking/full/models/full",
+  "summary_sha256": "b6f8ad643d14504f2e835bb28d9e34d26147f8c62d3948209dc5a02a0c4d25ea",
+  "identity_sha256": "a42c362af79ae779bb63f97b6962c6eb38b5357f78564ce1fc5e9341e54dc36d",
+  "status": "full_reference_rank_completed_random9_training_started",
+  "full_rank": {
+    "status": "completed",
+    "n": 10311,
+    "expected": 10311,
+    "h1": 0.9672194743477839,
+    "mrr": 0.9822026253361719,
+    "h3": 0.9973814372999709,
+    "h10": 1.0,
+    "at": "2026-11-28T17:50:01.185628+00:00",
+    "model": "full",
+    "total_seconds": 6889.227,
+    "new_questions": 10311
+  },
+  "direct_full_correct": 9958,
+  "direct_test_questions": 10311,
+  "direct_full_em_percent": 96.57647172922123,
+  "existing_reference_rank_summary": {
+    "h1": 0.9672194743477839,
+    "mrr": 0.9822026253361719,
+    "h3": 0.9973814372999709,
+    "h10": 1.0,
+    "total_seconds": 7025.483
+  },
+  "same_as_existing_reference_rank": true,
+  "random9_training_status": {
+    "at": "2026-11-28T17:51:54.629718+00:00",
+    "stage": "train",
+    "status": "running",
+    "pid": 2403613,
+    "elapsed_seconds": 80.9,
+    "free_C_GiB": 24.13,
+    "free_E_GiB": 12.08,
+    "log": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_attempt05_seed2026/random9/logs/train_01.log"
+  },
+  "queue_status": {
+    "stage": "random9",
+    "status": "running",
+    "at": "2026-11-28T17:50:22.841931+00:00",
+    "new_training_started": true
+  },
+  "interpretation": "Fresh reference scoring for the shared CoDEx-M cohort; this is a protocol verification, not an additional method result. Full was already selected; no tuning or test-based selection.",
+  "limitations": [
+    "single seed and previously selected Full configuration",
+    "ranking is over the original 10-choice candidate list, not full-relation filtered MRR"
+  ]
+}

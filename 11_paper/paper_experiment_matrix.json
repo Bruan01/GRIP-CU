@@ -174,7 +174,7 @@
         "wall_clock"
       ],
       "status": "observed-single-seed",
-      "evidence_status": "Full/ B1 direct evidence retained; Uniform and Full-induced frequency-quota source-control banks and CPU entry checks passed; GPU controls pending",
+      "evidence_status": "Full candidate ranking revalidated on 10311 questions (H@1 96.7219, MRR 98.2203, H@3 99.7381); Uniform Random-9 training running; frequency-matched control queued",
       "known_gaps": [
         "single seed",
         "paper protocol alignment open",
@@ -183,7 +183,8 @@
       "falsifier": "No transfer benefit after matched task, adapter, and candidate checks.",
       "evidence_refs": [
         "11_paper/artifacts/codexm_single_seed_test_20261103.json",
-        "11_paper/artifacts/review_followup_20261126/codexm_source_controls_seed2026/preflight_summary.json"
+        "11_paper/artifacts/review_followup_20261126/codexm_source_controls_seed2026/preflight_summary.json",
+        "11_paper/artifacts/review_followup_20261126/codexm_source_controls_seed2026/full_rank_evidence.json"
       ],
       "paper_display": {
         "full_induced_quota_random9": "included_where_relevant",
@@ -908,7 +909,7 @@
   "review_followup_20261127": {
     "plan": "11_paper/artifacts/review_followup_20261126/RUN_PLAN.md",
     "CPU_results_status": "completed_with_identity_limits",
-    "GPU_status": "first_stage_complete_12_of_12; CoDEx-M source-control candidate and CLI preflight passed; GPU run pending",
+    "GPU_status": "first_stage_complete_12_of_12; CoDEx-M Full reference rank completed; Random-9 training running; frequency-matched arm queued",
     "completed_notes_folder": "实验补充11.27",
     "candidate_audit_unresolved": [
       "WN55 training QA / 495 slots",
@@ -942,7 +943,7 @@
         },
         {
           "id": "SC_REVIEW_CODEXM_SOURCE_CONTROLS_20261127",
-          "status": "candidate_banks_and_cli_preflight_passed; training_not_started",
+          "status": "full_reference_rank_completed; random9_training_running; frequency_matched_queued",
           "question": "Do Full, Uniform Random-9, and Full-induced per-query frequency-quota Random-9 differ on CoDEx-M?",
           "training": "reuse existing Full; add Random-9 and quota-matched groups under one fixed Qwen-CoDEx configuration; evaluate direct and original-option ranking",
           "preflight_evidence": "11_paper/artifacts/review_followup_20261126/codexm_source_controls_seed2026/preflight_summary.json",
@@ -956,7 +957,15 @@
             "mean_full_random_overlap": 1.8832412523,
             "mean_full_frequency_overlap": 3.4209944751,
             "forced_frequency_slots": 966
-          }
+          },
+          "completed_full_metrics": {
+            "n": 10311,
+            "h1": 0.9672194743477839,
+            "mrr": 0.9822026253361719,
+            "h3": 0.9973814372999709,
+            "h10": 1.0
+          },
+          "completed_evidence": "11_paper/artifacts/review_followup_20261126/codexm_source_controls_seed2026/full_rank_evidence.json"
         },
         {
           "id": "SC_REVIEW_EQUAL_COMPUTE_TUNING_20261127",
