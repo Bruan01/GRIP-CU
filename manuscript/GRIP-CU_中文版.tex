@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage{xeCJK}
+\usepackage[hidelinks,unicode]{hyperref}
+\setCJKmainfont{Songti SC}[Script=Default,BoldFont={Songti SC Bold}]
+\setCJKmonofont{Songti SC}[Script=Default]
+\graphicspath{{../ccfa-workfiles/manuscript/grip-cu-zh/figures/}{ccfa-workfiles/manuscript/grip-cu-zh/figures/}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\setlength{\parindent}{2em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\floatsep}{11pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\setlength{\belowcaptionskip}{4pt}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.68}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\linespread{1.14}
+\newcommand{\papertitle}{参数内知识图谱关系预测中的候选答案对比训练}
+\hypersetup{pdftitle={\papertitle},pdflang={zh-CN}}
+
+\begin{document}
+\begin{center}
+  \LARGE\bfseries \papertitle
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+给定两个实体和一组候选关系，语言模型要依据训练时存入参数的图谱知识生成关系名称。GRIP 的问答微调逐词元监督参考答案，候选列表中的其他标签也为同一道题提供了可比较的答案。我们在生成损失上增加候选对比项，比较正确关系和若干负例在同一提示下的完整标签得分。Soft-Mix 从训练图中过滤已知正关系，再结合均匀抽样与教师引导抽样选取负例。两种语言模型在四个数据集上分别与同起点的纯生成基线配对，八组精确匹配率均有提高，其中 WN18RR 上两种模型的提升均超过 31 个百分点。逐题比较显示，八组模型都减少了候选内错答，但其中七组生成了更多候选外错答。在 FB15k-237 的 Llama 配对中，新增的候选外错误抵消了候选内错误净降幅的 88\%。
+\end{abstract}
+
+\section{引言}
+
+知识图谱用有向关系记录实体之间的事实，为知识补全和自动问答提供依据\cite{ji2022}。 在关系预测中，头实体和尾实体都已知，待补全的是三元组 \((h,?,t)\) 中连接二者的关系\cite{kgbert}。 GRIP 把图谱知识写入语言模型的适配器，测试时模型根据提示中的实体对和候选关系生成关系名称\cite{grip}。
+
+以 FB15k-237\cite{fb} 的一道测试题为例，给定球员 Kasper Schmeichel 和俱乐部 Notts County F.C.，标准关系是“职业运动员效力的球队”。我们的纯生成基线却选了列表中的另一个标签“球队所属运动项目”（附录~\ref{app:repro}）。GRIP 的微调目标对参考答案逐词元计算损失，同一提示下其他完整关系标签的得分并不显式出现在目标中\cite{grip}。 在训练中显式比较完整标签，能否提高自由生成时的关系预测准确率？
+
+我们在 GRIP 的问答微调阶段加入候选级对比学习\cite{grip,cpc}。 对同一道训练题，Soft-Mix 先排除训练图中已知连接这对实体的关系，再用纯生成教师给其余关系打分。学生比较正确标签与两类负例，一类从整个有效负例池均匀抽取，另一类从教师打分靠前的关系中抽取。测试时仍逐词元生成答案，因此模型既可能改正候选之间的混淆，也可能生成列表之外的文本（图~\ref{fig:method}）。
+
+我们在 Qwen 和 Llama 上分别固定图谱适配器起点、训练问答和更新步数，逐题比较两种训练目标。八组比较中，Soft-Mix 都减少了选错候选关系的题数（表~\ref{tab:main}、图~\ref{fig:errors}）。在 WN18RR 上，这些纠错大多转化为精确匹配增益。在 Llama 的 FB15k-237 实验中，新增的候选外错答则抵消了大部分收益（第~\ref{sec:transitions}~节）。
+
+\section{相关工作}
+
+\paragraph{嵌入打分与关系分类。}
+给定实体对后，可以枚举关系并对补全的三元组打分，也可以把关系直接作为分类标签\cite{wang2017,kgbert}。 RotatE 以复数向量的旋转表示关系，并用模型分数给训练负例加权\cite{rotate}。 KG-BERT 则编码实体对的文本描述，为每种关系给出分类分数\cite{kgbert}。 
+
+\paragraph{显式图输入与语言生成。}
+OFA 将文本属性与提示子图组织为分类输入，GOFA 将图神经网络层接入语言模型，使模型能够根据给定的图结构生成答案\cite{ofa,gofa}。 KGT5 把知识图谱补全和问答统一为序列生成\cite{kgt5}。 GS-KGC 在预测缺失实体时把邻域事实和同一查询的其他已知答案写入提示，让模型补出另一个实体\cite{gskgc}。 对于关系生成，GRIP 比较了直接提示、在提示中加入局部边列表，以及预先把图结构写入适配器三种条件\cite{grip}。
+
+\paragraph{参数内图谱推理与候选监督。}
+SimKGC 用来自当前批次、先前批次和查询本身的负例训练实体表示，Qiao 等用序列生成模型为实体对比挑选困难负例\cite{simkgc,qiao}。 本文沿用 GRIP 的参数内关系预测设定\cite{grip}。 每次对比固定头尾实体，替换答案中的关系名称。教师只负责选择训练负例，学生在测试时直接生成关系。
+
+\section{方法}
+
+\subsection{任务定义与整体框架}
+
+设 \(\mathcal E\) 为实体集，\(\mathcal R\) 为关系集。训练图 \(G_{\mathrm{tr}}\subseteq\mathcal E\times\mathcal R\times\mathcal E\) 由有向三元组 \((h,r,t)\) 组成，\(h,t\) 分别是头、尾实体，\(r\) 是从 \(h\) 指向 \(t\) 的关系\cite{ji2022}。 对查询 \((h,?,t)\)，记标准答案为 \(r^+\)\cite{kgbert}。 在 GRIP 的生成式评测中，提示 \(x\) 给出有序实体对与候选关系集合 \(\mathcal C_x\)，模型输出一段文本，从中抽取关系名称与 \(r^+\) 比较\cite{grip}。
+
+训练使用 \(G_{\mathrm{tr}}\) 及由它构造的 \(N\) 条问答 \(\mathcal D_{\mathrm{QA}}=\{(x_i,a_i)\}_{i=1}^{N}\)，其中 \(x_i\) 是提示，\(a_i\) 是参考答案。第一阶段（S1）沿用 GRIP 的图上下文记忆与摘要任务，训练图谱适配器\cite{grip}。 第二阶段（S2）从 S1 保存的状态开始，对全部问答训练答案生成。对其中能在训练图中定位实体对并匹配标准关系的题，Soft-Mix 先用固定教师生成该题的负例清单 \(N_x\)，再用学生当前的参数比较 \(r^+\) 和 \(N_x\)（图~\ref{fig:method}）。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{GRIP-CU_fig1_method.pdf}
+  \caption{Soft-Mix 的训练与评测。训练时，教师 \(T\) 从有效负例池 \(P_x\) 确定高分子集 \(A_x\)，抽样得到固定清单 \(N_x\)。测试时，模型接收实体对和题面候选 \(\mathcal C_x\)，贪心生成关系名称。}
+  \label{fig:method}
+\end{figure}
+
+\subsection{从训练图构造负例清单}
+
+对一条匹配到 \((h,r^+,t)\) 的训练题，负例取自训练图中出现过的关系集合 \(\mathcal R_{\mathrm{tr}}\)。同一对实体可以有多种已知关系，因此除标准答案外，还需排除训练图中从 \(h\) 到 \(t\) 的其他正关系。剩余候选构成该题的有效负例池
+\begin{equation}
+  P_x=\{r\in\mathcal R_{\mathrm{tr}}\mid r\ne r^+,\ (h,r,t)\notin G_{\mathrm{tr}}\}.
+  \label{eq:pool}
+\end{equation}
+构造 \(P_x\) 只查询训练图。测试题面中的 \(\mathcal C_x\) 由评测集给定。
+
+教师与学生用同一规则给候选打分。固定提示 \(x\)，将关系 \(r\) 的名称作为答案续写，其词元序列为 \((y_1,\ldots,y_{L_r})\)。模型参数为 \(\theta\)，\(p_\theta(y_j\mid x,y_{<j})\) 表示给定提示及前 \(j-1\) 个词元后，第 \(j\) 个词元的条件概率。候选分数为
+\begin{equation}
+  s_\theta(x,r)=\frac{1}{L_r}\sum_{j=1}^{L_r}
+    \log p_\theta(y_j\mid x,y_{<j}).
+  \label{eq:candidate}
+\end{equation}
+分母 \(L_r\) 是关系名称的词元数。所有候选共享截至 \texttt{<answer>} 的前缀，计分范围仅含关系名称本身。
+
+先从 \(P_x\) 均匀抽取至多 \(k_u\) 个不同关系。教师 \(T\) 经纯生成训练后固定，按 \(s_T(x,r)\) 降序取至多 \(k_t\) 个关系组成 \(A_x\)，同分时按关系名称排序。
+
+\begin{samepage}
+从 \(A_x\) 引导抽样至多 \(k_g\) 个负例。对非空抽样集合 \(A\)，关系 \(r\in A\) 的初始权重为
+\begin{equation}
+  p_T(r\mid x,A)=\frac{1-\rho}{|A|}
+       +\rho\,\underbrace{\frac{\exp(s_T(x,r)/\tau_T)}
+                {\sum_{u\in A}\exp(s_T(x,u)/\tau_T)}}_{m_T(r\mid x,A)} .
+  \label{eq:mixture}
+\end{equation}
+\end{samepage}
+其中 \(|A|\) 为关系数，\(u\) 遍历 \(A\)，\(m_T\) 是温度 \(\tau_T>0\) 下的教师分布，\(\rho\in[0,1]\) 控制其权重。先取 \(A=A_x\)，剔除已选关系，按剩余权重归一化后不放回抽样。若高分子集用尽仍有空位，在 \(P_x\setminus A_x\) 上按同一规则补抽。两次抽样合并为至多含 \(K=k_u+k_g\) 个不同关系的 \(N_x\)，在学生训练前固定。
+
+\subsection{生成与候选对比训练}
+
+对 \(N_x\) 非空的匹配题，学生用当前参数 \(\theta\) 重新计算候选分数。将正确关系 \(r^+\) 与清单中的负例放入同一个分母，取正确关系的负对数概率作为候选级 InfoNCE 损失\cite{cpc}。
+\begin{equation}
+  \mathcal{L}_{\mathrm{cand}}(x)
+    = -\log
+      \frac{\exp(s_\theta(x,r^+)/\tau)}
+      {\sum_{r\in \{r^+\}\cup N_x}\exp(s_\theta(x,r)/\tau)} .
+  \label{eq:infonce}
+\end{equation}
+其中 \(\tau>0\) 为学生温度。原有的生成损失 \(\mathcal L_{\mathrm{gen}}(x)\) 是参考答案词元上的自回归交叉熵，提示词元由掩码排除。两项共同构成 S2 的训练目标
+\begin{equation}
+  \mathcal L_{\mathrm{S2}}(x)=\mathcal L_{\mathrm{gen}}(x)
+    + \lambda_x\mathcal L_{\mathrm{cand}}(x).
+  \label{eq:joint}
+\end{equation}
+其中 \(\lambda_x\) 为该题的对比权重。有效关系题使用共同的固定值 \(\lambda\)，其余题只计算生成项。纯生成基线（B1）对全部题使用生成项。推理时，两种模型都在完整词表上贪心解码，候选打分和负例清单只用于训练。
+
+\section{实验设置与主结果}
+
+\subsection{实验设置}
+
+\paragraph{数据与评测。}
+我们在 FB15k-237、WN18RR、NELL23K 和 CoDEx-M 上使用 GRIP 的关系预测任务\cite{grip,fb,convE,codex}。 两条训练分支使用全部训练问答，只有表~\ref{tab:sampler} 中的有效关系题参与候选对比。评测对每对模型使用相同的问题、候选顺序与标准答案。每题最多贪心生成 1,000 个新词元，按官方规则抽取并归一化答案，精确匹配率（EM）为与标准答案一致的题数占比。NELL23K 的两份预测均有 4,944 题，按官方加载器口径排除末题，计入 4,943 题。
+
+\paragraph{骨干与训练配对。}
+两种骨干为 Qwen2.5-7B-Instruct 与 Llama-3.1-8B-Instruct。Llama 用自己的分词器重新编码由 Qwen 生成的结构化问答，并单独训练适配器。对每个骨干和数据集，B1 与 Soft-Mix 恢复相同的 S1 权重和优化器状态，使用同一问答集和随机种子 2026，各训练三轮 S2（117 个优化步）。Qwen 主配置按验证集 EM 选定，早期开发也用测试集比较过配置。Llama 沿用选定的配置，在第三轮终点评测。
+
+\paragraph{实现设置。}
+FB15k-237、WN18RR 的 LoRA 秩与缩放参数为 \((24,48)\)，NELL23K、CoDEx-M 为 \((4,8)\)。均匀抽样上限为 \(k_u=6\)，教师高分子集大小至多为 \(k_t=9\)，引导抽样上限为 \(k_g=3\)，每题共取至多 \(K=9\) 个负例。式~\eqref{eq:mixture} 取 \(\rho=0.33,\ \tau_T=1\)，学生对比项取 \(\tau=1,\ \lambda=1\)。七组直接用本组 B1 作教师。Qwen 在 NELL23K 上复用此前训练了 206 步的 B1 教师，配对基线仍训练 117 步。优化器和学习率调度见附录~\ref{app:repro}。
+
+\subsection{主实验结果}
+
+表~\ref{tab:main} 按模型可用的图信息组织基线。上半部分给出 GRIP 报告的图模型、直接提示和局部图提示结果，以及原论文的同骨干成绩\cite{grip}。 下半部分的 B1 与 Soft-Mix 直接检验相同起点和更新步数下加入候选监督的效果。八组 Soft-Mix 的观测 EM 均高于配对 B1，也高于原文对应的 GRIP 数值。WN18RR 上的本地 B1 低于原 GRIP，且原文报告的是五次运行均值，因此图~\ref{fig:gains} 的增益均按本地配对计算\cite{grip}。
+
+\begin{table}[!htbp]
+  \centering
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.09}
+  \caption{关系预测主结果（\%）。外部基线引自 GRIP v2 的表 2 和表 3，缺项用横线表示。列标题下为本地测试题数，粗体标出 Soft-Mix 的本地 EM\cite{grip}。}
+  \label{tab:main}
+  \begin{tabular}{@{}llrrrr@{}}
+  \toprule
+  类别 & 方法 & \shortstack{FB15k-237\\{\small 10,000}} &
+  \shortstack{WN18RR\\{\small 3,134}} &
+  \shortstack{NELL23K\\{\small 4,943}} &
+  \shortstack{CoDEx-M\\{\small 10,311}} \\
+  \midrule
+  图模型 & OFA & 70.84 & 30.96 & -- & -- \\
+         & GOFA & 80.69 & 32.89 & -- & -- \\
+  \addlinespace[3pt]
+  通用语言模型 & Qwen-7B & 79.65 & 14.74 & 77.38 & 83.09 \\
+              & Llama-8B & 56.66 & 28.08 & 20.05 & 71.03 \\
+  \addlinespace[3pt]
+  加入图上下文 & Qwen-7B & 79.19 & 41.19 & 81.38 & 73.32 \\
+              & Llama-8B & 44.68 & 53.86 & 53.33 & 47.46 \\
+  \addlinespace[3pt]
+  参数内方法 & GRIP（Qwen） & 88.75 & 64.30 & 87.74 & 94.42 \\
+             & GRIP（Llama） & 77.79 & 63.26 & 77.40 & 91.58 \\
+  \midrule
+  本地配对 & B1（Qwen） & 88.96 & 55.14 & 87.78 & 94.22 \\
+           & Soft-Mix（Qwen） & \textbf{90.36} & \textbf{88.83} & \textbf{88.35} & \textbf{96.24} \\
+  \addlinespace[3pt]
+           & B1（Llama） & 83.17 & 42.60 & 84.73 & 92.54 \\
+           & Soft-Mix（Llama） & \textbf{84.42} & \textbf{73.90} & \textbf{90.09} & \textbf{96.05} \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+WN18RR 上，两种骨干都取得最大的配对增益。幅度最小的是 Qwen 在 NELL23K 上的比较。该模型改对 178 题，又把原本正确的 150 题答错，增益的 95\% 逐题区间为 \([-0.14,+1.29]\) 个百分点，双侧精确 McNemar 检验给出 \(p=0.136\)。Llama 的四组配对经 Holm 校正后均有 \(p<0.004\)。图~\ref{fig:gains} 的区间以固定模型对为条件，Qwen 的区间为回溯性估计。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{GRIP-CU_fig2_paired_gain.pdf}
+  \caption{随机种子 2026 下 Soft-Mix 相对 B1 的增益。子图 (a) 在同一尺度上显示八组增益，子图 (b) 放大零点附近。误差线和右侧数值均为按题配对重采样 10,000 次得到的 95\% 百分位区间。}
+  \label{fig:gains}
+\end{figure}
+
+\section{实验分析}
+
+\subsection{候选内外的错误转移}
+\label{sec:transitions}
+
+对每道题，先按官方 EM 判定正误，再看错答是否属于该题的候选集合 \(\mathcal C_x\)。一道原先选错候选的题，后来既可能答对，也可能移到候选集合之外。引言中球员与球队的例子属于前者，Soft-Mix 在相同提示下给出了正确关系。另一道关于 Kenneth Branagh 与电影《雷神》的题说明，原本正确的回答也会退步。B1 给出标准标签“导演执导的电影”，Soft-Mix 却生成了题面列表外的“演员参演的电影”（附录~\ref{app:repro}）。
+
+八个固定模型对都减少了候选内错答，只有 Qwen 在 CoDEx-M 上同时减少了候选外错答（图~\ref{fig:errors}a）。抵消现象在 Llama 的 FB15k-237 结果中最明显。候选内错答净少了 1,014 道，候选外错答却净增 889 道，最终只多答对 125 道。查看同一批题的转移矩阵可以看到，原来选错候选的题中，有 899 道确实改对，也有 324 道转成了候选外错答（图~\ref{fig:errors}b）。
+
+这些净收益也集中在特定关系上。我们按各关系在训练图中的三元组数分组。在上述 Llama 配对中，高频组多答对 258 题，低频和中频组合计少答对 133 题。即使在高频组内，按关系等权计算的 EM 仍下降了 1.81 个百分点，按题计的收益集中在其中一部分常见关系上（图~\ref{fig:errors}c）。WN18RR 则呈现另一种分布。上位关系（\emph{hypernym}）和词形派生关系（\emph{derivationally related form}）占测试题的 74.2\%，合计贡献了 Qwen 和 Llama 净增正确题的 77.6\% 和 77.3\%（图~\ref{fig:errors}d）。频次分组与平均方式见附录~\ref{app:repro}。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{GRIP-CU_fig3_error_analysis.pdf}
+  \caption{错误转移与关系频次。子图 (a) 显示错误率变化，(b) 给出每个 B1 状态下的题数及行内占比，(c) 按训练关系频次展示题目加权的 EM 增益，(d) 给出 WN18RR 部分关系的净增正确题数。}
+  \label{fig:errors}
+\end{figure}
+
+\subsection{负例与权重消融及起点对照}
+\label{sec:ablation}
+
+\paragraph{负例构成。}
+主实验把完整候选训练与纯生成相比。要单独考察抽样方式，我们在 Qwen 上固定教师、有效负例池、负例数和损失权重，只把混合抽样换成得分最高的九个有效负例（Top-9 Hard）。表~\ref{tab:control} 中，这一替换在 FB15k-237 和 NELL23K 上产生相反的 EM 变化。前者的候选外错答减少 181 道，候选内错答只多 3 道。后者虽然少了 20 道候选内错答，却多了 57 道候选外错答。这两次替换中，决定总分变化方向的都是候选外错答。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Qwen 对照实验。箭头给出从参照配置到替换配置的方向，差值由未舍入的测试 EM 计算，单位为百分点。}
+  \label{tab:control}
+  \begin{tabular}{llrrr}
+  \toprule
+  数据集 & 配置替换 & 参照 EM（\%） & 替换后 EM（\%） & 差值 \\
+  \midrule
+  FB15k-237 & Soft-Mix \(\to\) Top-9 Hard & 90.36 & 92.14 & \(+1.78\) \\
+  NELL23K & Soft-Mix \(\to\) Top-9 Hard & 88.35 & 87.60 & \(-0.75\) \\
+  \addlinespace[3pt]
+  WN18RR & Calibrated \(\to\) 固定均值 & 77.15 & 81.08 & \(+3.92\) \\
+  NELL23K & Calibrated \(\to\) 打乱权重 & 88.39 & 88.14 & \(-0.24\) \\
+  FB15k-237 & Calibrated \(\to\) 打乱权重 & 90.46 & 90.67 & \(+0.21\) \\
+  \addlinespace[3pt]
+  WN18RR & B1 \(\to\) Soft-Mix（独立 S1） & 51.08 & 80.12 & \(+29.04\) \\
+  NELL23K & B1 \(\to\) Soft-Mix（S2 种子 2027） & 86.65 & 87.50 & \(+0.85\) \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{权重分配。}
+固定负例清单后，Calibrated 变体根据每题教师概率集中在前九个负例上的程度分配对比权重，概率越集中，权重越低。WN18RR 上，把正权重统一替换为其均值、保留 79 道零权重题，所得 EM 更高。再把 NELL23K 和 FB15k-237 各自的权重在题间打乱，前者的 EM 略降，后者略升（表~\ref{tab:control}）。这两组比较没有显示按题分配权重带来一致收益。
+
+\paragraph{独立起点。}
+为检查 WN18RR 的大幅增益是否只出现在原图谱适配器上，我们将 Qwen 的 S1 种子改为 2027，保持 S2 和采样种子为 2026，重新训练教师并抽取负例。新起点下相对 B1 的增益仍超过 29 个百分点，但 Soft-Mix 的绝对 EM 较原起点低了 8.71 个百分点。NELL23K 的补充配对保持原 S1，仅将 S2 和采样种子改为 2027。Soft-Mix 仍高于同起点的 B1，这一次低于原 GRIP 的参考成绩。
+
+\subsection{候选损失的相对权重}
+
+主方法对所有有效题使用相同的对比权重 \(\lambda\)。它控制式~\eqref{eq:joint} 中完整标签比较相对于逐词元生成的比重。表~\ref{tab:lambda} 给出 Qwen 在 NELL23K 上三轮训练的两个开发配置。将 \(\lambda\) 从 0.5 调至 1 时，验证和测试 EM 同向上升。进一步固定 \(\lambda=1\) 并延长训练，五轮和十轮的验证 EM 都低于三轮（附录~\ref{app:repro}）。这组结果支持在该数据集的已测配置中选用三轮、\(\lambda=1\)。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Qwen 在 NELL23K 上的对比权重比较。两组均用随机种子 2026 训练三轮 Soft-Mix，EM 单位为 \%。}
+  \label{tab:lambda}
+  \begin{tabular}{lrr}
+    \toprule
+    候选损失权重 \(\lambda\) & 验证 EM & 测试 EM \\
+    \midrule
+    0.5 & 88.16 & 87.64 \\
+    1.0 & 88.97 & 88.35 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{相同 S2 时间预算下的比较}
+
+在 RTX 3090 上，相同的 117 个更新步中，Soft-Mix 的 S2 训练时间为 B1 的 2.73 至 3.03 倍，教师离线打分另需 0.31 至 7.67 小时（图~\ref{fig:cost}a、附录表~\ref{tab:cost_detail}）。如果把同样的 S2 时间用来训练纯生成基线，差距还剩多少？在 Qwen 的 FB15k-237 对照中，B1 按十轮上限调度学习率，在 Soft-Mix 的 18,958.2 秒预算内用了 18,928.4 秒。验证集从第 117、234 和 354 步的检查点中选中第 117 步。该模型缩小了与 Soft-Mix 的差距，后者的测试 EM 仍高 0.75 个百分点（图~\ref{fig:cost}b）。这里匹配的是 S2 训练循环与保存检查点的耗时。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{GRIP-CU_fig4_accuracy_cost.pdf}
+  \caption{准确率与 S2 训练耗时。子图 (a) 将同一三轮训练对中的 B1 和 Soft-Mix 相连。子图 (b) 中，预算对照 B1 使用训练至第 354 步的总耗时和验证集选定的第 117 步检查点的测试成绩。S2 预算不含教师打分。}
+  \label{fig:cost}
+\end{figure}
+
+\section{讨论与结论}
+
+WN18RR 的结果说明，在参数内关系预测中，比较完整标签可以改变自由生成的答案。解释其增益时需要考虑候选池的大小。该数据集每题有效负例池的中位数为 10，九个负例平均覆盖约九成关系，而同样的预算在 FB15k-237 上只覆盖约 4\%（表~\ref{tab:sampler}）。WN18RR 的主比较同时改变了训练目标和负例监督，单凭这一比较难以分辨教师挑选负例的独立作用。直接替换抽样方式的两个数据集也给出了方向相反的结果。
+
+本文的模型在同一提示下比较完整关系名称，测试时仍可生成任意文本。在这一设定下，少选一个错误候选，并不总能换回一个正确答案。逐题转移把两种去向区分开来，也揭示了原本正确的答复如何变成候选外错误。逐题区间衡量这些固定模型在测试题上的差异。对训练随机性的判断限于 Qwen 的补充配对，时间预算的对照也限于 FB15k-237 的 S2。
+
+\begin{thebibliography}{15}
+\bibitem{ji2022} Shaoxiong Ji, Shirui Pan, Erik Cambria, Pekka Marttinen, and Philip S. Yu.
+  A Survey on Knowledge Graphs: Representation, Acquisition, and Applications.
+  IEEE Transactions on Neural Networks and Learning Systems, 33(2):494--514, 2022.
+  \href{https://arxiv.org/abs/2002.00388}{作者版本}.
+\bibitem{kgbert} Liang Yao, Chengsheng Mao, and Yuan Luo.
+  KG-BERT: BERT for Knowledge Graph Completion.
+  arXiv:1909.03193, 2019. \href{https://arxiv.org/abs/1909.03193}{预印本}.
+\bibitem{grip} Jiarui Feng, Donghong Cai, Yixin Chen, and Muhan Zhang.
+  GRIP: In-Parameter Graph Reasoning through Fine-Tuning Large Language Models.
+  arXiv:2511.07457v2, 2026. \href{https://arxiv.org/html/2511.07457v2}{第 2 版}.
+\bibitem{fb} Kristina Toutanova and Danqi Chen.
+  Observed versus latent features for knowledge base and text inference.
+  CVSC, 2015. \href{https://aclanthology.org/W15-4007/}{论文集}.
+\bibitem{cpc} Aaron van den Oord, Yazhe Li, and Oriol Vinyals.
+  Representation Learning with Contrastive Predictive Coding.
+  arXiv:1807.03748, 2018. \href{https://arxiv.org/abs/1807.03748}{预印本}.
+\bibitem{wang2017} Quan Wang, Zhendong Mao, Bin Wang, and Li Guo.
+  Knowledge Graph Embedding: A Survey of Approaches and Applications.
+  IEEE Transactions on Knowledge and Data Engineering, 29(12), 2017.
+  \href{https://doi.org/10.1109/TKDE.2017.2754499}{期刊论文}.
+\bibitem{rotate} Zhiqing Sun, Zhi-Hong Deng, Jian-Yun Nie, and Jian Tang.
+  RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space.
+  ICLR, 2019. \href{https://arxiv.org/abs/1902.10197}{论文}.
+\bibitem{ofa} Hao Liu, Jiarui Feng, Lecheng Kong, Ningyue Liang, Dacheng Tao, Yixin Chen, and Muhan Zhang.
+  One for All: Towards Training One Graph Model for All Classification Tasks.
+  ICLR, 2024. \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/57faf5642eb06e0602b95f6aa989b38a-Abstract-Conference.html}{论文集}.
+\bibitem{gofa} Lecheng Kong, Jiarui Feng, Hao Liu, Chengsong Huang, Jiaxin Huang, Yixin Chen, and Muhan Zhang.
+  GOFA: A Generative One-For-All Model for Joint Graph Language Modeling.
+  ICLR, 2025. \href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/652c104b5b0652a03684efeaf805463b-Abstract-Conference.html}{论文集}.
+\bibitem{kgt5} Apoorv Saxena, Adrian Kochsiek, and Rainer Gemulla.
+  Sequence-to-Sequence Knowledge Graph Completion and Question Answering.
+  ACL, 2022. \href{https://aclanthology.org/2022.acl-long.201/}{论文集}.
+\bibitem{gskgc} Rui Yang, Jiahao Zhu, Jianping Man, Hongze Liu, Li Fang, and Yi Zhou.
+  GS-KGC: A Generative Subgraph-based Framework for Knowledge Graph Completion with Large Language Models.
+  Information Fusion, 117:102868, 2025. \href{https://doi.org/10.1016/j.inffus.2024.102868}{期刊论文}.
+\bibitem{simkgc} Liang Wang, Wei Zhao, Zhuoyu Wei, and Jingming Liu.
+  SimKGC: Simple Contrastive Knowledge Graph Completion with Pre-trained Language Models.
+  ACL, 2022. \href{https://aclanthology.org/2022.acl-long.295/}{论文集}.
+\bibitem{qiao} Zile Qiao, Wei Ye, Dingyao Yu, Tong Mo, Weiping Li, and Shikun Zhang.
+  Improving Knowledge Graph Completion with Generative Hard Negative Mining.
+  Findings of ACL, 2023. \href{https://aclanthology.org/2023.findings-acl.362/}{论文集}.
+\bibitem{convE} Tim Dettmers, Pasquale Minervini, Pontus Stenetorp, and Sebastian Riedel.
+  Convolutional 2D Knowledge Graph Embeddings.
+  AAAI, 2018. \href{https://ojs.aaai.org/index.php/AAAI/article/view/11573}{论文集}.
+\bibitem{codex} Tara Safavi and Danai Koutra.
+  CoDEx: A Comprehensive Knowledge Graph Completion Benchmark.
+  EMNLP, 2020. \href{https://aclanthology.org/2020.emnlp-main.669/}{论文集}.
+\end{thebibliography}
+
+\appendix
+\section{训练问答、负例覆盖与分阶段耗时}
+\label{app:pool}
+对每道有效训练题，数量覆盖率为 \(\lvert N_x\rvert/\lvert P_x\rvert\)，教师概率质量为 \(\sum_{r\in N_x}m_T(r\mid x,P_x)\)，其中 \(m_T\) 取式~\eqref{eq:mixture} 中按全池归一化的教师分布。表~\ref{tab:sampler} 对正权重题取平均。对同一道题，若教师概率质量高于数量覆盖率，抽中关系的平均教师概率便高于全池平均值。
+
+\begin{table}[htbp]
+  \centering
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{冻结的 Soft-Mix 负例清单统计。零权重题目仍用于生成训练。池大小为有效负例数的中位数。数量覆盖率与教师概率质量均以百分比表示。}
+  \label{tab:sampler}
+  \begin{tabular}{llrrrrrr}
+  \toprule
+  骨干 & 数据集 & 问答总数 & 有效题数 & 零权重 & 池大小 & 覆盖率 & 教师概率质量 \\
+  \midrule
+  Qwen & FB15k-237 & 19,845 & 3,021 & 0 & 232 & 3.88 & 12.91 \\
+  Qwen & WN18RR & 19,782 & 2,697 & 79 & 10 & 90.01 & 96.96 \\
+  Qwen & NELL23K & 19,808 & 3,030 & 0 & 197 & 4.57 & 12.43 \\
+  Qwen & CoDEx-M & 19,798 & 2,758 & 202 & 50 & 18.00 & 56.48 \\
+  \midrule
+  Llama & FB15k-237 & 19,845 & 3,021 & 0 & 232 & 3.88 & 11.78 \\
+  Llama & WN18RR & 19,782 & 2,697 & 79 & 10 & 90.01 & 96.80 \\
+  Llama & NELL23K & 19,808 & 3,030 & 0 & 197 & 4.57 & 10.31 \\
+  Llama & CoDEx-M & 19,798 & 2,758 & 202 & 50 & 18.00 & 55.47 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+“有效题数”指可唯一定位实体对、匹配标准关系且有可用负例的关系题。“零权重”仅统计进入关系题匹配流程后，因实体标识缺失或歧义而停用候选损失的题。全部问答都参与生成训练。
+
+表~\ref{tab:cost_detail} 汇总各阶段的实际耗时。七组直接复用配对 B1 作教师。Qwen 的 NELL23K 教师来自另一次 206 步训练。Llama 的阶段合计来自运行记录，包含验证、测试解码和负例清单构造，问答沿用已有数据。
+
+\begin{table}[htbp]
+  \centering
+  \setlength{\tabcolsep}{4.3pt}
+  \caption{各阶段耗时（小时）。B1、教师和 Soft-Mix 列记录各自的 S2 训练时间。“同 B1”表示同一次训练。横线表示运行记录缺少实测时间。}
+  \label{tab:cost_detail}
+  \begin{tabular}{@{}llrrrrrrr@{}}
+  \toprule
+  骨干 & 数据集 & 共享 S1 & B1 & 教师 & 打分 & Soft-Mix & 测试 & 阶段合计 \\
+  \midrule
+  Qwen & FB15k-237 & 14.84 & 1.74 & 同 B1 & 6.19 & 5.27 & -- & -- \\
+  Qwen & WN18RR & 7.61 & 1.86 & 同 B1 & 0.31 & 5.26 & -- & -- \\
+  Qwen & NELL23K & 3.77 & 1.81 & 3.18 & 4.86 & 5.02 & -- & -- \\
+  Qwen & CoDEx-M & 11.04 & 1.80 & 同 B1 & 1.19 & 4.92 & -- & -- \\
+  \midrule
+  Llama & FB15k-237 & 17.01 & 2.13 & 同 B1 & 7.67 & 6.26 & 2.47 & 38.03 \\
+  Llama & WN18RR & 8.65 & 2.21 & 同 B1 & 0.37 & 6.32 & 0.65 & 18.85 \\
+  Llama & NELL23K & 4.26 & 1.97 & 同 B1 & 6.17 & 5.80 & 1.33 & 20.87 \\
+  Llama & CoDEx-M & 12.55 & 2.09 & 同 B1 & 1.51 & 5.87 & 1.91 & 25.88 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{复现设置与记录}
+\label{app:repro}
+
+\paragraph{优化与适配器。}
+LoRA 作用于 MLP 的下投影、上投影和门控投影。S1 最多训练一轮，损失阈值为 \(0.15\)。S2 的单设备批大小为 1，梯度累积步数为 512，学习率为 \(10^{-3}\) 并采用线性调度，权重衰减为 \(10^{-4}\)，AdamW 的 \(\epsilon\) 为 \(10^{-4}\)，梯度范数上限为 1。
+
+\paragraph{训练轮数诊断。}
+NELL23K 的 Qwen Soft-Mix 在 \(\lambda=1\) 下另外评估了五轮和十轮的验证集成绩，分别为 87.58\% 和 83.72\%。三轮成绩见表~\ref{tab:lambda}。
+
+\paragraph{归档。}
+复现包的 \texttt{run\_provenance.json} 记录各阶段的运行命令、模型与输入标识、采样条件和逐题预测文件。配对汇总包含在 \texttt{paired\_evidence.json}，校验脚本从转移计数重算分数。NELL23K 的官方加载器对照排除 \texttt{nell23k:test:4943}。包内提供分析与绘图代码。
+
+\paragraph{频次分组与案例。}
+在各数据集出现于训练图的关系上，按三元组数取最近秩的三分之一和三分之二分位点，将同频关系归入同组。按题计算的 EM 给予每道测试题相同权重，按关系计算则给予有测试题的每种关系相同权重。
+
+案例均来自 Qwen 在 FB15k-237 上的固定配对，分别取各自转移类型中测试序号最小的一题。对 \texttt{fb15k237:test:9}，B1 的输出为 \emph{Sport of a Sports Team}，Soft-Mix 的输出与标准标签 \emph{Teams of a Professional Athlete} 一致。对 \texttt{fb15k237:test:61}，B1 输出标准标签 \emph{Films Directed by a Director}，Soft-Mix 输出 \emph{Films Featuring an Actor}。文中的中文译名仅用于说明，EM 按原文标签计算。
+
+\end{document}

@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}{figures/}}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\floatsep}{11pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\hypersetup{pdftitle={Contrastive Candidate Training for In-Parameter Knowledge Graph Relation Prediction}}
+
+\title{Contrastive Candidate Training for In-Parameter\\Knowledge Graph Relation Prediction}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In-parameter knowledge graph models learn to generate answers from graph-specific adapters. Relation prediction also requires separating the correct label from alternatives that can fit the same entity pair. We add a contrastive loss over relation continuations to second-stage answer training. Soft-Mix draws negatives from a training-graph-filtered pool, combining uniform sampling with a mixture guided by scores from a generation-only teacher. Across four datasets and two language-model backbones, Soft-Mix improves exact match in all eight fixed comparisons with a locally trained generation-only baseline. The largest gains occur on WN18RR, where a separate Qwen initialization retains a 29.04 percentage point paired gain. On Llama FB15k-237, aggregate exact match increases while the low- and middle-frequency relation groups lose accuracy. Paired predictions show that fewer in-list errors can coexist with more answers outside the list. The experiments characterize when candidate supervision helps, which errors remain, and the cost of adding this training signal.
+\end{abstract}
+
+\section{Introduction}
+
+An entity pair can support several plausible relation labels. A relation prediction model may recognize both entities and still confuse \emph{cast member} with \emph{director} or return a relation outside the supplied candidate list. These failures matter when the model answers using knowledge acquired during graph-specific fine-tuning. GRIP trains a LoRA adapter on graph structural tasks and on graph-derived questions, then uses the adapter to answer queries with the graph stored in model parameters. We study how its second-stage training objective affects the model's discrimination among relations. \cite{grip}
+
+Answer-token supervision increases the likelihood of the target continuation. A candidate comparison adds a second signal that operates at the level of complete answers. Given the same prompt, it uses the model's relative scores for the gold relation and a set of negative relations. Selecting these negatives requires deciding both which labels count as valid alternatives and which are informative for a particular query. We remove relations supported by the training graph for that entity pair and combine uniform sampling with sampling guided by a generation-only model's high-scoring alternatives.
+
+We evaluate this intervention through matched B1 and Soft-Mix pairs. The two arms share the graph adapter and optimizer state at the start of second-stage training, the training questions, and the number of optimizer steps. We assess the method across four relation prediction datasets on Qwen2.5 and Llama 3.1. We then trace correctness changes by question and relation frequency, examine sampling and weighting alternatives, and measure the time needed for teacher scoring and student training. These comparisons connect aggregate accuracy to the model's actual generated answers.
+
+\section{Related work}
+
+\paragraph{Language models for graph completion.}
+KG-BERT uses language-model encodings of graph text and includes a relation classification model for a given pair of entities. KGT5 casts knowledge graph completion and graph question answering as sequence-to-sequence prediction. GRIP organizes fine-tuning around graph structure and task supervision so that a graph-specific LoRA adapter can answer queries without an explicit graph in the input. We use this two-stage setting to study a relation candidate objective while retaining autoregressive answer generation. \cite{kgbert,kgt5,grip}
+
+\paragraph{Contrastive learning and negative selection.}
+RotatE uses model scores to weight negatives for embedding-based link prediction. SimKGC contrasts text-encoded entities with in-batch, pre-batch, and self-negatives. Generative hard negative mining uses sequence-to-sequence models to find difficult examples for learning entity representations. Those approaches establish several ways to select informative negatives. Here, the scored alternatives are complete relation answer continuations for the same prompt, and the student uses them alongside the answer-token objective. The Top-9 control tests the effect of restricting selection to the hardest valid relations at the same candidate count. \cite{rotate,simkgc,qiao}
+
+\section{Method}
+
+\paragraph{Task and training stages.}
+Let \(G_{\mathrm{train}}\) be the graph of training triples, and let \(x\) denote the model prompt for a question. A relation prediction query specifies two entities and provides a candidate list at evaluation. The output is a textual relation label. Stage~1 (S1) applies the graph-structure training of GRIP and saves the LoRA adapter and optimizer state. Stage~2 (S2) uses generated training question--answer pairs. B1 trains on the gold answer tokens. Soft-Mix starts from the same S1 state and uses the same answer-token training data, adding the candidate objective on relation QA that match the training graph. Figure~\ref{fig:method} shows the two paths through S2. \cite{grip}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{GRIP-CU_fig1_method.pdf}
+  \caption{Training and evaluation. Both S2 branches start from the same S1 adapter and optimizer state. Dashed arrows trace the training-only candidate supervision. Up to nine distinct negatives are frozen per eligible question. For Qwen on NELL23K, the teacher is a historical B1 checkpoint. Both adapters use the same greedy decoding and answer normalization at test time.}
+  \label{fig:method}
+\end{figure}
+
+\paragraph{Candidate scores.}
+For a relation \(r\), let \(y(x,r)=(y_1,\dots,y_{L_r})\) be the corresponding answer continuation. We score the continuation by its mean token log probability,
+\begin{equation}
+  s_\theta(x,r)=\frac{1}{L_r}\sum_{j=1}^{L_r}
+    \log p_\theta(y_j\mid x,y_{<j}).
+  \label{eq:candidate}
+\end{equation}
+Each candidate for a question uses the same prompt. The mean score makes the comparison across continuations of different token lengths explicit. The generation loss uses the gold completion and its answer-token mask.
+
+\paragraph{Training-only negative pools.}
+For an eligible relation question, we take the relation vocabulary from the training graph. We exclude the matched gold relation and any other known training relation between the same entities. Let \(P_x\) be the resulting pool. A fixed B1 teacher computes the scores in Equation~\ref{eq:candidate} on training relation questions. For a nonempty subset \(A\) of the valid pool, define the teacher mass as
+\begin{equation}
+  m_T(r \mid x,A)
+  = \frac{\exp(s_T(x,r)/\tau_T)}
+          {\sum_{r' \in A} \exp(s_T(x,r')/\tau_T)}, \qquad r\in A .
+  \label{eq:teacher}
+\end{equation}
+The teacher temperature is \(\tau_T=1\). Training QA that lack an eligible contrastive comparison still contribute their original generation loss.
+
+\paragraph{Soft-Mix sampling.}
+We draw up to six distinct relations uniformly from \(P_x\). Let \(A_x\) contain up to nine valid negatives with the highest teacher scores, with a deterministic tie order. For the remaining slots, up to three, we draw from \(A_x\) using
+\begin{equation}
+  p_T(r \mid x,A_x) = (1-\rho)\lvert A_x\rvert^{-1}
+    + \rho\,m_T(r\mid x,A_x), \qquad \rho=0.33.
+  \label{eq:mixture}
+\end{equation}
+We remove the uniform selections and renormalize the remaining weights at each draw. If the shortlist is exhausted, available slots are filled from the remaining ranked pool using the same mixture rule. The resulting \(N_x\subseteq P_x\) has at most nine unique labels. The lists are frozen before training the Soft-Mix branch.
+
+\paragraph{S2 optimization.}
+For a matched gold relation \(r^+\) and a nonempty \(N_x\), the candidate objective is
+\begin{equation}
+  \mathcal{L}_{\mathrm{cand}}(x)
+    = -\log
+      \frac{\exp(s_\theta(x,r^+)/\tau)}
+      {\exp(s_\theta(x,r^+)/\tau)
+       +\sum_{r\in N_x}\exp(s_\theta(x,r)/\tau)} .
+  \label{eq:infonce}
+\end{equation}
+This is an InfoNCE loss over answer continuations. Its score gradient for a negative is proportional to that negative's normalized probability among the compared continuations. The S2 loss combines \(\mathcal{L}_{\mathrm{gen}}\) with \(\lambda_x\mathcal{L}_{\mathrm{cand}}\). For the main Soft-Mix configuration, \(\tau=1\), and \(\lambda_x=1\) for eligible candidates and zero for the other QA. The teacher and frozen lists supply candidate supervision. The student computes the logits in Equation~\ref{eq:infonce} using its current adapter. \cite{cpc}
+
+\paragraph{Inference.}
+We present the test entity pair and its candidate list to the model and decode greedily. The official extractor and normalizer map the response to the string compared with the reference. Generation can produce labels outside the candidate list, which we track in the error analysis.
+
+\section{Experiments}
+
+\subsection{Setup}
+
+We evaluate FB15k-237, WN18RR, NELL23K, and CoDEx-M as relation prediction tasks. Within each dataset the model pairs receive the same prompts, candidate order, and answers. Our metric is exact match (EM) after official parsing and normalization, with a greedy generation limit of 1,000 new tokens. The NELL23K main evaluation follows the official loader's 4,943-question scope. The source prediction files contain 4,944 questions, and the same final ID is omitted in both arms. \cite{grip,fb,convE,codex}
+
+B1 and Soft-Mix train for three S2 epochs and 117 optimizer steps from the same S1 checkpoint and optimizer state. The LoRA rank and alpha are \((24,48)\) on FB15k-237 and WN18RR and \((4,8)\) on NELL23K and CoDEx-M. The adapters target the MLP down, up, and gate projections. S1 has a one-epoch cap with a loss threshold of \(0.15\). The S2 run uses a per-device batch size of one, gradient accumulation of 512, a learning rate of \(10^{-3}\) with linear scheduling, weight decay of \(10^{-4}\), Adam epsilon of \(10^{-4}\), and a gradient norm cap of one.
+
+We use Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct. The Llama runs retain the structured QA originally generated with Qwen, tokenize them with Llama, and train the S1 and S2 adapters on that backbone. The Qwen main setting was selected by validation EM during development. The Llama experiments use the same recipe and evaluate the third-epoch endpoint. The earlier development campaign also compared Qwen configurations on the test sets.
+
+\subsection{Matched results}
+
+Table~\ref{tab:main} presents the paired results. The largest differences are on WN18RR, where the local B1 values also trail the reported GRIP references. Qwen on NELL23K corrects 178 B1 errors and introduces 150 regressions, resulting in a 0.57~pp gain with a paired interval of \([-0.14,+1.29]\)~pp and an exact McNemar \(p\)-value of 0.136. All four Llama comparisons have Holm-adjusted \(p<0.004\). Figure~\ref{fig:gains} plots the 95\% intervals from 10,000 paired question resamples, conditional on the trained model pairs. The Qwen intervals were computed retrospectively.
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Exact match (\%) for the fixed seed-2026 evaluation. \(\Delta\) is Soft-Mix minus local B1 in percentage points (pp). Reference values are from the same backbone family in GRIP v2, Tables 2--3. Its WN18RR references are five-run averages. Local estimates come from single runs under the three-epoch protocol. \cite{grip}}
+  \label{tab:main}
+  \begin{tabular}{llrrrrr}
+  \toprule
+  Backbone & Dataset & Test QA & GRIP & Local B1 & Soft-Mix & \(\Delta\) (pp) \\
+  \midrule
+  Qwen & FB15k-237 & 10,000 & 88.75 & 88.96 & \textbf{90.36} & \(+1.40\) \\
+  Qwen & WN18RR & 3,134 & 64.30 & 55.14 & \textbf{88.83} & \(+33.69\) \\
+  Qwen & NELL23K & 4,943 & 87.74 & 87.78 & \textbf{88.35} & \(+0.57\) \\
+  Qwen & CoDEx-M & 10,311 & 94.42 & 94.22 & \textbf{96.24} & \(+2.02\) \\
+  \midrule
+  Llama & FB15k-237 & 10,000 & 77.79 & 83.17 & \textbf{84.42} & \(+1.25\) \\
+  Llama & WN18RR & 3,134 & 63.26 & 42.60 & \textbf{73.90} & \(+31.30\) \\
+  Llama & NELL23K & 4,943 & 77.40 & 84.73 & \textbf{90.09} & \(+5.36\) \\
+  Llama & CoDEx-M & 10,311 & 91.58 & 92.54 & \textbf{96.05} & \(+3.51\) \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{GRIP-CU_fig2_paired_gain.pdf}
+  \caption{Soft-Mix gains over B1 for the seed-2026 model pairs. Panel (a) shows all eight gains on one scale. Panel (b) enlarges the region around zero. Whiskers and numeric intervals give the 95\% percentile intervals from 10,000 paired resamples of test questions.}
+  \label{fig:gains}
+\end{figure}
+
+\subsection{Sampling, weighting, and initialization}
+
+We replace Soft-Mix with the teacher's top nine valid negatives while freezing the candidate count and fixed weight. Top-9 improves Qwen FB15k-237 by 1.78~pp and lowers NELL23K EM by 0.75~pp. The FB15k-237 substitution also reduces out-of-list errors from 460 to 279. Thus, increasing emphasis on high-scoring negatives changes both accuracy and error type, with different outcomes across the two datasets.
+
+The Calibrated weight controls hold the negative identities fixed. On WN18RR, using the mean weight of the eligible questions in place of its original question-specific values raises EM by 3.92~pp. The 79 explicitly zero-weight questions keep weight zero. Shuffling weights within NELL23K and FB15k-237 produces small changes in opposite directions. Table~\ref{tab:control} shows the measured comparisons.
+
+\begin{table}[tbp]
+  \centering
+  \small
+  \caption{Qwen controls. The change is the right-hand test EM minus the left-hand test EM, in pp. The independent S1 row uses a new teacher and frozen list derived from the changed initialization.}
+  \label{tab:control}
+  \begin{tabular}{llrrr}
+  \toprule
+  Dataset & Comparison & Left (\%) & Right (\%) & \(\Delta\) (pp) \\
+  \midrule
+  FB15k-237 & Soft-Mix \(\to\) Top-9 Hard & 90.36 & 92.14 & \(+1.78\) \\
+  NELL23K & Soft-Mix \(\to\) Top-9 Hard & 88.35 & 87.60 & \(-0.75\) \\
+  WN18RR & Calibrated \(\to\) fixed mean & 77.15 & 81.08 & \(+3.92\) \\
+  NELL23K & Calibrated \(\to\) shuffled weights & 88.39 & 88.14 & \(-0.24\) \\
+  FB15k-237 & Calibrated \(\to\) shuffled weights & 90.46 & 90.67 & \(+0.21\) \\
+  WN18RR & B1 \(\to\) Soft-Mix, independent S1 & 51.08 & 80.12 & \(+29.04\) \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+The independent WN18RR start changes the S1 seed to 2027 and keeps the S2 and sampling seed at 2026. It trains a new B1 teacher and regenerates the sampler inputs. Soft-Mix's absolute EM drops by 8.71~pp from the original S1 run, while the gain over the corresponding B1 remains large. A separate Qwen NELL23K run keeps the original S1 and changes the S2 seed to 2027. It gives 87.50\% test EM, below the 87.74\% GRIP reference, with a 0.85~pp gain over its local B1.
+
+\subsection{Error transitions and relation frequency}
+
+We classify predictions as correct, wrong within the question's candidate list, or wrong outside it. In-list errors fall in all eight comparisons, and out-of-list errors rise in seven. The Llama FB15k-237 pair shows how these changes can offset one another. Of B1's in-list errors, 899 become correct and 324 move outside the list. Another 640 previously correct answers move outside the list. Overall the model gains 125 correct answers, with 1,014 fewer in-list errors and 889 more out-of-list errors.
+
+{\clubpenalties 2 10000 0\relax
+To locate this change across relations, we group relation types according to their counts of training triples. The cutoffs are the one-third and two-thirds nearest-rank quantiles within each graph. On Llama FB15k-237, question-weighted EM changes by \(-9.90\)~pp for low-frequency relations (414 questions), \(-8.44\)~pp for middle-frequency relations (1,090 questions), and \(+3.04\)~pp for high-frequency relations (8,496 questions). The high-frequency group contributes 258 net additional correct answers. The other groups lose 133. Equal weighting of relations in the high-frequency group gives \(-1.81\)~pp, indicating that improvements concentrate among particular common relations.\par}
+
+On WN18RR, \emph{hypernym} and \emph{derivationally related form} jointly account for 819 of Qwen's 1,056 net corrections and 758 of Llama's 981. They cover 2,325 of the 3,134 test questions. Figure~\ref{fig:errors} shows the paired transitions and the concentration of changes. Appendix~\ref{app:pool} reports the size and teacher mass of the sampled negative pools.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{GRIP-CU_fig3_error_analysis.pdf}
+  \caption{Error transitions and relation frequency. Panel (a) shows error rate changes. Panel (b) gives counts and percentages within each B1 row. Panel (c) gives question-weighted EM gains by training relation frequency. Panel (d) gives net additional correct answers for selected WN18RR relations.}
+  \label{fig:errors}
+\end{figure}
+
+\subsection{Training cost}
+
+On an RTX 3090, Soft-Mix takes 2.73--3.03 times the S2 training time of the matched B1 at three epochs. Teacher scoring adds 0.31--7.67 hours across the eight runs. Table~\ref{tab:cost} reports S2 time and Appendix~\ref{app:pool} lists the duration of the shared S1 and teacher-scoring stages. The Qwen NELL23K teacher was trained for 206 steps, distinct from the matched baseline run of 117 steps.
+
+\begin{table}[tbp]
+  \centering
+  \small
+  \caption{S2 trainer time in hours for the fixed three-epoch comparisons.}
+  \label{tab:cost}
+  \begin{tabular}{lrrrr}
+  \toprule
+  Dataset & Qwen B1 & Qwen Soft-Mix & Llama B1 & Llama Soft-Mix \\
+  \midrule
+  FB15k-237 & 1.74 & 5.27 & 2.13 & 6.26 \\
+  WN18RR & 1.86 & 5.26 & 2.21 & 6.32 \\
+  NELL23K & 1.81 & 5.02 & 1.97 & 5.80 \\
+  CoDEx-M & 1.80 & 4.92 & 2.09 & 5.87 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+The Qwen FB15k-237 budget control gives B1 the Soft-Mix S2 training budget of 18,958.2 seconds. B1 runs for 18,928.4 seconds and reaches step 354. Among checkpoints at steps 117, 234, and 354, validation EM selects step 117. That model reaches 89.61\% test EM, 0.75~pp below Soft-Mix. Figure~\ref{fig:cost} places the control at its total spent S2 budget. The budget measures the active S2 loop and checkpoint writes. The teacher-scoring stage and the other training and evaluation phases have separate costs.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{GRIP-CU_fig4_accuracy_cost.pdf}
+  \caption{Accuracy and S2 training time. Panel (a) connects B1 and Soft-Mix for each three-epoch pair. In panel (b), the budget B1 point uses the time spent through step 354 and the test score of its validation-selected checkpoint at step 117. The S2 budget excludes teacher scoring.}
+  \label{fig:cost}
+\end{figure}
+
+\section{Discussion and limitations}
+
+The candidate loss directly changes competition among the sampled relation continuations. Free generation can still favor an unscored continuation, which is consistent with the observed increase in out-of-list errors. The contrastive pool depends on the training vocabulary and the teacher. On WN18RR, a nine-negative sample covers most of the valid pool for eligible questions, so the paired result measures the full recipe under a small candidate vocabulary. The results on the larger FB15k-237 pool show that this recipe can shift performance toward common relations. Together with the Top-9 comparison, these observations motivate treating the pool and its coverage as part of the experimental setting.
+
+Our main estimates are conditional on one trained pair per dataset and backbone. Question resampling measures variation over evaluation items, and the additional seeds cover selected Qwen comparisons. Historical GRIP results provide a reference under a different training and candidate-construction protocol. The experiment evaluates relation prediction with candidate-bearing prompts. It supports claims about the generated relation labels and the sampled-candidate objective in that setting.
+
+\section{Conclusion}
+
+Candidate contrastive training gives a graph-adapted language model a direct learning signal for relation alternatives while preserving its answer-token objective. The paired experiments connect improved exact match with reductions in candidate confusions and show where those gains are offset by outputs outside the list. Reporting these error transitions, relation frequency groups, and training budgets makes the aggregate improvement interpretable across datasets and backbones.
+
+\begin{thebibliography}{10}
+\bibitem{grip} Jiarui Feng, Donghong Cai, Yixin Chen, and Muhan Zhang.
+  GRIP: In-Parameter Graph Reasoning through Fine-Tuning Large Language Models.
+  arXiv:2511.07457v2, 2026. \href{https://arxiv.org/html/2511.07457v2}{Version 2}.
+\bibitem{kgbert} Liang Yao, Chengsheng Mao, and Yuan Luo.
+  KG-BERT: BERT for Knowledge Graph Completion.
+  arXiv:1909.03193, 2019. \href{https://arxiv.org/abs/1909.03193}{Preprint}.
+\bibitem{kgt5} Apoorv Saxena, Adrian Kochsiek, and Rainer Gemulla.
+  Sequence-to-Sequence Knowledge Graph Completion and Question Answering.
+  ACL, 2022. \href{https://aclanthology.org/2022.acl-long.201/}{Proceedings}.
+\bibitem{rotate} Zhiqing Sun, Zhi-Hong Deng, Jian-Yun Nie, and Jian Tang.
+  RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space.
+  ICLR, 2019. \href{https://arxiv.org/abs/1902.10197}{Paper}.
+\bibitem{simkgc} Liang Wang, Wei Zhao, Zhuoyu Wei, and Jingming Liu.
+  SimKGC: Simple Contrastive Knowledge Graph Completion with Pre-trained Language Models.
+  ACL, 2022. \href{https://aclanthology.org/2022.acl-long.295/}{Proceedings}.
+\bibitem{qiao} Zile Qiao, Wei Ye, Dingyao Yu, Tong Mo, Weiping Li, and Shikun Zhang.
+  Improving Knowledge Graph Completion with Generative Hard Negative Mining.
+  Findings of ACL, 2023. \href{https://aclanthology.org/2023.findings-acl.362/}{Proceedings}.
+\bibitem{cpc} Aaron van den Oord, Yazhe Li, and Oriol Vinyals.
+  Representation Learning with Contrastive Predictive Coding.
+  arXiv:1807.03748, 2018. \href{https://arxiv.org/abs/1807.03748}{Preprint}.
+\bibitem{fb} Kristina Toutanova and Danqi Chen.
+  Observed versus latent features for knowledge base and text inference.
+  CVSC, 2015. \href{https://aclanthology.org/W15-4007/}{Proceedings}.
+\bibitem{convE} Tim Dettmers, Pasquale Minervini, Pontus Stenetorp, and Sebastian Riedel.
+  Convolutional 2D Knowledge Graph Embeddings.
+  AAAI, 2018. \href{https://ojs.aaai.org/index.php/AAAI/article/view/11573}{Proceedings}.
+\bibitem{codex} Tara Safavi and Danai Koutra.
+  CoDEx: A Comprehensive Knowledge Graph Completion Benchmark.
+  EMNLP, 2020. \href{https://aclanthology.org/2020.emnlp-main.669/}{Proceedings}.
+\end{thebibliography}
+
+\appendix
+\section{Training QA and negative pool statistics}
+\label{app:pool}
+We compute the sampled share as \(\lvert N_x\rvert/\lvert P_x\rvert\) and the covered teacher mass as \(\sum_{r\in N_x}m_T(r\mid x,P_x)\). Table~\ref{tab:sampler} averages both quantities over relation questions with positive contrastive weight. On WN18RR, the median valid pool contains ten relations and the sampler covers about 90\% of it by count. On FB15k-237, the corresponding values are 232 and 3.88\%. The gaps between count share and teacher mass show how the selected lists emphasize higher-scoring labels. The statistics are descriptive of the frozen samplers.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{Frozen Soft-Mix sampler statistics. Zero-weight rows remain in the generation training data. Pool size is the median number of valid negatives. Share and mass are percentages.}
+  \label{tab:sampler}
+  \begin{tabular}{llrrrrrr}
+  \toprule
+  Backbone & Dataset & All QA & Eligible QA & Zero rows & Pool size & Share & Mass \\
+  \midrule
+  Qwen & FB15k-237 & 19,845 & 3,021 & 0 & 232 & 3.88 & 12.91 \\
+  Qwen & WN18RR & 19,782 & 2,697 & 79 & 10 & 90.01 & 96.96 \\
+  Qwen & NELL23K & 19,808 & 3,030 & 0 & 197 & 4.57 & 12.43 \\
+  Qwen & CoDEx-M & 19,798 & 2,758 & 202 & 50 & 18.00 & 56.48 \\
+  \midrule
+  Llama & FB15k-237 & 19,845 & 3,021 & 0 & 232 & 3.88 & 11.78 \\
+  Llama & WN18RR & 19,782 & 2,697 & 79 & 10 & 90.01 & 96.80 \\
+  Llama & NELL23K & 19,808 & 3,030 & 0 & 197 & 4.57 & 10.31 \\
+  Llama & CoDEx-M & 19,798 & 2,758 & 202 & 50 & 18.00 & 55.47 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+The zero-weight rows in WN18RR and CoDEx-M reflect missing or ambiguous full entity identity. Since they stay in the generation data, both S2 arms retain the same answer supervision. Eligible QA define the scope of the candidate loss.
+
+Table~\ref{tab:cost_detail} separates the shared S1 stage from teacher training and candidate scoring. In seven comparisons, the matched B1 is also the teacher, so its training time serves both roles. The Qwen NELL23K score table uses a distinct 206-step teacher. The Llama end-to-end column sums the archived stage wall times, including validation within the training stages and test decoding. Llama reuses previously generated QA.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Recorded stage durations in hours. S2 times are reported separately in Table~\ref{tab:cost}. Dashes denote unavailable stage wall times in these records.}
+  \label{tab:cost_detail}
+  \begin{tabular}{llrrrrr}
+  \toprule
+  Backbone & Dataset & Shared S1 & Teacher S2 & Scoring & Tests & Stage total \\
+  \midrule
+  Qwen & FB15k-237 & 14.84 & 1.74 & 6.19 & -- & -- \\
+  Qwen & WN18RR & 7.61 & 1.86 & 0.31 & -- & -- \\
+  Qwen & NELL23K & 3.77 & 3.18 & 4.86 & -- & -- \\
+  Qwen & CoDEx-M & 11.04 & 1.80 & 1.19 & -- & -- \\
+  \midrule
+  Llama & FB15k-237 & 17.01 & 2.13 & 7.67 & 2.47 & 38.03 \\
+  Llama & WN18RR & 8.65 & 2.21 & 0.37 & 0.65 & 18.85 \\
+  Llama & NELL23K & 4.26 & 1.97 & 6.17 & 1.33 & 20.87 \\
+  Llama & CoDEx-M & 12.55 & 2.09 & 1.51 & 1.91 & 25.88 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Reproduction records}
+The supplementary archive contains the fixed-run commands and configurations, model and input identities, sampler eligibility checks, paired aggregate data, and a verifier that reconstructs the scores from the stored transitions. The same archive identifies the source prediction files for per-question recomputation. All main comparisons use seed 2026. NELL23K omits \texttt{nell23k:test:4943} in the official-loader comparison. Figure sources accompany the analysis data.
+
+\end{document}
