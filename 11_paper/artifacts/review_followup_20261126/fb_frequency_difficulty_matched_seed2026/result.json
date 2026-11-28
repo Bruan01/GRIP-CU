@@ -1,0 +1,100 @@
+{
+  "status": "completed",
+  "at": "2026-11-28T02:22:04.793067+00:00",
+  "experiment_id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
+  "dataset": "fb15k237_2",
+  "seed": 2026,
+  "n": 10000,
+  "full_correct": 8990,
+  "random9_correct": 8648,
+  "frequency_difficulty_matched_correct": 8906,
+  "frequency_difficulty_matched_em": 0.8906,
+  "full_minus_frequency_difficulty_matched": {
+    "n": 10000,
+    "left": "full",
+    "right": "frequency_difficulty_matched",
+    "delta_left_minus_right_pp": 0.84,
+    "net_correct": 84,
+    "paired_counts": {
+      "both_correct": 8602,
+      "rescue": 388,
+      "regression": 304,
+      "both_wrong": 706
+    }
+  },
+  "frequency_difficulty_matched_minus_random9": {
+    "n": 10000,
+    "left": "frequency_difficulty_matched",
+    "right": "random9",
+    "delta_left_minus_right_pp": 2.58,
+    "net_correct": 258,
+    "paired_counts": {
+      "both_correct": 8353,
+      "rescue": 553,
+      "regression": 295,
+      "both_wrong": 799
+    }
+  },
+  "preparation_audit": {
+    "n_qa": 12136,
+    "listed_qa": 3109,
+    "k": 9,
+    "seed": 2026,
+    "exact_full_replayed_rows": 3109,
+    "exact_joint_bin_match_rows": 3109,
+    "frequency_bin_rule": "floor_log2_train_edge_count",
+    "difficulty_bin_rule": "five_per_query_train_only_score_gap_quantiles_equal_gaps_together",
+    "matching_scope": "exact per-query joint-bin quotas; score-gap bins derived from frozen B1 train-only scores",
+    "train_only": true,
+    "same_legal_pool": true,
+    "same_non_candidate_metadata": true,
+    "fallback_count": 0,
+    "changed_candidate_set_questions": 3109,
+    "mean_shared_negatives_of_9": 0.22965583788999677,
+    "actual_new_identity_count": 27267,
+    "maximum_new_identity_count": 27267,
+    "identity_replacement_fraction": 0.9744826846788892,
+    "fully_disjoint_questions": 2476,
+    "fully_disjoint_question_fraction": 0.7963975554840785,
+    "total_selected_slots": 27981,
+    "source_scores_sha256": "a63eee74586215e2efc74e3c0196ffb40414615d2e0e32b1abe1e4afb1959cd7",
+    "new_training_started": false,
+    "performance_results_available": false
+  },
+  "candidate_ranking": {
+    "status": "completed",
+    "n": 10000,
+    "expected": 10000,
+    "h1": 0.9457,
+    "mrr": 0.9705578571428567,
+    "h3": 0.9959,
+    "h10": 1.0
+  },
+  "full_minus_joint_matched_ranking": {
+    "n": 10000,
+    "paired_counts": {
+      "both_correct": 9305,
+      "rescue": 180,
+      "regression": 152,
+      "both_wrong": 363
+    },
+    "net_correct": 28,
+    "delta_h1_pp": 0.28,
+    "delta_mrr_pp": 0.19415476190476202
+  },
+  "section_id": "experiments",
+  "item_id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
+  "claim_links": [
+    "C2"
+  ],
+  "paper_role": "claim-carrying",
+  "scope": "Test whether Full retains a query-specific relation-identity advantage after each listed training QA is matched on floor(log2 train-edge frequency) x five per-query frozen-Qwen-B1 score-gap bins; train-only filter; maximum novel identities sampled without replacement; one fixed Qwen-FB config; no validation search or repeated seeds.",
+  "limitations": [
+    "one seed at previously Full-selected configuration; no equal-HPO or stability claim",
+    "exact joint-bin quotas, not exact edge counts; bins use train-only frozen-B1 scores",
+    "2.5517% of Full candidate slots had no distinct legal identity in the same strict joint bin and therefore retain Full identity",
+    "a Full-vs-joint-random difference is not an isolated structural causal effect",
+    "464 QA repairs and historical test exposure retained"
+  ],
+  "next_action": "report direct EM and fixed candidate ranking with paired uncertainty; do not run test-based tuning"
+}

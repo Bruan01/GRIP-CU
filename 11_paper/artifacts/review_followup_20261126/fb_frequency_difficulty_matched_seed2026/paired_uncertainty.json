@@ -1,0 +1,45 @@
+{
+  "method": "paired nonparametric bootstrap over test questions; percentile interval",
+  "confidence_level": 0.95,
+  "resamples": 20000,
+  "bootstrap_seed": 20261128,
+  "n": 10000,
+  "comparisons": {
+    "direct_em_full_minus_frequency_difficulty_matched": {
+      "n": 10000,
+      "delta_pp": 0.84,
+      "ci95_percentile_low_pp": 0.32,
+      "ci95_percentile_high_pp": 1.36
+    },
+    "direct_em_frequency_difficulty_matched_minus_random9": {
+      "n": 10000,
+      "delta_pp": 2.58,
+      "ci95_percentile_low_pp": 2.01,
+      "ci95_percentile_high_pp": 3.15
+    },
+    "ranking_h1_full_minus_frequency_difficulty_matched": {
+      "n": 10000,
+      "delta_pp": 0.28,
+      "ci95_percentile_low_pp": -0.08,
+      "ci95_percentile_high_pp": 0.63
+    },
+    "ranking_h3_full_minus_frequency_difficulty_matched": {
+      "n": 10000,
+      "delta_pp": 0.16,
+      "ci95_percentile_low_pp": 0.05,
+      "ci95_percentile_high_pp": 0.28
+    },
+    "ranking_mrr_full_minus_frequency_difficulty_matched": {
+      "n": 10000,
+      "delta_pp": 0.1941547619047619,
+      "ci95_percentile_low_pp": 0.00524940476190476,
+      "ci95_percentile_high_pp": 0.3841351190476187
+    }
+  },
+  "limitations": [
+    "intervals quantify question-level test-set sampling uncertainty, not training-seed variability",
+    "one seed at the previously selected Full configuration",
+    "historical exposure of the FB test split remains",
+    "these paired differences do not identify a structure-only causal effect"
+  ]
+}
