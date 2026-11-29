@@ -1,0 +1,153 @@
+{
+  "status": "completed",
+  "at": "2026-11-29T07:43:43.648445+00:00",
+  "experiment_id": "SC_REVIEW_CODEXM_SOURCE_CONTROLS_20261127",
+  "dataset": "codexm",
+  "seed": 2026,
+  "metrics": [
+    {
+      "method": "full",
+      "label": "Full SC-CL-9",
+      "n": 10311,
+      "direct_em_percent": 96.57647172922123,
+      "h1_percent": 96.72194743477839,
+      "mrr_percent": 98.22026253361719,
+      "h3_percent": 99.73814372999709,
+      "candidate_count": 10
+    },
+    {
+      "method": "random9",
+      "label": "Uniform Random-9",
+      "n": 10311,
+      "direct_em_percent": 96.23702841625449,
+      "h1_percent": 96.54737658810978,
+      "mrr_percent": 98.12807788877038,
+      "h3_percent": 99.6896518281447,
+      "candidate_count": 10
+    },
+    {
+      "method": "frequency_matched",
+      "label": "Full-quota-matched Random-9",
+      "n": 10311,
+      "direct_em_percent": 96.51828144699836,
+      "h1_percent": 96.56677334885075,
+      "mrr_percent": 98.14174798681637,
+      "h3_percent": 99.67025506740374,
+      "candidate_count": 10
+    }
+  ],
+  "comparisons": {
+    "full_minus_random9": {
+      "ranking": {
+        "n": 10311,
+        "paired_counts": {
+          "both_correct": 9925,
+          "rescue": 48,
+          "regression": 30,
+          "both_wrong": 308
+        },
+        "net_correct": 18,
+        "delta_h1_pp": 0.17457084666860634,
+        "delta_mrr_pp": 0.09218464484685021
+      },
+      "direct_left_minus_right": {
+        "n": 10311,
+        "net_correct": 35,
+        "delta_em_pp": 0.3394433129667346,
+        "paired_counts": {
+          "both_correct": 9893,
+          "rescue": 65,
+          "regression": 30,
+          "both_wrong": 323
+        }
+      }
+    },
+    "full_minus_frequency_matched": {
+      "ranking": {
+        "n": 10311,
+        "paired_counts": {
+          "both_correct": 9930,
+          "rescue": 43,
+          "regression": 27,
+          "both_wrong": 311
+        },
+        "net_correct": 16,
+        "delta_h1_pp": 0.15517408592765009,
+        "delta_mrr_pp": 0.078514546800843
+      },
+      "direct_left_minus_right": {
+        "n": 10311,
+        "net_correct": 6,
+        "delta_em_pp": 0.05819028222286878,
+        "paired_counts": {
+          "both_correct": 9916,
+          "rescue": 42,
+          "regression": 36,
+          "both_wrong": 317
+        }
+      }
+    },
+    "frequency_matched_minus_random9": {
+      "ranking": {
+        "n": 10311,
+        "paired_counts": {
+          "both_correct": 9909,
+          "rescue": 48,
+          "regression": 46,
+          "both_wrong": 308
+        },
+        "net_correct": 2,
+        "delta_h1_pp": 0.01939676074095626,
+        "delta_mrr_pp": 0.013670098046007273
+      },
+      "direct_left_minus_right": {
+        "n": 10311,
+        "net_correct": 29,
+        "delta_em_pp": 0.28125303074386576,
+        "paired_counts": {
+          "both_correct": 9886,
+          "rescue": 66,
+          "regression": 37,
+          "both_wrong": 322
+        }
+      }
+    }
+  },
+  "new_training_runs": 2,
+  "reused_full": true,
+  "original_candidate_count": 10,
+  "paper_role": "claim-carrying",
+  "section_id": "experiments",
+  "item_id": "SC_CTRL_SOURCES_CODEXM",
+  "claim_links": [
+    "C2"
+  ],
+  "limitations": [
+    "one seed at the previously validation-selected Full configuration; controls are not independently tuned and this is not an equal-HPO comparison",
+    "the Full-induced frequency control matches per-question log2 frequency bins, not exact edge counts or independent frequency sampling",
+    "the original test split has prior exposure in the project; no test-based retuning is permitted",
+    "the 10-choice candidate ranking is not full-relation filtered MRR",
+    "known-positive filtering is train-only and does not rule out open-world unknown positives"
+  ],
+  "reporting_policy": "retain every arm and signed difference; no score-based inclusion or test-based retuning",
+  "checkpoint_retention": {
+    "random9": {
+      "status": "complete",
+      "retained_steps": [
+        16,
+        32
+      ],
+      "missing_steps": []
+    },
+    "frequency_matched": {
+      "status": "complete",
+      "retained_steps": [
+        16,
+        32
+      ],
+      "missing_steps": []
+    }
+  },
+  "controller_amendment": null,
+  "next_action": "retain complete evidence; write scope-appropriate interpretation; no new runs"
+}

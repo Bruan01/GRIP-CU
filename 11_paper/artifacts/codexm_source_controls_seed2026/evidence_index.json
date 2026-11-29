@@ -1,0 +1,25 @@
+{
+  "run_dir": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_attempt05_seed2026",
+  "contract_sha256": "ec9cb7712ddedeb818ad4f1e59358c28092f49537e26b4ca9af312e9f33915e3",
+  "archive_sha256": "af078642e52c154f53081a45f3ed7ae0603ed813d2e2b7a2f8c12566e65d47a6",
+  "borrowed_sources_must_be_retained": true,
+  "paper_artifacts": [
+    "RESULTS.md",
+    "metrics.csv",
+    "paired_all_methods.csv",
+    "paired_full_minus_random9.csv",
+    "paired_full_minus_frequency_matched.csv",
+    "paired_frequency_matched_minus_random9.csv",
+    "paired_inference.json",
+    "compute_paired_uncertainty.py",
+    "table.tex",
+    "training_cost.csv",
+    "checkpoint_retention.json"
+  ],
+  "paired_inference": {
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129,
+    "mcnemar_holm_family_size": 9,
+    "new_training_or_model_evaluation": false
+  }
+}

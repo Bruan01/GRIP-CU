@@ -1,0 +1,18 @@
+{
+  "random9": {
+    "status": "complete",
+    "retained_steps": [
+      16,
+      32
+    ],
+    "missing_steps": []
+  },
+  "frequency_matched": {
+    "status": "complete",
+    "retained_steps": [
+      16,
+      32
+    ],
+    "missing_steps": []
+  }
+}
