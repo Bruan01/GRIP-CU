@@ -1,0 +1,9 @@
+﻿backbone,dataset,n,input_sha256,avg_raw_tokens,avg_chat_template_tokens,avg_grip_standard_user_content_tokens,avg_actual_sccl_inference_input_tokens,actual_prompt_counts_include_system_prompt,actual_prompt_counts_include_answer_format,actual_prompt_counts_include_generation_prefix,actual_prompt_title,paper_reference_user_content_tokens,delta_user_content_vs_paper_tokens
+Qwen-7B,NELL23K,4943,7c423e5a806540a1355b56e0787e2948e8a899c789daa6d5a5464dfff5124425,108.68,137.68,160.68,193.68,True,True,True,nell23k,160.8,-0.12
+Qwen-7B,CoDEx-M,10311,5e7a8469e5365e7f3e6b367dd3ab9333acb12957f0dd2984fb94513d6dc27fbe,73.27,102.27,124.27,157.27,True,True,True,codexm,124.21,0.06
+Qwen-7B,FB15K237-2,10000,c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed,98.62,127.62,155.62,188.62,True,True,True,fb15k237_2,155.74,-0.12
+Qwen-7B,WN18RR,3134,0156364b9901aba7c7a1f15a82af7af2d40990457a8baf87a14c224c57e548e0,104.01,133.01,156.01,189.01,True,True,True,wn18rr,,
+Llama-8B,NELL23K,4943,7c423e5a806540a1355b56e0787e2948e8a899c789daa6d5a5464dfff5124425,109.21,143.21,160.21,214.21,True,True,True,nell23k,160.33,-0.12
+Llama-8B,CoDEx-M,10311,5e7a8469e5365e7f3e6b367dd3ab9333acb12957f0dd2984fb94513d6dc27fbe,73.67,107.67,124.67,178.67,True,True,True,codexm,124.61,0.06
+Llama-8B,FB15K237-2,10000,c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed,98.61,132.61,152.61,206.61,True,True,True,fb15k237_2,152.75,-0.14
+Llama-8B,WN18RR,3134,0156364b9901aba7c7a1f15a82af7af2d40990457a8baf87a14c224c57e548e0,104.69,138.69,155.69,209.69,True,True,True,wn18rr,,
