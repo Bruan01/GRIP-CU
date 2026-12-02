@@ -1,0 +1,24 @@
+{
+  "campaign_contract": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/campaign_contract.json",
+  "campaign_root": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201",
+  "reused_sources": {
+    "source_run": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026",
+    "source_contract_sha256": "ce3b6485f664b7d43ee19ef6d2a4bb57cf5de6221fb9c87e39966d5b68a219da",
+    "shared_code_snapshot": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/code_snapshot",
+    "shared_inputs": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/inputs",
+    "stage1_adapter_sha256": "abf0a81b197b10d15c567c0877345035092dd4c6123905149d61c37643407130",
+    "task_sha256": "596509a27d3a0f3e4192d547d699a615e9d58c59af90c150951af76e4a336014",
+    "test_sha256": "c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed",
+    "validation_sha256": "0f7cf158726893dffdef2d8bdcece6495084befe5eb0ac9a2adc11668e2c47da",
+    "B1_scores": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/assets/b1_train_scores/candidate_scores.jsonl",
+    "B1_scores_sha256": "a63eee74586215e2efc74e3c0196ffb40414615d2e0e32b1abe1e4afb1959cd7",
+    "B1_scores_bytes": 721292500,
+    "seed2026_full_bank_sha256": "bbb24960d747f12a6120f541afbc409a3fef4c922e9ae044e316d8fe2952c71c",
+    "model_cache": "/mnt/e/GRIP-CU/model_cache",
+    "project_python": "/home/kieran/miniconda3/envs/guardenv/bin/python"
+  },
+  "metrics_csv": "metrics_by_seed.csv",
+  "paired_csv": "paired_deltas_by_seed.csv",
+  "prediction_archive_index": "result.json#manifest.prediction_files",
+  "stage2_adapters_retained_in_run_root": true
+}

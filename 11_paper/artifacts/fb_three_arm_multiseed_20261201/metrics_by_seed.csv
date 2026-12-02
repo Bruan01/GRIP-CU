@@ -1,0 +1,10 @@
+seed,arm,n,correct,direct_em_percent,prediction_sha256,run_dir
+2026,full,10000,8990,89.9,099a68e746a395d502b403d3ee3636abb19d9901236154f05a53f829308c99b3,/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/reference
+2026,random9,10000,8648,86.48,9468ba6b269b27e2450296dd717770707c5726718a62af434037bc9aadaaa186,/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/evaluation/test
+2026,generation_only,10000,8617,86.17,a10786a2dcbc06cafbbec900998b28c4091e22f5f7271e5e633328b7cce42f8a,/home/kieran/grip-cu-runs/sccl_review_followup_20261126/qwen_fb_generation_only/direct
+2027,full,10000,8630,86.3,79c11e2ab85eb4bc2b2deaf26e8042c04e0c98967d07c46658b044a0efba6217,/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_full
+2027,random9,10000,8730,87.3,b84246d599db914a0f4e11dc0efe6bfdd5d322568983e356dd4026d3dc1a2e9c,/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_random9
+2027,generation_only,10000,8322,83.22,018892380793322dd67afad9cee3d9d380e47971864c1dfd36e4fe509ce94752,/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_generation_only
+2028,full,10000,8884,88.84,ca2e1b544c9c7afd0567d70ebeae7b3cc0353ce4f933b0c9c9624cd20a6fc9ce,/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_full
+2028,random9,10000,8110,81.1,56e46c500fe2f520cff4288c16f1ce2775544af696b1cec558e08e4dde1d630a,/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_random9
+2028,generation_only,10000,8889,88.89,5be1851083e8607c42ae423b4fb849434ca7b65de5cf8ff86a2d4d68e09e91a1,/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_generation_only

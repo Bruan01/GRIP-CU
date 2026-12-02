@@ -1,0 +1,7 @@
+seed,comparison,full_em_percent,comparator_em_percent,delta_pp,both_correct,left_only_correct,right_only_correct,both_wrong,net_correct_left_minus_right
+2026,full_minus_random9,89.9,86.48,3.4200000000000017,8437,553,211,799,342
+2026,full_minus_generation_only,89.9,86.17,3.730000000000004,8323,667,294,716,373
+2027,full_minus_random9,86.3,87.3,-1.0,8210,420,520,850,-100
+2027,full_minus_generation_only,86.3,83.22,3.0799999999999983,7840,790,482,888,308
+2028,full_minus_random9,88.84,81.1,7.740000000000009,7798,1086,312,804,774
+2028,full_minus_generation_only,88.84,88.89,-0.04999999999999716,8435,449,454,662,-5

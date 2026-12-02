@@ -1,0 +1,515 @@
+{
+  "rows": [
+    {
+      "seed": 2026,
+      "arm": "full",
+      "n": 10000,
+      "correct": 8990,
+      "direct_em_percent": 89.9,
+      "prediction_sha256": "099a68e746a395d502b403d3ee3636abb19d9901236154f05a53f829308c99b3",
+      "run_dir": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/reference"
+    },
+    {
+      "seed": 2026,
+      "arm": "random9",
+      "n": 10000,
+      "correct": 8648,
+      "direct_em_percent": 86.48,
+      "prediction_sha256": "9468ba6b269b27e2450296dd717770707c5726718a62af434037bc9aadaaa186",
+      "run_dir": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/evaluation/test"
+    },
+    {
+      "seed": 2026,
+      "arm": "generation_only",
+      "n": 10000,
+      "correct": 8617,
+      "direct_em_percent": 86.17,
+      "prediction_sha256": "a10786a2dcbc06cafbbec900998b28c4091e22f5f7271e5e633328b7cce42f8a",
+      "run_dir": "/home/kieran/grip-cu-runs/sccl_review_followup_20261126/qwen_fb_generation_only/direct"
+    },
+    {
+      "seed": 2027,
+      "arm": "full",
+      "n": 10000,
+      "correct": 8630,
+      "direct_em_percent": 86.3,
+      "prediction_sha256": "79c11e2ab85eb4bc2b2deaf26e8042c04e0c98967d07c46658b044a0efba6217",
+      "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_full"
+    },
+    {
+      "seed": 2027,
+      "arm": "random9",
+      "n": 10000,
+      "correct": 8730,
+      "direct_em_percent": 87.3,
+      "prediction_sha256": "b84246d599db914a0f4e11dc0efe6bfdd5d322568983e356dd4026d3dc1a2e9c",
+      "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_random9"
+    },
+    {
+      "seed": 2027,
+      "arm": "generation_only",
+      "n": 10000,
+      "correct": 8322,
+      "direct_em_percent": 83.22,
+      "prediction_sha256": "018892380793322dd67afad9cee3d9d380e47971864c1dfd36e4fe509ce94752",
+      "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_generation_only"
+    },
+    {
+      "seed": 2028,
+      "arm": "full",
+      "n": 10000,
+      "correct": 8884,
+      "direct_em_percent": 88.84,
+      "prediction_sha256": "ca2e1b544c9c7afd0567d70ebeae7b3cc0353ce4f933b0c9c9624cd20a6fc9ce",
+      "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_full"
+    },
+    {
+      "seed": 2028,
+      "arm": "random9",
+      "n": 10000,
+      "correct": 8110,
+      "direct_em_percent": 81.1,
+      "prediction_sha256": "56e46c500fe2f520cff4288c16f1ce2775544af696b1cec558e08e4dde1d630a",
+      "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_random9"
+    },
+    {
+      "seed": 2028,
+      "arm": "generation_only",
+      "n": 10000,
+      "correct": 8889,
+      "direct_em_percent": 88.89,
+      "prediction_sha256": "5be1851083e8607c42ae423b4fb849434ca7b65de5cf8ff86a2d4d68e09e91a1",
+      "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_generation_only"
+    }
+  ],
+  "paired": [
+    {
+      "seed": 2026,
+      "comparison": "full_minus_random9",
+      "full_em_percent": 89.9,
+      "comparator_em_percent": 86.48,
+      "delta_pp": 3.4200000000000017,
+      "both_correct": 8437,
+      "left_only_correct": 553,
+      "right_only_correct": 211,
+      "both_wrong": 799,
+      "net_correct_left_minus_right": 342
+    },
+    {
+      "seed": 2026,
+      "comparison": "full_minus_generation_only",
+      "full_em_percent": 89.9,
+      "comparator_em_percent": 86.17,
+      "delta_pp": 3.730000000000004,
+      "both_correct": 8323,
+      "left_only_correct": 667,
+      "right_only_correct": 294,
+      "both_wrong": 716,
+      "net_correct_left_minus_right": 373
+    },
+    {
+      "seed": 2027,
+      "comparison": "full_minus_random9",
+      "full_em_percent": 86.3,
+      "comparator_em_percent": 87.3,
+      "delta_pp": -1.0,
+      "both_correct": 8210,
+      "left_only_correct": 420,
+      "right_only_correct": 520,
+      "both_wrong": 850,
+      "net_correct_left_minus_right": -100
+    },
+    {
+      "seed": 2027,
+      "comparison": "full_minus_generation_only",
+      "full_em_percent": 86.3,
+      "comparator_em_percent": 83.22,
+      "delta_pp": 3.0799999999999983,
+      "both_correct": 7840,
+      "left_only_correct": 790,
+      "right_only_correct": 482,
+      "both_wrong": 888,
+      "net_correct_left_minus_right": 308
+    },
+    {
+      "seed": 2028,
+      "comparison": "full_minus_random9",
+      "full_em_percent": 88.84,
+      "comparator_em_percent": 81.1,
+      "delta_pp": 7.740000000000009,
+      "both_correct": 7798,
+      "left_only_correct": 1086,
+      "right_only_correct": 312,
+      "both_wrong": 804,
+      "net_correct_left_minus_right": 774
+    },
+    {
+      "seed": 2028,
+      "comparison": "full_minus_generation_only",
+      "full_em_percent": 88.84,
+      "comparator_em_percent": 88.89,
+      "delta_pp": -0.04999999999999716,
+      "both_correct": 8435,
+      "left_only_correct": 449,
+      "right_only_correct": 454,
+      "both_wrong": 662,
+      "net_correct_left_minus_right": -5
+    }
+  ],
+  "summary": [
+    {
+      "arm": "full",
+      "seeds": "2026;2027;2028",
+      "mean_direct_em_percent": 88.34666666666665,
+      "sample_sd_pp": 1.8500090089870778,
+      "per_seed_em_percent": [
+        89.9,
+        86.3,
+        88.84
+      ]
+    },
+    {
+      "arm": "random9",
+      "seeds": "2026;2027;2028",
+      "mean_direct_em_percent": 84.96,
+      "sample_sd_pp": 3.367907362146415,
+      "per_seed_em_percent": [
+        86.48,
+        87.3,
+        81.1
+      ]
+    },
+    {
+      "arm": "generation_only",
+      "seeds": "2026;2027;2028",
+      "mean_direct_em_percent": 86.09333333333332,
+      "sample_sd_pp": 2.8357773772518424,
+      "per_seed_em_percent": [
+        86.17,
+        83.22,
+        88.89
+      ]
+    }
+  ],
+  "manifest": {
+    "schema": "fb15k237-2-three-arm-multiseed-results-v1",
+    "created_at": "2026-12-02T19:48:37.861792+00:00",
+    "campaign_contract": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/campaign_contract.json",
+    "campaign_contract_sha256": "facdc707dd3d645b8ef142fe9b78aa7ee581707495dd5efbf9041bc0607e9dce",
+    "protocol": {
+      "model": "Qwen2.5-7B-Instruct",
+      "dataset": "FB15K237-2",
+      "test_n": 10000,
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ],
+      "arms": [
+        "full",
+        "random9",
+        "generation_only"
+      ],
+      "steps": 32,
+      "scheduler_max_steps": 120,
+      "K": 9,
+      "frequency_bin_matched_arm": "not included in this run"
+    },
+    "reused_inputs": {
+      "source_run": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026",
+      "source_contract_sha256": "ce3b6485f664b7d43ee19ef6d2a4bb57cf5de6221fb9c87e39966d5b68a219da",
+      "shared_code_snapshot": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/code_snapshot",
+      "shared_inputs": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/inputs",
+      "stage1_adapter_sha256": "abf0a81b197b10d15c567c0877345035092dd4c6123905149d61c37643407130",
+      "task_sha256": "596509a27d3a0f3e4192d547d699a615e9d58c59af90c150951af76e4a336014",
+      "test_sha256": "c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed",
+      "validation_sha256": "0f7cf158726893dffdef2d8bdcece6495084befe5eb0ac9a2adc11668e2c47da",
+      "B1_scores": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/assets/b1_train_scores/candidate_scores.jsonl",
+      "B1_scores_sha256": "a63eee74586215e2efc74e3c0196ffb40414615d2e0e32b1abe1e4afb1959cd7",
+      "B1_scores_bytes": 721292500,
+      "seed2026_full_bank_sha256": "bbb24960d747f12a6120f541afbc409a3fef4c922e9ae044e316d8fe2952c71c",
+      "model_cache": "/mnt/e/GRIP-CU/model_cache",
+      "project_python": "/home/kieran/miniconda3/envs/guardenv/bin/python"
+    },
+    "seed2026_sources": {
+      "full": {
+        "path": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/reference/predictions.jsonl",
+        "sha256": "099a68e746a395d502b403d3ee3636abb19d9901236154f05a53f829308c99b3"
+      },
+      "random9": {
+        "path": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/evaluation/test/predictions.jsonl",
+        "sha256": "9468ba6b269b27e2450296dd717770707c5726718a62af434037bc9aadaaa186"
+      },
+      "generation_only": {
+        "path": "/home/kieran/grip-cu-runs/sccl_review_followup_20261126/qwen_fb_generation_only/direct/predictions.jsonl",
+        "sha256": "a10786a2dcbc06cafbbec900998b28c4091e22f5f7271e5e633328b7cce42f8a"
+      }
+    },
+    "new_runs": [
+      {
+        "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_full",
+        "contract_sha256": "6458afc7fb3b835e8ff44a95e866c177e10496d5b8d68b80a98690c317ca73f1",
+        "metrics": {
+          "status": "completed",
+          "seed": 2027,
+          "arm": "full",
+          "n": 10000,
+          "correct": 8630,
+          "direct_em_percent": 86.3,
+          "summary_em_percent": 86.3,
+          "prediction_sha256": "79c11e2ab85eb4bc2b2deaf26e8042c04e0c98967d07c46658b044a0efba6217",
+          "reuse_identity_sha256": "2aeee62fcfaed831631775323a4edec55386d93d496d63bac13295f7463e53e0",
+          "adapter_sha256": "9a666cc2b433cb34c9b86edaa9ed478f10202d1dbcc673c031221d466a696f6f",
+          "test_sha256": "c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed",
+          "training": {
+            "step": 32,
+            "scheduler_max_steps": 120,
+            "adapter_sha256": "9a666cc2b433cb34c9b86edaa9ed478f10202d1dbcc673c031221d466a696f6f",
+            "state_sha256": "a00e5ecdddad6202c249d9f12496c7387a9280ced5866888d035da730d00035e"
+          },
+          "checkpoint_cleanup": {
+            "status": "removed_after_verified_test",
+            "checkpoint_bytes_released": 2730924697,
+            "reason": "optimizer checkpoint not required for paper reporting; step-32 trainer state/history and final adapter retained"
+          },
+          "completed_at": "2026-12-01T14:17:29.110845+00:00"
+        }
+      },
+      {
+        "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_random9",
+        "contract_sha256": "5e389df1f13d6404db0b777fea6458873569d3cba8ea3eb69e12c369e5f82338",
+        "metrics": {
+          "status": "completed",
+          "seed": 2027,
+          "arm": "random9",
+          "n": 10000,
+          "correct": 8730,
+          "direct_em_percent": 87.3,
+          "summary_em_percent": 87.3,
+          "prediction_sha256": "b84246d599db914a0f4e11dc0efe6bfdd5d322568983e356dd4026d3dc1a2e9c",
+          "reuse_identity_sha256": "b68f47cd8a911c032de2f9da56f5f0aad78f054f48be80dc056e970c7223f690",
+          "adapter_sha256": "779ab8156abc5afc02620fb53763782255569e6f2c0b1220d494ad58b2346b31",
+          "test_sha256": "c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed",
+          "training": {
+            "step": 32,
+            "scheduler_max_steps": 120,
+            "adapter_sha256": "779ab8156abc5afc02620fb53763782255569e6f2c0b1220d494ad58b2346b31",
+            "state_sha256": "673b3e5589d277a4c2b8b468c45559a1dcc68c1da8bba3da6dbd4cef67668f32"
+          },
+          "checkpoint_cleanup": {
+            "status": "removed_after_verified_test",
+            "checkpoint_bytes_released": 2730924720,
+            "reason": "optimizer checkpoint not required for paper reporting; step-32 trainer state/history and final adapter retained"
+          },
+          "completed_at": "2026-12-01T20:01:22.290398+00:00"
+        }
+      },
+      {
+        "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_generation_only",
+        "contract_sha256": "b26355c103773b8d1fd78fb8515cd6b90fd8966a2eef8d89cbf7b1747c5b946a",
+        "metrics": {
+          "status": "completed",
+          "seed": 2027,
+          "arm": "generation_only",
+          "n": 10000,
+          "correct": 8322,
+          "direct_em_percent": 83.22,
+          "summary_em_percent": 83.22,
+          "prediction_sha256": "018892380793322dd67afad9cee3d9d380e47971864c1dfd36e4fe509ce94752",
+          "reuse_identity_sha256": "3c0f863d35bc30888fa1c2b6c65eb60eb1bfd367192c9042b357ae7755001f25",
+          "adapter_sha256": "421db43db528d0d43c1c33bbe47264fd8286d1e03d1c770365d21275dcfb9a38",
+          "test_sha256": "c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed",
+          "training": {
+            "step": 32,
+            "scheduler_max_steps": 120,
+            "adapter_sha256": "421db43db528d0d43c1c33bbe47264fd8286d1e03d1c770365d21275dcfb9a38",
+            "state_sha256": "912af75a076e835a6d775beeeb53cbbd3573611b1c935856f4b9f8cfdfaa408b"
+          },
+          "checkpoint_cleanup": {
+            "status": "removed_after_verified_test",
+            "checkpoint_bytes_released": 2730922374,
+            "reason": "optimizer checkpoint not required for paper reporting; step-32 trainer state/history and final adapter retained"
+          },
+          "completed_at": "2026-12-01T23:30:11.547531+00:00"
+        }
+      },
+      {
+        "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_full",
+        "contract_sha256": "00dc937307cc0d2a8a3397e1d0d3a652f9883402125f2871efc15004b85f18d0",
+        "metrics": {
+          "status": "completed",
+          "seed": 2028,
+          "arm": "full",
+          "n": 10000,
+          "correct": 8884,
+          "direct_em_percent": 88.84,
+          "summary_em_percent": 88.84,
+          "prediction_sha256": "ca2e1b544c9c7afd0567d70ebeae7b3cc0353ce4f933b0c9c9624cd20a6fc9ce",
+          "reuse_identity_sha256": "eb9e2395168b3c11704c5dfab5cb259c79d80384b19c048431053c6b1cf61dcc",
+          "adapter_sha256": "2552536df6e813d2077f41271758a9c58464c2ccfd641a67f36446741cebd677",
+          "test_sha256": "c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed",
+          "training": {
+            "step": 32,
+            "scheduler_max_steps": 120,
+            "adapter_sha256": "2552536df6e813d2077f41271758a9c58464c2ccfd641a67f36446741cebd677",
+            "state_sha256": "f72e0a8af5f24cedb148a6c3ef24ea57a42c97d06c0a15cbe93a5c920cce6ef4"
+          },
+          "checkpoint_cleanup": {
+            "status": "removed_after_verified_test",
+            "checkpoint_bytes_released": 2730924753,
+            "reason": "optimizer checkpoint not required for paper reporting; step-32 trainer state/history and final adapter retained"
+          },
+          "completed_at": "2026-12-02T10:03:24.548202+00:00"
+        }
+      },
+      {
+        "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_random9",
+        "contract_sha256": "1cf634fb2adfeda5de5f43cd1bbfd9904667395c3ef2ba6725d68223bafeba59",
+        "metrics": {
+          "status": "completed",
+          "seed": 2028,
+          "arm": "random9",
+          "n": 10000,
+          "correct": 8110,
+          "direct_em_percent": 81.1,
+          "summary_em_percent": 81.10000000000001,
+          "prediction_sha256": "56e46c500fe2f520cff4288c16f1ce2775544af696b1cec558e08e4dde1d630a",
+          "reuse_identity_sha256": "1229d3d9d9a7b35aa3f0cabdbd68524fbc6c3996a0a3108d7c378caaa01bf501",
+          "adapter_sha256": "fab67bf1f55fc222ce0cbdf6abd7622ad1a1edca9667c023547a0f7b1e078d59",
+          "test_sha256": "c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed",
+          "training": {
+            "step": 32,
+            "scheduler_max_steps": 120,
+            "adapter_sha256": "fab67bf1f55fc222ce0cbdf6abd7622ad1a1edca9667c023547a0f7b1e078d59",
+            "state_sha256": "4c47d49fe17a3da0a308dc3c3747bb41531a84fb8e4ae8779fe2c8c608db728f"
+          },
+          "checkpoint_cleanup": {
+            "status": "removed_after_verified_test",
+            "checkpoint_bytes_released": 2730924690,
+            "reason": "optimizer checkpoint not required for paper reporting; step-32 trainer state/history and final adapter retained"
+          },
+          "completed_at": "2026-12-02T16:03:06.423760+00:00"
+        }
+      },
+      {
+        "run_dir": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_generation_only",
+        "contract_sha256": "fcc0a6b4ed2c9ff85f3dcc5ee2312707e7c6c194885aac38b188a823a8402214",
+        "metrics": {
+          "status": "completed",
+          "seed": 2028,
+          "arm": "generation_only",
+          "n": 10000,
+          "correct": 8889,
+          "direct_em_percent": 88.89,
+          "summary_em_percent": 88.89,
+          "prediction_sha256": "5be1851083e8607c42ae423b4fb849434ca7b65de5cf8ff86a2d4d68e09e91a1",
+          "reuse_identity_sha256": "b4fb81fbf090b620cd984bbc3dcf583a77c528a959e247a0cbb67a611680d942",
+          "adapter_sha256": "22d1f08362568497a217cbbd02b787623e26373fa3fd94180edf1d4e619f4653",
+          "test_sha256": "c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed",
+          "training": {
+            "step": 32,
+            "scheduler_max_steps": 120,
+            "adapter_sha256": "22d1f08362568497a217cbbd02b787623e26373fa3fd94180edf1d4e619f4653",
+            "state_sha256": "0bdfa9ee8e53b098b2a814eba6bb1c973c362ac7f30568369ad4ba6a26729c72"
+          },
+          "checkpoint_cleanup": {
+            "status": "removed_after_verified_test",
+            "checkpoint_bytes_released": 2730922373,
+            "reason": "optimizer checkpoint not required for paper reporting; step-32 trainer state/history and final adapter retained"
+          },
+          "completed_at": "2026-12-02T19:48:00.243384+00:00"
+        }
+      }
+    ],
+    "prediction_files": [
+      {
+        "seed": 2026,
+        "arm": "full",
+        "source": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/reference/predictions.jsonl",
+        "source_sha256": "099a68e746a395d502b403d3ee3636abb19d9901236154f05a53f829308c99b3",
+        "archive_file": "predictions/seed2026_full.jsonl.gz",
+        "archive_bytes": 1007360,
+        "archive_sha256": "d4b053bec9e551819aa7ea8af7366c55664a230788733a02e788584d1ec38ef0"
+      },
+      {
+        "seed": 2026,
+        "arm": "random9",
+        "source": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/evaluation/test/predictions.jsonl",
+        "source_sha256": "9468ba6b269b27e2450296dd717770707c5726718a62af434037bc9aadaaa186",
+        "archive_file": "predictions/seed2026_random9.jsonl.gz",
+        "archive_bytes": 1009385,
+        "archive_sha256": "6af3aa0052771829eda2b2778e63b2aa029b7c403cf66c2393363085a6738e2d"
+      },
+      {
+        "seed": 2026,
+        "arm": "generation_only",
+        "source": "/home/kieran/grip-cu-runs/sccl_review_followup_20261126/qwen_fb_generation_only/direct/predictions.jsonl",
+        "source_sha256": "a10786a2dcbc06cafbbec900998b28c4091e22f5f7271e5e633328b7cce42f8a",
+        "archive_file": "predictions/seed2026_generation_only.jsonl.gz",
+        "archive_bytes": 1007368,
+        "archive_sha256": "b214e59439978c68a05fa31caa444f18ca7b337257f914b41a54770b84126d8b"
+      },
+      {
+        "seed": 2027,
+        "arm": "full",
+        "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_full/evaluation/test/predictions.jsonl",
+        "source_sha256": "79c11e2ab85eb4bc2b2deaf26e8042c04e0c98967d07c46658b044a0efba6217",
+        "archive_file": "predictions/seed2027_full.jsonl.gz",
+        "archive_bytes": 1009641,
+        "archive_sha256": "610d8d0027978690e1dc3f7721913c263ee4c46f2404573b30e4f369ab6326a3"
+      },
+      {
+        "seed": 2027,
+        "arm": "random9",
+        "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_random9/evaluation/test/predictions.jsonl",
+        "source_sha256": "b84246d599db914a0f4e11dc0efe6bfdd5d322568983e356dd4026d3dc1a2e9c",
+        "archive_file": "predictions/seed2027_random9.jsonl.gz",
+        "archive_bytes": 1008706,
+        "archive_sha256": "9539b1d626549037261a3f1e44fdd903bb6af59e4f824868500f7e7cbe2cddc2"
+      },
+      {
+        "seed": 2027,
+        "arm": "generation_only",
+        "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_generation_only/evaluation/test/predictions.jsonl",
+        "source_sha256": "018892380793322dd67afad9cee3d9d380e47971864c1dfd36e4fe509ce94752",
+        "archive_file": "predictions/seed2027_generation_only.jsonl.gz",
+        "archive_bytes": 1007821,
+        "archive_sha256": "680bfdd77e1fdabe98d2573912c074df1fcf6ffa2dc9606ff256ee8e3b3c2b34"
+      },
+      {
+        "seed": 2028,
+        "arm": "full",
+        "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_full/evaluation/test/predictions.jsonl",
+        "source_sha256": "ca2e1b544c9c7afd0567d70ebeae7b3cc0353ce4f933b0c9c9624cd20a6fc9ce",
+        "archive_file": "predictions/seed2028_full.jsonl.gz",
+        "archive_bytes": 1008724,
+        "archive_sha256": "b1b0fa8956f40b66ccb85dc5d34869321441ca4b42652e32faec7d94818dcc8e"
+      },
+      {
+        "seed": 2028,
+        "arm": "random9",
+        "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_random9/evaluation/test/predictions.jsonl",
+        "source_sha256": "56e46c500fe2f520cff4288c16f1ce2775544af696b1cec558e08e4dde1d630a",
+        "archive_file": "predictions/seed2028_random9.jsonl.gz",
+        "archive_bytes": 1006596,
+        "archive_sha256": "142f36472100ca06ce8c9b7f7194a1475a8dde121596fbf7485c35cb28dce7b9"
+      },
+      {
+        "seed": 2028,
+        "arm": "generation_only",
+        "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_generation_only/evaluation/test/predictions.jsonl",
+        "source_sha256": "5be1851083e8607c42ae423b4fb849434ca7b65de5cf8ff86a2d4d68e09e91a1",
+        "archive_file": "predictions/seed2028_generation_only.jsonl.gz",
+        "archive_bytes": 1006864,
+        "archive_sha256": "d0378ae0824131556ab43fdde70c62186582ac29eade47a6c454290394761c97"
+      }
+    ],
+    "interpretation_limits": [
+      "seed-2026 metrics are the pre-existing reference runs; seed 2027 and 2028 are new Stage-2 runs",
+      "mean and sample SD describe only three fixed seeds and do not establish significance or equivalence",
+      "all seeds use the same historically exposed 10,000-question test cohort",
+      "this fixed-configuration seed expansion is not an equal-HPO-budget comparison",
+      "no claim of an independent causal structural effect is made"
+    ]
+  }
+}
