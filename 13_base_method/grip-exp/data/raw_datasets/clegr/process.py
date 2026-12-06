@@ -10,9 +10,17 @@ HF_REPO_ID = "tenseisoham/CLEGR"
 
 def process_clegr(save_dir: str):
     make_dir(save_dir)
-    if not osp.exists(osp.join(save_dir, "data_for_hf.tar.gz")):
-        download_hf_file(HF_REPO_ID, subfolder="data", filename="data_for_hf.tar.gz", local_dir=save_dir)
-        with tarfile.open(osp.join(save_dir, "data_for_hf.tar.gz"), "r:gz") as tar:
+    required_files = [
+        osp.join(save_dir, "datasets_for_hf", "clegr-facts", "processed", "data_list.pt"),
+        osp.join(save_dir, "datasets_for_hf", "clegr-reasoning", "processed", "data_list.pt"),
+        osp.join(save_dir, "datasets_for_hf", "clegr-large", "clegr-facts", "processed", "data_list.pt"),
+        osp.join(save_dir, "datasets_for_hf", "clegr-large", "clegr-reasoning", "processed", "data_list.pt"),
+    ]
+    if not all(osp.isfile(file_path) for file_path in required_files):
+        archive_path = osp.join(save_dir, "data_for_hf.tar.gz")
+        if not osp.exists(archive_path):
+            download_hf_file(HF_REPO_ID, subfolder="data", filename="data_for_hf.tar.gz", local_dir=save_dir)
+        with tarfile.open(archive_path, "r:gz") as tar:
             tar.extractall(path=save_dir)
 
     for dataset in ["clegr-facts", "clegr-reasoning", "clegr-facts-large", "clegr-reasoning-large"]:
