@@ -7,6 +7,7 @@
     {
       "k": 3,
       "n": 10000,
+      "direct_em_percent": 85.42,
       "h1_percent": 95.28,
       "mrr_percent": 97.41007539682536,
       "h3_percent": 99.63
@@ -14,6 +15,7 @@
     {
       "k": 9,
       "n": 10000,
+      "direct_em_percent": 89.90,
       "h1_percent": 94.85,
       "mrr_percent": 97.24994047619045,
       "h3_percent": 99.75
@@ -21,6 +23,7 @@
     {
       "k": 15,
       "n": 10000,
+      "direct_em_percent": 90.41,
       "h1_percent": 95.03,
       "mrr_percent": 97.318119047619,
       "h3_percent": 99.63
@@ -55,7 +58,20 @@
   "training_runs": 2,
   "reused_k9": true,
   "evaluation_options": 10,
-  "ranking_only": true,
+  "ranking_only": false,
+  "direct_generation_supplement": {
+    "mode": "unconstrained direct generation",
+    "cohort_count": 10000,
+    "evaluation_sources": {
+      "k3": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/k_sensitivity_direct/k3/summary.json",
+      "k9": "/home/kieran/grip-cu-runs/paper_retained/completion_20261104/fb15k237_2/evidence/03_summary.json",
+      "k15": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/k_sensitivity_direct/k15/summary.json"
+    },
+    "k3_mean_seconds_per_question": 0.476892006707564,
+    "k15_mean_seconds_per_question": 0.4649398282192182,
+    "k3_wall_seconds_including_load_and_io": 5017.997501465026,
+    "k15_wall_seconds_including_load_and_io": 4901.766405645758
+  },
   "section_id": "experiments",
   "item_id": "SC_SENS_K",
   "paper_role": "supporting",
@@ -65,7 +81,7 @@
   "limitations": [
     "one seed, fixed Full-K9-selected hyperparameters",
     "fixed optimizer updates, not equal candidate FLOPs",
-    "no generation robustness or cross-K superiority over quota-matched controls",
+    "single-seed direct-generation supplement; no cross-K superiority over quota-matched controls",
     "K9 training cost not remeasured; report missing cost explicitly"
   ],
   "next_action": "write all three K points and stop; no NELL or additional seed/HPO run"

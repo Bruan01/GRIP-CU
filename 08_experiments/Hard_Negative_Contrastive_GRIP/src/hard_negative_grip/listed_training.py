@@ -13,7 +13,11 @@ from typing import Any
 import torch
 from transformers import DataCollatorForLanguageModeling, Trainer
 
-from .losses import candidate_infonce_loss
+from .losses import (
+    candidate_infonce_loss,
+    hard_pairwise_simpo_loss,
+    simpo_listwise_loss,
+)
 from .official_lists import listed_relations_from_sample
 from .scoring import (  # re-exported for tests and eval scripts
     encode_without_specials,
@@ -153,6 +157,8 @@ class ListedContrastiveTrainer(Trainer):
         *args,
         lambda_candidate: float = 0.0,
         temperature: float = 1.0,
+        candidate_loss_type: str = "infonce",
+        preference_gamma: float = 0.5,
         memory_size: int = 0,
         **kwargs,
     ) -> None:
@@ -164,10 +170,16 @@ class ListedContrastiveTrainer(Trainer):
             raise ValueError("lambda_candidate must be non-negative")
         if temperature <= 0:
             raise ValueError("temperature must be positive")
+        if candidate_loss_type not in {"infonce", "simpo_listwise", "hard_pairwise_simpo"}:
+            raise ValueError(f"unsupported candidate_loss_type: {candidate_loss_type}")
+        if preference_gamma < 0:
+            raise ValueError("preference_gamma must be non-negative")
         if memory_size < 0:
             raise ValueError("memory_size must be non-negative")
         self.lambda_candidate = lambda_candidate
         self.temperature = temperature
+        self.candidate_loss_type = candidate_loss_type
+        self.preference_gamma = preference_gamma
         self.memory_size = memory_size
         self.relation_memory: list[list[int]] = []
         self.candidate_forwards = 0
@@ -336,11 +348,22 @@ class ListedContrastiveTrainer(Trainer):
                 continue
             group = scores[offset : offset + size]
             offset += size
-            sample_loss = candidate_infonce_loss(
-                group[:1],
-                group[1:].unsqueeze(0),
-                temperature=self.temperature,
-            )
+            positive = group[:1]
+            negatives = group[1:].unsqueeze(0)
+            if self.candidate_loss_type == "infonce":
+                sample_loss = candidate_infonce_loss(
+                    positive, negatives, temperature=self.temperature
+                )
+            elif self.candidate_loss_type == "simpo_listwise":
+                sample_loss = simpo_listwise_loss(
+                    positive, negatives, temperature=self.temperature,
+                    gamma=self.preference_gamma,
+                )
+            else:
+                sample_loss = hard_pairwise_simpo_loss(
+                    positive, negatives, temperature=self.temperature,
+                    gamma=self.preference_gamma,
+                )
             weight = 1.0 if weights is None else weights[index]
             sample_losses.append(sample_loss)
             losses.append(weight * sample_loss)

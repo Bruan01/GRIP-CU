@@ -93,6 +93,7 @@ from hard_negative_grip.task_file import (  # noqa: E402
     validate_joint_manifest,
     validate_frequency_manifest,
     validate_frequency_only_manifest,
+    validate_tf_cl_manifest,
 )
 from models.utils import get_hf_llm_tokenizer, get_lora_model  # noqa: E402
 from utils import set_random_seed  # noqa: E402
@@ -211,6 +212,13 @@ def parse_args() -> argparse.Namespace:
         help="A2 cross-batch relation memory size. 0 disables memory.",
     )
     parser.add_argument("--temperature", type=float, default=1.0)
+    parser.add_argument(
+        "--candidate_loss_type",
+        choices=("infonce", "simpo_listwise", "hard_pairwise_simpo"),
+        default="infonce",
+        help="Sequence-level candidate preference objective; generation loss remains unchanged.",
+    )
+    parser.add_argument("--preference_gamma", type=float, default=0.5)
     parser.add_argument("--gen_max_length", type=int, default=32)
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--swanlab_project", default="",
@@ -748,6 +756,8 @@ def train_stage2(
         data_collator=ListedDataCollator(tokenizer=tokenizer),
         lambda_candidate=lambda_candidate,
         temperature=args.temperature,
+        candidate_loss_type=args.candidate_loss_type,
+        preference_gamma=args.preference_gamma,
         memory_size=args.memory_size,
     )
     attach_cuda_cache_maintenance(trainer)
@@ -787,6 +797,8 @@ def train_stage2(
             "variant": variant,
             "model_name": args.model_name,
             "lambda_candidate": lambda_candidate,
+            "candidate_loss_type": args.candidate_loss_type,
+            "preference_gamma": args.preference_gamma,
             "memory_size": args.memory_size,
             "memory_forwards": trainer.memory_forwards,
             "qa_samples": len(dataset),
@@ -1080,6 +1092,8 @@ def write_run_config(output_dir: Path, args: argparse.Namespace) -> None:
         "lambda_candidate": args.lambda_candidate,
         "memory_size": args.memory_size,
         "temperature": args.temperature,
+        "candidate_loss_type": args.candidate_loss_type,
+        "preference_gamma": args.preference_gamma,
         "gen_max_length": args.gen_max_length,
         "seed": args.seed,
         "swanlab_project": getattr(args, "swanlab_project", ""),
@@ -1204,6 +1218,7 @@ def resolve_training_assets(args: argparse.Namespace) -> tuple[dict | None, list
             "frequency_matched",
             "frequency_difficulty_matched",
             "frequency_only",
+            "tf_cl",
             "train_graph",
             "error_memory",
             "structure_counterfactual",
@@ -1228,13 +1243,14 @@ def resolve_training_assets(args: argparse.Namespace) -> tuple[dict | None, list
             counterfactual_manifest = load_counterfactual_manifest(
                 args.counterfactual_manifest
             )
-        if args.listed_negative_source in {"frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only"}:
+        if args.listed_negative_source in {"frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only", "tf_cl"}:
             if args.random_manifest is None:
                 raise ValueError(f"{args.listed_negative_source} requires --random_manifest")
             random_manifest = load_error_memory_manifest(args.random_manifest)
             validator = {"frequency_matched": validate_frequency_manifest,
                          "frequency_difficulty_matched": validate_joint_manifest,
                          "frequency_only": validate_frequency_only_manifest,
+                         "tf_cl": validate_tf_cl_manifest,
                          "frozen_random": validate_frozen_random_manifest}[args.listed_negative_source]
             validator(random_manifest, k=args.listed_negative_k)
             expected_seed = args.listed_negative_seed if args.listed_negative_seed is not None else args.seed

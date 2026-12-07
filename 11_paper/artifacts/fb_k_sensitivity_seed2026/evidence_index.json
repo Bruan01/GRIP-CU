@@ -3,5 +3,7 @@
   "plan_sha256": "29c3822c80acf57e697e053d4687d5ecbe50242a0f0c06fdf699476ae5648bf0",
   "parent_contract_sha256": "e7d14aefcb4c3fd1d7fef81b4ebacbcc1aae1d2585b995894cad795120569eff",
   "new_training_runs": 2,
-  "all_models_logs_checkpoints_scores_retained": true
+  "all_models_logs_checkpoints_scores_retained": true,
+  "direct_em_completion_audit": "direct_em_completion_audit_20261204.json",
+  "direct_em_source_root": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/k_sensitivity_direct"
 }

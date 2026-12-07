@@ -1,0 +1,117 @@
+{
+  "schema": "fb-m30-rerank-comparison-v1",
+  "status": "completed_same_evaluator",
+  "m30_run": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/coarse_m30_seed2026",
+  "full_current_run": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/full_current_rerank_seed2026",
+  "legacy_full_run": "/home/kieran/grip-cu-runs/fb_matched_rerank_20261106_seed2026/models/full",
+  "cohort_validation": {
+    "count": 10000,
+    "same_question_id_order": true,
+    "same_question_texts": true,
+    "same_targets": true,
+    "same_candidate_lists": true,
+    "question_id_sequence_sha256_newline_join": "cf75a088f35bb502ab87d28d0ac8b2de2cc875e4cdb76e7df326a2054d10e16f",
+    "candidate_lists_sha256_json_lines": "33892cf45365336f3fb095ca8614ceabae69f7628de59f5b486fe1b317a16a64"
+  },
+  "evaluator_comparability": {
+    "candidate_scorer_source_equal": true,
+    "legacy_full_grip_eval_sha256": "e6c0060990b7035186ccebde8e7a72de5162cb00ad5dc11715ac942702186d62",
+    "current_grip_eval_sha256": "3f9e5db109eb658c02787f9c37fe2a0f4fe03a8e420225afc39f5052f496731b",
+    "difference": "Current GRIPEvalDataset avoids duplicate BOS insertion when the rendered prompt already starts with BOS; the legacy Full rerank used the pre-fix implementation.",
+    "interpretation": "The legacy Full rerank used pre-fix BOS handling and is historical context only. A current-evaluator Full rerank completed and is used for the paired comparison below.",
+    "current_runner_sha256": "6178a08dcfdae167779aadc1a20d9c33f8b2a85ad91c7fc1f6974baa59ef4389"
+  },
+  "direct_em_percent": {
+    "full_sccl9": 89.9,
+    "m30": 87.43,
+    "m30_minus_full_pp": -2.47
+  },
+  "legacy_full_rerank": {
+    "h1_percent": 94.85,
+    "mrr_percent": 97.24994047619045,
+    "h3_percent": 99.75,
+    "scoring_seconds": 7566.487,
+    "mean_seconds_per_question": 0.7566487
+  },
+  "m30_rerank": {
+    "count": 10000,
+    "h1_percent": 94.98,
+    "mrr_percent": 97.23965873015874,
+    "h3_percent": 99.52,
+    "in_list_percent": 100.0,
+    "mean_gold_vs_best_negative_margin": 0.62831500415802,
+    "mean_seconds_per_question": 0.7526967048670297,
+    "decode_scoring_seconds": 7526.967048670296,
+    "wall_seconds_including_load_and_io": 7786.343227126999,
+    "candidate_continuations_scored": 100000,
+    "candidate_batch_size": 2,
+    "adapter_model_sha256": "4b9585e23ee0b4d66124225e90e54bc23210ddf7258b073d947b668ad14f5a26"
+  },
+  "legacy_metric_differences_m30_minus_full_pp": {
+    "h1": 0.13,
+    "mrr": -0.01028174603171094,
+    "h3": -0.23
+  },
+  "offline_score_read_reduction": {
+    "full_pool_values": 724397,
+    "m30_values": 93270,
+    "reduction_percent": 87.12446351931331,
+    "uniform_floor_covers_entire_legal_pool": true,
+    "linear_cost_projection_hours_full": 8.29,
+    "linear_cost_projection_hours_m30": 1.07,
+    "projection_is_measured_wall_time": false
+  },
+  "started_at_local": "2026-12-07 11:33 CST",
+  "service": "grip-fb-full-rerank-current.service",
+  "service_restart_count_at_launch": 0,
+  "full_current_rerank": {
+    "count": 10000,
+    "correct": 9485,
+    "h1_percent": 94.85,
+    "mrr_percent": 97.24994047619047,
+    "h3_percent": 99.75,
+    "in_list_percent": 100.0,
+    "mean_gold_vs_best_negative_margin": 0.6670161808013916,
+    "mean_seconds_per_question": 0.7367427944745599,
+    "median_seconds_per_question": 0.7464376215029915,
+    "p95_seconds_per_question": 0.7639870990024065,
+    "decode_scoring_seconds": 7367.427944745599,
+    "wall_seconds_including_load_and_io": 7630.143967625998,
+    "candidate_continuations_scored": 100000,
+    "candidate_batch_size": 2,
+    "adapter_sha256": {
+      "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+      "adapter_model.safetensors": "5ec4a905fb591aba2df2a8a32a1ccbec99be891f746402cb69206f4233818981"
+    },
+    "summary_at_utc": "2026-12-07T05:52:20.132121+00:00"
+  },
+  "same_evaluator_paired_comparison": {
+    "paired_cohort_audit": {
+      "count": 10000,
+      "same_question_id_order_text_targets_and_candidate_lists": true,
+      "question_id_sequence_sha256_newline_join": "cf75a088f35bb502ab87d28d0ac8b2de2cc875e4cdb76e7df326a2054d10e16f",
+      "candidate_lists_sha256_compact_json_lines": "33892cf45365336f3fb095ca8614ceabae69f7628de59f5b486fe1b317a16a64",
+      "both_correct": 9303,
+      "m30_correct_full_wrong": 195,
+      "m30_wrong_full_correct": 182,
+      "both_wrong": 320
+    },
+    "m30_minus_full": {
+      "h1_pp": 0.13000000000000966,
+      "mrr_pp": -0.010281746031736816,
+      "h3_pp": -0.23000000000000398,
+      "mean_margin": -0.03870117664337158,
+      "mean_seconds_per_question": 0.01595391039246974,
+      "decode_scoring_seconds": 159.53910392469697,
+      "wall_seconds_including_load_and_io": 156.1992595010015
+    },
+    "correctness_discordance": {
+      "m30_rescues_full_errors": 195,
+      "m30_regresses_full_correct": 182,
+      "net_m30_correct_advantage": 13
+    },
+    "interpretation": "Both rerank checkpoints were evaluated on the same 10,000 questions with identical order, question text, targets, and ten-candidate lists under the current evaluator. M=30 is descriptively +0.13 pp H@1 vs Full, while MRR differs by -0.0103 pp and H@3 by -0.23 pp; paired errors are close (195 rescued, 182 regressed). Treat this as a single-seed matched result, not a significance claim."
+  },
+  "service_restart_count_at_completion": 0,
+  "completed_at_utc": "2026-12-07T05:52:20.132121+00:00"
+}

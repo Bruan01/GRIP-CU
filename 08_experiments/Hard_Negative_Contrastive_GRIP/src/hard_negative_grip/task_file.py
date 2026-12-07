@@ -21,6 +21,7 @@ from .frozen_random import validate_frozen_random_manifest
 from .frequency_difficulty_matched import validate_joint_manifest
 from .frequency_matched import validate_frequency_manifest
 from .frequency_only import validate_frequency_only_manifest
+from .tf_cl import validate_tf_cl_manifest
 from .official_lists import load_relation_text_mapping, official_negatives
 
 ANSWER_RE = re.compile(r"<answer>(.*?)</answer>", re.DOTALL)
@@ -31,6 +32,7 @@ LISTED_NEGATIVE_SOURCES = (
     "frequency_difficulty_matched",
     "frequency_matched",
     "frequency_only",
+    "tf_cl",
     "frozen_random",
     "structure_counterfactual",
     "train_graph",
@@ -583,6 +585,8 @@ def build_qa_assets_from_task_texts(
         validate_joint_manifest(random_manifest, k=listed_negative_k)
     if listed_negative_source == "frequency_only":
         validate_frequency_only_manifest(random_manifest, k=listed_negative_k)
+    if listed_negative_source == "tf_cl":
+        validate_tf_cl_manifest(random_manifest, k=listed_negative_k)
     if listed_negative_source == "error_memory" and not error_memory_manifest:
         raise ValueError("error_memory negatives require a non-empty manifest")
     if (
@@ -618,12 +622,12 @@ def build_qa_assets_from_task_texts(
         matched = match_train_relation(gold, alias_index)
         eligible = eligible_question_ids is None or question_id in eligible_question_ids
         if eligible and is_relation_gold(gold, text, relation_alias_index=alias_index):
-            if listed_negative_source in {"error_memory", "structure_counterfactual", "frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only"}:
+            if listed_negative_source in {"error_memory", "structure_counterfactual", "frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only", "tf_cl"}:
                 if matched is not None:
                     manifest = (
                         error_memory_manifest
                         if listed_negative_source == "error_memory"
-                        else random_manifest if listed_negative_source in {"frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only"}
+                        else random_manifest if listed_negative_source in {"frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only", "tf_cl"}
                         else counterfactual_manifest
                     )
                     row = manifest.get(question_id)
@@ -660,11 +664,11 @@ def build_qa_assets_from_task_texts(
                 "candidate_eligible": eligible,
             }
         )
-    if listed_negative_source in {"error_memory", "structure_counterfactual", "frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only"}:
+    if listed_negative_source in {"error_memory", "structure_counterfactual", "frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only", "tf_cl"}:
         manifest = (
             error_memory_manifest
             if listed_negative_source == "error_memory"
-            else random_manifest if listed_negative_source in {"frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only"}
+            else random_manifest if listed_negative_source in {"frozen_random", "frequency_matched", "frequency_difficulty_matched", "frequency_only", "tf_cl"}
             else counterfactual_manifest
         )
         expected_ids = {

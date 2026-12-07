@@ -1,0 +1,58 @@
+{
+  "status": "pass",
+  "metric": "unconstrained direct-generation exact match after answer parser",
+  "cohort_count": 10000,
+  "cohort_identity_sha256": "0615a7938ca7136a91983c95fa16ac7f5fa1d4b30533eba0606fdf021515125d",
+  "cohort_identity_fields": ["question_id", "question", "target"],
+  "rows": [
+    {
+      "k": 3,
+      "count": 10000,
+      "correct": 8542,
+      "direct_em_percent": 85.42,
+      "in_list_count": 8927,
+      "in_list_percent": 89.27,
+      "mean_seconds_per_question": 0.476892006707564,
+      "wall_seconds_including_load_and_io": 5017.997501465026,
+      "summary": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/k_sensitivity_direct/k3/summary.json",
+      "identity": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/k_sensitivity_direct/k3/identity.json",
+      "predictions": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/k_sensitivity_direct/k3/predictions.jsonl",
+      "adapter_sha256": {
+        "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+        "adapter_model.safetensors": "ee8cc287d03d9fab8a974df77fea3c860fc1197fa339c368931fae79131c4eda"
+      }
+    },
+    {
+      "k": 9,
+      "count": 10000,
+      "correct": 8990,
+      "direct_em_percent": 89.9,
+      "predictions": "/home/kieran/grip-cu-runs/paper_retained/completion_20261104/fb15k237_2/evidence/02_predictions.jsonl",
+      "summary": "/home/kieran/grip-cu-runs/paper_retained/completion_20261104/fb15k237_2/evidence/03_summary.json",
+      "adapter_sha256": {
+        "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+        "adapter_model.safetensors": "5ec4a905fb591aba2df2a8a32a1ccbec99be891f746402cb69206f4233818981"
+      },
+      "speed_measurement": "covered by the full Direct timing sweep under the Phase 0/1 follow-up campaign"
+    },
+    {
+      "k": 15,
+      "count": 10000,
+      "correct": 9041,
+      "direct_em_percent": 90.41,
+      "in_list_count": 9459,
+      "in_list_percent": 94.59,
+      "mean_seconds_per_question": 0.4649398282192182,
+      "wall_seconds_including_load_and_io": 4901.766405645758,
+      "summary": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/k_sensitivity_direct/k15/summary.json",
+      "identity": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/k_sensitivity_direct/k15/identity.json",
+      "predictions": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/k_sensitivity_direct/k15/predictions.jsonl",
+      "adapter_sha256": {
+        "adapter_config.json": "9624d451e4b69ae2b6d2a9d4e1761ba522d693228075ae02007e4fd7477bb62a",
+        "adapter_model.safetensors": "5e5eab5b1798133c1d6a4cd7c55d381df0535580852a8d1d74f5b8b47a06aa44"
+      }
+    }
+  ],
+  "same_cohort_identity_verified": true,
+  "prediction_rows_recomputed": 30000
+}

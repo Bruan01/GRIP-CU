@@ -24,3 +24,32 @@ def candidate_infonce_loss(
     logits = torch.cat([positive_scores.unsqueeze(1), negative_scores], dim=1) / temperature
     labels = torch.zeros(positive_scores.shape[0], dtype=torch.long, device=logits.device)
     return torch.nn.functional.cross_entropy(logits, labels)
+
+
+def simpo_listwise_loss(
+    positive_scores: torch.Tensor,
+    negative_scores: torch.Tensor,
+    temperature: float = 0.8864,
+    gamma: float = 0.5,
+) -> torch.Tensor:
+    """Mean sequence-level SimPO-style preference loss over every negative."""
+    _check_scores(positive_scores, negative_scores)
+    if temperature <= 0:
+        raise ValueError("temperature must be positive")
+    logits = (positive_scores.unsqueeze(1) - negative_scores) / temperature - gamma
+    return -torch.nn.functional.logsigmoid(logits).mean()
+
+
+def hard_pairwise_simpo_loss(
+    positive_scores: torch.Tensor,
+    negative_scores: torch.Tensor,
+    temperature: float = 0.8864,
+    gamma: float = 0.5,
+) -> torch.Tensor:
+    """SimPO-style loss against only the highest-scoring, hardest negative."""
+    _check_scores(positive_scores, negative_scores)
+    if temperature <= 0:
+        raise ValueError("temperature must be positive")
+    hardest = negative_scores.max(dim=-1).values
+    logits = (positive_scores - hardest) / temperature - gamma
+    return -torch.nn.functional.logsigmoid(logits).mean()
