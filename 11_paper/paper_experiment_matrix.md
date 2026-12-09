@@ -1,5 +1,7 @@
 # SC-CL experiment matrix
 
+2026-12-08推理后续核查完成：Llama Full 的20条错例抽检与200次tokenizer续接检查为0边界错位；M=30 的ρ=1/3均匀底项覆盖完整P_q，仅读取Top-30违例分数（93,270/724,397，减少87.12%）。Phase 1 指标：Full Direct/Trie/H@1/MRR/H@3=89.88/92.43/94.85/97.25/99.75%; TF-CL Direct/Trie/H@1/MRR/H@3=87.73/90.55/93.75/96.61/99.59%; SimPO listwise Direct/Trie/H@1/MRR/H@3=85.26/86.69/90.70/94.85/99.01%; Hard-pairwise SimPO Direct/Trie/H@1/MRR/H@3=87.05/91.69/95.34/97.42/99.59%; M=30 Direct/Trie/H@1/MRR/H@3=87.43/91.47/94.98/97.24/99.52%。三臂九 adapter 的 Direct/Trie/Rerank 均值±SD：full: Direct 88.35±1.85, Trie 90.35±2.36, Rerank H@1 93.74±1.29, MRR 96.58±0.78; random9: Direct 84.96±3.37, Trie 89.80±0.55, Rerank H@1 94.20±0.98, MRR 96.85±0.53; generation_only: Direct 86.09±2.84, Trie 90.56±1.92, Rerank H@1 93.80±1.18, MRR 96.58±0.67。三次训练种子是跨运行统计单位（n=3）；不能将每种子10,000道题当成独立训练重复。完整指标及配对检验见`artifacts/fb_inference_audit_20261207/RESULTS.md`。
+
 2026-11-27当前展示更新：依据新一轮评审补证任务，恢复Full诱导逐题频率桶配额Random-9至正文结果表及附录，包含FB/NELL/WN、宏平均、频率切片及全部配对差异。下方2026-11-26的排除展示记录为历史状态；原始实测及训练配置未改。新增补证队列与结果见artifacts/review_followup_20261126/。
 
 ## 历史论文展示状态（2026-11-26）

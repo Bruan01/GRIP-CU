@@ -1,0 +1,93 @@
+{
+  "schema": "fb-direct-multiseed-baseline-v1",
+  "metric": "Direct EM (%)",
+  "primary_unit": "trained_seed",
+  "per_seed": {
+    "2026/full": {
+      "em_percent": 89.9,
+      "count": 10000,
+      "source": "/home/kieran/grip-cu-runs/paper_retained/completion_20261104/fb15k237_2/evidence/03_summary.json"
+    },
+    "2026/random9": {
+      "em_percent": 86.48,
+      "count": 10000,
+      "source": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/evaluation/test/summary.json"
+    },
+    "2026/generation_only": {
+      "em_percent": 86.17,
+      "count": 10000,
+      "source": "/home/kieran/grip-cu-runs/sccl_review_followup_20261126/qwen_fb_generation_only/direct/summary.json"
+    },
+    "2027/full": {
+      "em_percent": 86.3,
+      "count": 10000,
+      "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_full/evaluation/test/summary.json"
+    },
+    "2027/random9": {
+      "em_percent": 87.3,
+      "count": 10000,
+      "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_random9/evaluation/test/summary.json"
+    },
+    "2027/generation_only": {
+      "em_percent": 83.22,
+      "count": 10000,
+      "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2027_generation_only/evaluation/test/summary.json"
+    },
+    "2028/full": {
+      "em_percent": 88.84,
+      "count": 10000,
+      "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_full/evaluation/test/summary.json"
+    },
+    "2028/random9": {
+      "em_percent": 81.10000000000001,
+      "count": 10000,
+      "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_random9/evaluation/test/summary.json"
+    },
+    "2028/generation_only": {
+      "em_percent": 88.89,
+      "count": 10000,
+      "source": "/home/kieran/grip-cu-runs/fb_three_arm_multiseed_20261201/seed2028_generation_only/evaluation/test/summary.json"
+    }
+  },
+  "mean_sd_sample": {
+    "full": {
+      "mean": 88.34666666666668,
+      "sd": 1.8500090089870778
+    },
+    "random9": {
+      "mean": 84.96,
+      "sd": 3.3679073621464064
+    },
+    "generation_only": {
+      "mean": 86.09333333333332,
+      "sd": 2.8357773772518424
+    }
+  },
+  "paired_seed_level_tests": {
+    "full_vs_random9": {
+      "paired_differences_pp": [
+        3.4200000000000017,
+        -1.0,
+        7.739999999999995
+      ],
+      "mean_difference_pp": 3.3866666666666654,
+      "t_statistic": 1.3422770604546679,
+      "p_value": 0.31158106592050494,
+      "df": 2,
+      "n_training_seeds": 3
+    },
+    "full_vs_generation_only": {
+      "paired_differences_pp": [
+        3.730000000000004,
+        3.0799999999999983,
+        -0.04999999999999716
+      ],
+      "mean_difference_pp": 2.253333333333335,
+      "t_statistic": 1.9311211929260417,
+      "p_value": 0.19320827176994124,
+      "df": 2,
+      "n_training_seeds": 3
+    }
+  },
+  "caveat": "n=3 paired training seeds; low power. This is stored Direct EM reference only; it is not the Trie/Rerank follow-up result."
+}

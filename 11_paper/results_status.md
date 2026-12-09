@@ -1,5 +1,35 @@
 # Results status：必须保留在论文工作区
 
+## 2026-12-08 推理后续核查完成
+
+三次训练种子是跨运行统计单位（n=3）；不能将每种子10,000道题当成独立训练重复。 Phase 1 Direct EM、Trie EM/in-list、Rerank H@1/MRR/H@3、margin 与秒/题，以及 Full/Random-9/Generation-only 三种子九 adapter 指标均已完成同一10,000题测试集核验。
+
+**Phase 1 指标：**
+
+- Full Direct/Trie/H@1/MRR/H@3=89.88/92.43/94.85/97.25/99.75%
+- TF-CL Direct/Trie/H@1/MRR/H@3=87.73/90.55/93.75/96.61/99.59%
+- SimPO listwise Direct/Trie/H@1/MRR/H@3=85.26/86.69/90.70/94.85/99.01%
+- Hard-pairwise SimPO Direct/Trie/H@1/MRR/H@3=87.05/91.69/95.34/97.42/99.59%
+- M=30 Direct/Trie/H@1/MRR/H@3=87.43/91.47/94.98/97.24/99.52%
+
+**三臂种子均值 ± 样本标准差：**
+
+- full: Direct 88.35±1.85, Trie 90.35±2.36, Rerank H@1 93.74±1.29, MRR 96.58±0.78
+- random9: Direct 84.96±3.37, Trie 89.80±0.55, Rerank H@1 94.20±0.98, MRR 96.85±0.53
+- generation_only: Direct 86.09±2.84, Trie 90.56±1.92, Rerank H@1 93.80±1.18, MRR 96.58±0.67
+
+**训练种子配对检验：**
+
+- Full−random9 trie_em_percent: mean +0.55 pp, paired-t p=0.7500, exact-sign p=1.0000
+- Full−random9 rerank_h1_percent: mean -0.46 pp, paired-t p=0.6293, exact-sign p=1.0000
+- Full−random9 rerank_mrr_percent: mean -0.27 pp, paired-t p=0.6237, exact-sign p=1.0000
+- Full−generation_only trie_em_percent: mean -0.21 pp, paired-t p=0.8246, exact-sign p=1.0000
+- Full−generation_only rerank_h1_percent: mean -0.06 pp, paired-t p=0.9189, exact-sign p=1.0000
+- Full−generation_only rerank_mrr_percent: mean -0.00 pp, paired-t p=0.9995, exact-sign p=1.0000
+
+详细逐种子表、耗时和统计限制见 `artifacts/fb_inference_audit_20261207/RESULTS.md`。 Llama/M=30 审计明细见同目录 JSON；本次未启动 Phase 2 训练。
+
+
 ## 2026-11-11当前状态：FB独立频次比例对照已完成
 
 `SC_CTRL_FREQONLY_FB`使用训练图关系边数成比例、指数1、逐次无放回抽样，未继承Full逐题频率桶或读取结构/B1分数。seed2026、K=9、32步/120步调度；10,000题直接EM为70.57%，同原十选项重排H@1/MRR/H@3为87.01%/92.1324%/96.72%。Full相对该组直接EM高19.33个百分点（纠错2,251、退化318），H@1高7.84个百分点。结果只检验这一规则及此前为Full选定的固定配置；不构成所有频率方法无效或结构因果证据。完整产物见`artifacts/fb_frequency_only_control_seed2026/`，已写入主文六来源表、配对表和排序表及附录复现设置；FB采样分布附图的a/b/d面板也加入该bank，实测JS=0.003215（Full 0.2715），不据此作因果解释。

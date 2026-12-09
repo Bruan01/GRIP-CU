@@ -1,0 +1,300 @@
+[
+  {
+    "campaign_relpath": "multiseed/2026_full/trie",
+    "source": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/trie_full/qwen_full_seed2026",
+    "row_count": 10000,
+    "identity": {
+      "model_name": "qwen-7b",
+      "adapter_dir": "/home/kieran/grip-cu-runs/paper_retained/completion_20261104/fb15k237_2/adapter",
+      "adapter_sha256": {
+        "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+        "adapter_model.safetensors": "5ec4a905fb591aba2df2a8a32a1ccbec99be891f746402cb69206f4233818981"
+      },
+      "eval_file": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/inputs/test.json",
+      "mode": "trie",
+      "max_new_tokens": 32,
+      "generation_batch_size": 2,
+      "candidate_batch_size": 2,
+      "seed": 2026,
+      "expected_count": 10000
+    },
+    "summary": {
+      "mode": "trie",
+      "count": 10000,
+      "correct": 9243,
+      "em_percent": 92.43,
+      "in_list_count": 10000,
+      "in_list_percent": 100.0,
+      "mean_seconds_per_question": 0.4886274648020044,
+      "median_seconds_per_question": 0.48340566304977983,
+      "p95_seconds_per_question": 0.5899493815377355,
+      "total_decode_seconds": 4886.274648020044,
+      "wall_seconds_including_load_and_io": 5118.918437321205,
+      "rerank_h1_percent": null,
+      "rerank_mrr_percent": null,
+      "rerank_h3_percent": null,
+      "mean_gold_vs_best_negative_margin": null,
+      "at": "2026-12-03T11:03:54.084393+00:00",
+      "adapter_sha256": {
+        "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+        "adapter_model.safetensors": "5ec4a905fb591aba2df2a8a32a1ccbec99be891f746402cb69206f4233818981"
+      },
+      "peak_allocated_gib": 14.557790756225586,
+      "peak_reserved_gib": 14.833984375,
+      "rerank_scored_continuations": 0,
+      "rerank_candidate_batch_size": null,
+      "generation_batch_size": 2
+    },
+    "predictions_sha256": "28e7149b1f5d908bb924635d2428551a9868f1cc8a64dc208d6c574097439fe5"
+  },
+  {
+    "campaign_relpath": "multiseed/2026_random9/trie",
+    "source": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/trie_full/qwen_random9_seed2026",
+    "row_count": 10000,
+    "identity": {
+      "model_name": "qwen-7b",
+      "adapter_dir": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/training/listed/adapter",
+      "adapter_sha256": {
+        "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+        "adapter_model.safetensors": "1ea4b8f62c55b35e2accda70cc0614b941844de578ab7c6bfdabeee0bbb25429"
+      },
+      "eval_file": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/inputs/test.json",
+      "mode": "trie",
+      "max_new_tokens": 32,
+      "generation_batch_size": 2,
+      "candidate_batch_size": 2,
+      "seed": 2026,
+      "expected_count": 10000
+    },
+    "summary": {
+      "mode": "trie",
+      "count": 10000,
+      "correct": 9001,
+      "em_percent": 90.01,
+      "in_list_count": 10000,
+      "in_list_percent": 100.0,
+      "mean_seconds_per_question": 0.45625212826090866,
+      "median_seconds_per_question": 0.4526641999837011,
+      "p95_seconds_per_question": 0.5417469460517168,
+      "total_decode_seconds": 4562.5212826090865,
+      "wall_seconds_including_load_and_io": 4803.561692094896,
+      "rerank_h1_percent": null,
+      "rerank_mrr_percent": null,
+      "rerank_h3_percent": null,
+      "mean_gold_vs_best_negative_margin": null,
+      "at": "2026-12-03T09:30:05.278615+00:00",
+      "adapter_sha256": {
+        "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+        "adapter_model.safetensors": "1ea4b8f62c55b35e2accda70cc0614b941844de578ab7c6bfdabeee0bbb25429"
+      },
+      "peak_allocated_gib": 14.557790756225586,
+      "peak_reserved_gib": 14.833984375,
+      "rerank_scored_continuations": 0,
+      "rerank_candidate_batch_size": null,
+      "generation_batch_size": 2
+    },
+    "predictions_sha256": "db2852a477895e87873c65ae01ff245128cc23a5793bb0e5f9afc9c4a486ca3f"
+  },
+  {
+    "campaign_relpath": "multiseed/2026_full/rerank",
+    "source": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/full_current_rerank_seed2026",
+    "row_count": 10000,
+    "identity": {
+      "model_name": "qwen-7b",
+      "adapter_dir": "/home/kieran/grip-cu-runs/paper_retained/completion_20261104/fb15k237_2/adapter",
+      "adapter_sha256": {
+        "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+        "adapter_model.safetensors": "5ec4a905fb591aba2df2a8a32a1ccbec99be891f746402cb69206f4233818981"
+      },
+      "eval_file": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/inputs/test.json",
+      "mode": "rerank",
+      "max_new_tokens": 32,
+      "generation_batch_size": 2,
+      "candidate_batch_size": 2,
+      "seed": 2026,
+      "expected_count": 10000
+    },
+    "summary": {
+      "mode": "rerank",
+      "count": 10000,
+      "correct": 9485,
+      "em_percent": 94.85,
+      "in_list_count": 10000,
+      "in_list_percent": 100.0,
+      "mean_seconds_per_question": 0.7367427944745599,
+      "median_seconds_per_question": 0.7464376215029915,
+      "p95_seconds_per_question": 0.7639870990024065,
+      "total_decode_seconds": 7367.427944745599,
+      "wall_seconds_including_load_and_io": 7630.143967625998,
+      "rerank_h1_percent": 94.85,
+      "rerank_mrr_percent": 97.24994047619047,
+      "rerank_h3_percent": 99.75,
+      "mean_gold_vs_best_negative_margin": 0.6670161808013916,
+      "at": "2026-12-07T05:52:20.132121+00:00",
+      "adapter_sha256": {
+        "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+        "adapter_model.safetensors": "5ec4a905fb591aba2df2a8a32a1ccbec99be891f746402cb69206f4233818981"
+      },
+      "peak_allocated_gib": 14.557472705841064,
+      "peak_reserved_gib": 14.837890625,
+      "rerank_scored_continuations": 100000,
+      "rerank_candidate_batch_size": 2,
+      "generation_batch_size": null
+    },
+    "predictions_sha256": "0612cf6dab9ac5bd3c3a7eb48cbb8256526db0b642ad280379d1c90e4327ef5d"
+  },
+  {
+    "campaign_relpath": "multiseed/2026_random9/rerank",
+    "source": "/home/kieran/grip-cu-runs/fb_matched_rerank_20261106_seed2026/models/random9",
+    "row_count": 10000,
+    "identity": {
+      "model_name": "qwen-7b",
+      "adapter_dir": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/training/listed/adapter",
+      "adapter_sha256": {
+        "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+        "adapter_model.safetensors": "1ea4b8f62c55b35e2accda70cc0614b941844de578ab7c6bfdabeee0bbb25429"
+      },
+      "eval_file": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/inputs/test.json",
+      "mode": "rerank",
+      "max_new_tokens": 32,
+      "generation_batch_size": 2,
+      "candidate_batch_size": 2,
+      "seed": 2026,
+      "expected_count": 10000
+    },
+    "summary": {
+      "mode": "rerank",
+      "count": 10000,
+      "correct": 9368,
+      "em_percent": 93.68,
+      "in_list_count": 10000,
+      "in_list_percent": 100.0,
+      "mean_seconds_per_question": null,
+      "median_seconds_per_question": null,
+      "p95_seconds_per_question": null,
+      "total_decode_seconds": null,
+      "wall_seconds_including_load_and_io": 7368.339,
+      "rerank_h1_percent": 93.67999999999999,
+      "rerank_mrr_percent": 96.57224206349207,
+      "rerank_h3_percent": 99.56,
+      "mean_gold_vs_best_negative_margin": 0.5553149347305297,
+      "rerank_scored_continuations": 100000,
+      "rerank_candidate_batch_size": 2,
+      "generation_batch_size": null,
+      "source": "reused legacy scoring output; batch2, BF16, identical adapter/cohort/score rule; 2026 Full cross-implementation parity is exact on all 10,000 rows",
+      "source_total_seconds_including_load_and_io": 7368.339,
+      "timing_note": "Legacy output provides total wall time only, not the current evaluator’s per-question decode timer; per-question timing is intentionally omitted."
+    },
+    "source_identity": {
+      "model": "random9",
+      "adapter_sha256": {
+        "adapter_config.json": "6fa202d9271422a5e1c8cf2e9f9f493f568578d32a0b6f6622a2c2ef8f569cbb",
+        "adapter_model.safetensors": "1ea4b8f62c55b35e2accda70cc0614b941844de578ab7c6bfdabeee0bbb25429"
+      },
+      "cohort_sha256": "44da6386f92e23c33be07ef2621496888d793ce502fef6b33a01d576c8b8ec1d",
+      "code_digest": "f4b2e39ac39451a46cd209db7f10ac593b294074be014aaa47a8b0539932fb29",
+      "score_rule": "mean_log_probability_of_tag_wrapped_answer_tokens_then_clip_20",
+      "score_batch_size": 2,
+      "max_length": 4096,
+      "seed": 2026,
+      "dtype": "bfloat16",
+      "tie_rule": "original_candidate_order",
+      "base_model_identity": {
+        "path": "/mnt/e/GRIP-CU/model_cache/Qwen--Qwen2.5-7B-Instruct",
+        "config_tokenizer_sha256": {
+          "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "weight_file_stats": {
+          "model-00001-of-00004.safetensors": {
+            "bytes": 3945441440,
+            "mtime_ns": 1788858077028293500
+          },
+          "model-00002-of-00004.safetensors": {
+            "bytes": 3864726352,
+            "mtime_ns": 1788857932937038900
+          },
+          "model-00003-of-00004.safetensors": {
+            "bytes": 3864726424,
+            "mtime_ns": 1788857757435220000
+          },
+          "model-00004-of-00004.safetensors": {
+            "bytes": 3556377672,
+            "mtime_ns": 1788857751170084800
+          }
+        },
+        "weight_identity_scope": "file size/mtime; full base shard hashes not newly computed"
+      }
+    },
+    "source_summary": {
+      "status": "completed",
+      "n": 10000,
+      "expected": 10000,
+      "h1": 0.9368,
+      "mrr": 0.9657224206349206,
+      "h3": 0.9956,
+      "h10": 1.0,
+      "at": "2026-11-06T22:34:40.586960+00:00",
+      "model": "random9",
+      "total_seconds": 7368.339,
+      "new_questions": 10000
+    },
+    "source_predictions_sha256": "e6bee75795188df4e0e9eead8b8cdc21e98aefa977cfc6a632e9d8442f889a0a",
+    "conversion": "normalized legacy rows into current evaluator schema after cohort, adapter, code-digest, and score-rule checks; exact 2026 Full parity confirmed across 10,000 questions, responses, ranks, and margins"
+  },
+  {
+    "campaign_relpath": "phase1/2026_coarse_m30/rerank",
+    "source": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/coarse_m30_seed2026/evaluation/rerank",
+    "row_count": 10000,
+    "identity": {
+      "model_name": "qwen-7b",
+      "adapter_dir": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/coarse_m30_seed2026/training/listed/adapter",
+      "adapter_sha256": {
+        "adapter_config.json": "9624d451e4b69ae2b6d2a9d4e1761ba522d693228075ae02007e4fd7477bb62a",
+        "adapter_model.safetensors": "4b9585e23ee0b4d66124225e90e54bc23210ddf7258b073d947b668ad14f5a26"
+      },
+      "eval_file": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/inputs/test.json",
+      "mode": "rerank",
+      "max_new_tokens": 32,
+      "generation_batch_size": 2,
+      "candidate_batch_size": 2,
+      "seed": 2026,
+      "expected_count": 10000
+    },
+    "summary": {
+      "mode": "rerank",
+      "count": 10000,
+      "correct": 9498,
+      "em_percent": 94.98,
+      "in_list_count": 10000,
+      "in_list_percent": 100.0,
+      "mean_seconds_per_question": 0.7526967048670297,
+      "median_seconds_per_question": 0.7499524949998886,
+      "p95_seconds_per_question": 0.8245169020010508,
+      "total_decode_seconds": 7526.967048670296,
+      "wall_seconds_including_load_and_io": 7786.343227126999,
+      "rerank_h1_percent": 94.98,
+      "rerank_mrr_percent": 97.23965873015874,
+      "rerank_h3_percent": 99.52,
+      "mean_gold_vs_best_negative_margin": 0.62831500415802,
+      "at": "2026-12-07T03:24:56.180254+00:00",
+      "adapter_sha256": {
+        "adapter_config.json": "9624d451e4b69ae2b6d2a9d4e1761ba522d693228075ae02007e4fd7477bb62a",
+        "adapter_model.safetensors": "4b9585e23ee0b4d66124225e90e54bc23210ddf7258b073d947b668ad14f5a26"
+      },
+      "peak_allocated_gib": 14.557472705841064,
+      "peak_reserved_gib": 14.837890625,
+      "rerank_scored_continuations": 100000,
+      "rerank_candidate_batch_size": 2,
+      "generation_batch_size": null
+    },
+    "predictions_sha256": "14add1bbc223e1ed225b226e783d687cfd583947fe51cfc83fd2492b4b16518c",
+    "reuse_reason": "previous complete 10,000-question output from the same current evaluate_decoding_modes.py identity (adapter hash, test file, greedy mode, max tokens, and batch sizes)"
+  }
+]

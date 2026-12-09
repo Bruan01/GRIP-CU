@@ -1,0 +1,297 @@
+{
+  "schema": "fb-inference-audit-statistics-v1",
+  "n_queries_per_seed": 10000,
+  "primary_unit": "training_seed",
+  "primary_n": 3,
+  "seed_level_summary_mean_sd": {
+    "full": {
+      "direct_em_percent": {
+        "mean": 88.34666666666668,
+        "sd_sample": 1.8500090089870778,
+        "n_training_seeds": 3
+      },
+      "trie_em_percent": {
+        "mean": 90.34666666666668,
+        "sd_sample": 2.362378744683702,
+        "n_training_seeds": 3
+      },
+      "rerank_h1_percent": {
+        "mean": 93.74,
+        "sd_sample": 1.293174388858673,
+        "n_training_seeds": 3
+      },
+      "rerank_mrr_percent": {
+        "mean": 96.5759417989418,
+        "sd_sample": 0.7801730968450376,
+        "n_training_seeds": 3
+      },
+      "rerank_h3_percent": {
+        "mean": 99.48333333333333,
+        "sd_sample": 0.26025628394590655,
+        "n_training_seeds": 3
+      },
+      "mean_gold_margin": {
+        "mean": 0.5749348435401916,
+        "sd_sample": 0.10953930735037638,
+        "n_training_seeds": 3
+      }
+    },
+    "random9": {
+      "direct_em_percent": {
+        "mean": 84.96,
+        "sd_sample": 3.3679073621464064,
+        "n_training_seeds": 3
+      },
+      "trie_em_percent": {
+        "mean": 89.79666666666667,
+        "sd_sample": 0.5518453889753278,
+        "n_training_seeds": 3
+      },
+      "rerank_h1_percent": {
+        "mean": 94.2,
+        "sd_sample": 0.9796427920420789,
+        "n_training_seeds": 3
+      },
+      "rerank_mrr_percent": {
+        "mean": 96.84962037037037,
+        "sd_sample": 0.5289110954652343,
+        "n_training_seeds": 3
+      },
+      "rerank_h3_percent": {
+        "mean": 99.58333333333333,
+        "sd_sample": 0.032145502536646366,
+        "n_training_seeds": 3
+      },
+      "mean_gold_margin": {
+        "mean": 0.5951803105990092,
+        "sd_sample": 0.0467084672777205,
+        "n_training_seeds": 3
+      }
+    },
+    "generation_only": {
+      "direct_em_percent": {
+        "mean": 86.09333333333332,
+        "sd_sample": 2.8357773772518424,
+        "n_training_seeds": 3
+      },
+      "trie_em_percent": {
+        "mean": 90.56,
+        "sd_sample": 1.918228349284832,
+        "n_training_seeds": 3
+      },
+      "rerank_h1_percent": {
+        "mean": 93.8,
+        "sd_sample": 1.1803812943282328,
+        "n_training_seeds": 3
+      },
+      "rerank_mrr_percent": {
+        "mean": 96.57616931216931,
+        "sd_sample": 0.6662861630176635,
+        "n_training_seeds": 3
+      },
+      "rerank_h3_percent": {
+        "mean": 99.41000000000001,
+        "sd_sample": 0.13527749258469196,
+        "n_training_seeds": 3
+      },
+      "mean_gold_margin": {
+        "mean": 0.38889940865834555,
+        "sd_sample": 0.0528689936550048,
+        "n_training_seeds": 3
+      }
+    }
+  },
+  "paired_seed_level_t_tests": {
+    "random9": {
+      "trie_em_percent": {
+        "full_minus_control_pp_by_seed": [
+          2.4200000000000017,
+          -2.4299999999999926,
+          1.6599999999999966
+        ],
+        "mean_difference_pp": 0.5500000000000019,
+        "t_statistic": 0.36518995673260624,
+        "p_value": 0.7499733083981339,
+        "exact_paired_sign_test_p": 1.0,
+        "nonzero_seed_differences": 3,
+        "degrees_of_freedom": 2,
+        "n_training_seeds": 3
+      },
+      "rerank_h1_percent": {
+        "full_minus_control_pp_by_seed": [
+          1.1700000000000017,
+          -1.2700000000000102,
+          -1.2800000000000011
+        ],
+        "mean_difference_pp": -0.46000000000000324,
+        "t_statistic": -0.5644136373727103,
+        "p_value": 0.6293294596333643,
+        "exact_paired_sign_test_p": 1.0,
+        "nonzero_seed_differences": 3,
+        "degrees_of_freedom": 2,
+        "n_training_seeds": 3
+      },
+      "rerank_mrr_percent": {
+        "full_minus_control_pp_by_seed": [
+          0.6776984126984047,
+          -0.7958055555555603,
+          -0.7029285714285862
+        ],
+        "mean_difference_pp": -0.2736785714285806,
+        "t_statistic": -0.5744198107644114,
+        "p_value": 0.623681687794148,
+        "exact_paired_sign_test_p": 1.0,
+        "nonzero_seed_differences": 3,
+        "degrees_of_freedom": 2,
+        "n_training_seeds": 3
+      }
+    },
+    "generation_only": {
+      "trie_em_percent": {
+        "full_minus_control_pp_by_seed": [
+          1.4300000000000068,
+          -0.6799999999999926,
+          -1.3900000000000006
+        ],
+        "mean_difference_pp": -0.2133333333333288,
+        "t_statistic": -0.2519157959652751,
+        "p_value": 0.8246292304309568,
+        "exact_paired_sign_test_p": 1.0,
+        "nonzero_seed_differences": 3,
+        "degrees_of_freedom": 2,
+        "n_training_seeds": 3
+      },
+      "rerank_h1_percent": {
+        "full_minus_control_pp_by_seed": [
+          0.9199999999999875,
+          -0.2400000000000091,
+          -0.8599999999999994
+        ],
+        "mean_difference_pp": -0.06000000000000701,
+        "t_statistic": -0.11501656144728302,
+        "p_value": 0.9189386538786952,
+        "exact_paired_sign_test_p": 1.0,
+        "nonzero_seed_differences": 3,
+        "degrees_of_freedom": 2,
+        "n_training_seeds": 3
+      },
+      "rerank_mrr_percent": {
+        "full_minus_control_pp_by_seed": [
+          0.5860039682539622,
+          -0.1490595238095267,
+          -0.43762698412697887
+        ],
+        "mean_difference_pp": -0.00022751322751446423,
+        "t_statistic": -0.0007466231062915271,
+        "p_value": 0.9994720578121254,
+        "exact_paired_sign_test_p": 1.0,
+        "nonzero_seed_differences": 3,
+        "degrees_of_freedom": 2,
+        "n_training_seeds": 3
+      }
+    }
+  },
+  "secondary_query_level_mcnemar": {
+    "random9": {
+      "trie": {
+        "paired_fixed_checkpoint_queries_only_secondary": true,
+        "by_seed": [
+          {
+            "seed": 2026,
+            "full_only_correct": 411,
+            "control_only_correct": 169,
+            "mcnemar_exact_p": 3.013915546881165e-24
+          },
+          {
+            "seed": 2027,
+            "full_only_correct": 265,
+            "control_only_correct": 508,
+            "mcnemar_exact_p": 1.6805088560327416e-18
+          },
+          {
+            "seed": 2028,
+            "full_only_correct": 505,
+            "control_only_correct": 339,
+            "mcnemar_exact_p": 1.217131521487613e-08
+          }
+        ],
+        "warning": "Query-level tests are kept separate for each fixed checkpoint; no pooling across seeds. They do not estimate training-seed variance and must not replace the run-level test."
+      },
+      "rerank": {
+        "paired_fixed_checkpoint_queries_only_secondary": true,
+        "by_seed": [
+          {
+            "seed": 2026,
+            "full_only_correct": 259,
+            "control_only_correct": 142,
+            "mcnemar_exact_p": 5.437685643872632e-09
+          },
+          {
+            "seed": 2027,
+            "full_only_correct": 190,
+            "control_only_correct": 317,
+            "mcnemar_exact_p": 1.861754880580178e-08
+          },
+          {
+            "seed": 2028,
+            "full_only_correct": 187,
+            "control_only_correct": 315,
+            "mcnemar_exact_p": 1.2102324879081286e-08
+          }
+        ],
+        "warning": "Query-level tests are kept separate for each fixed checkpoint; no pooling across seeds. They do not estimate training-seed variance and must not replace the run-level test."
+      }
+    },
+    "generation_only": {
+      "trie": {
+        "paired_fixed_checkpoint_queries_only_secondary": true,
+        "by_seed": [
+          {
+            "seed": 2026,
+            "full_only_correct": 401,
+            "control_only_correct": 258,
+            "mcnemar_exact_p": 2.814621476969393e-08
+          },
+          {
+            "seed": 2027,
+            "full_only_correct": 463,
+            "control_only_correct": 531,
+            "mcnemar_exact_p": 0.03352505955403783
+          },
+          {
+            "seed": 2028,
+            "full_only_correct": 273,
+            "control_only_correct": 412,
+            "mcnemar_exact_p": 1.2221070497328646e-07
+          }
+        ],
+        "warning": "Query-level tests are kept separate for each fixed checkpoint; no pooling across seeds. They do not estimate training-seed variance and must not replace the run-level test."
+      },
+      "rerank": {
+        "paired_fixed_checkpoint_queries_only_secondary": true,
+        "by_seed": [
+          {
+            "seed": 2026,
+            "full_only_correct": 281,
+            "control_only_correct": 189,
+            "mcnemar_exact_p": 2.5530707326653525e-05
+          },
+          {
+            "seed": 2027,
+            "full_only_correct": 322,
+            "control_only_correct": 346,
+            "mcnemar_exact_p": 0.3735338755503116
+          },
+          {
+            "seed": 2028,
+            "full_only_correct": 197,
+            "control_only_correct": 283,
+            "mcnemar_exact_p": 0.00010054410017327699
+          }
+        ],
+        "warning": "Query-level tests are kept separate for each fixed checkpoint; no pooling across seeds. They do not estimate training-seed variance and must not replace the run-level test."
+      }
+    }
+  },
+  "statistical_caveat": "Only three training seeds per arm; paired t-tests have 2 degrees of freedom and low power. Do not treat 30,000 query predictions as 30,000 independent training runs."
+}
