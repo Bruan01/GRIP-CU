@@ -1,0 +1,84 @@
+{
+  "audit_type": "production_tokenizer_and_pda_dataset_full_audit",
+  "models": {
+    "qwen": {
+      "task_rows": 12136,
+      "eligible_qa": 3109,
+      "bank_negative_pairs": 27981,
+      "t_distribution_pairs": {
+        "2": 18682,
+        "3": 8861,
+        "4": 331,
+        "5": 62,
+        "6": 15,
+        "7": 8,
+        "8": 22
+      },
+      "unique_competition_tokens_after_dedup": 17895,
+      "duplicate_tokens_removed": 10086,
+      "qas_by_active_t_count": {
+        "1": 1161,
+        "2": 1812,
+        "3": 136
+      },
+      "branch_positions_checked_after_real_left_padding_collator": 5193,
+      "masked_divergence_positions": 0,
+      "positive_label_mismatches": 0,
+      "out_of_range_predictor_positions": 0,
+      "unstable_prompt_prefixes": 0,
+      "sample_200": {
+        "rows": 200,
+        "input_label_mismatches": 0,
+        "masked_divergence_positions": 0
+      },
+      "tokenizer": {
+        "base": "/mnt/e/GRIP-CU/model_cache/Qwen--Qwen2.5-7B-Instruct",
+        "pad_token": "[PAD]",
+        "pad_token_id": 151665,
+        "eos_token": "<|im_end|>",
+        "eos_token_id": 151645
+      },
+      "eval_file_loaded_is_validation_only": "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/04_benchmark/data/fb15k237_2/processed/processed_val.json"
+    },
+    "llama": {
+      "task_rows": 12136,
+      "eligible_qa": 3109,
+      "bank_negative_pairs": 27981,
+      "t_distribution_pairs": {
+        "2": 18424,
+        "3": 9048,
+        "4": 388,
+        "5": 66,
+        "6": 27,
+        "7": 11,
+        "8": 17
+      },
+      "unique_competition_tokens_after_dedup": 18162,
+      "duplicate_tokens_removed": 9819,
+      "qas_by_active_t_count": {
+        "1": 1096,
+        "2": 1861,
+        "3": 151,
+        "4": 1
+      },
+      "branch_positions_checked_after_real_left_padding_collator": 5275,
+      "masked_divergence_positions": 0,
+      "positive_label_mismatches": 0,
+      "out_of_range_predictor_positions": 0,
+      "unstable_prompt_prefixes": 0,
+      "sample_200": {
+        "rows": 200,
+        "input_label_mismatches": 0,
+        "masked_divergence_positions": 0
+      },
+      "tokenizer": {
+        "base": "/mnt/e/GRIP-CU/model_cache/meta-llama--Llama-3.1-8B-Instruct",
+        "pad_token": "<|finetune_right_pad_id|>",
+        "pad_token_id": 128004,
+        "eos_token": "<|eot_id|>",
+        "eos_token_id": 128009
+      },
+      "eval_file_loaded_is_validation_only": "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/04_benchmark/data/fb15k237_2/processed/processed_val.json"
+    }
+  }
+}

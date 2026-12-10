@@ -1,0 +1,199 @@
+{
+  "audit_seed": 20261209,
+  "sample_n": 200,
+  "backbones": {
+    "qwen": {
+      "task_path": "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/assets/grip_fb15k237_2_tasks_train_pair_repaired.json",
+      "task_sha256": "596509a27d3a0f3e4192d547d699a615e9d58c59af90c150951af76e4a336014",
+      "bank_path": "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/assets/k9/counterfactual_bank.jsonl",
+      "bank_sha256": "bbb24960d747f12a6120f541afbc409a3fef4c922e9ae044e316d8fe2952c71c",
+      "task_counts": {
+        "entity_other_generation": 8214,
+        "eligible_relation": 3109,
+        "relation_phrase_not_eligible": 381,
+        "yes_no_generation": 432
+      },
+      "bank_rows": 3109,
+      "negative_k_histogram": {
+        "9": 3109
+      },
+      "tokenizer": {
+        "path": "/mnt/e/GRIP-CU/model_cache/Qwen--Qwen2.5-7B-Instruct",
+        "bos": null,
+        "eos": "<|im_end|>",
+        "eos_id": 151645,
+        "pad": "<|endoftext|>",
+        "pad_id": 151643
+      },
+      "prompt_option_marker_rows": 0,
+      "negative_candidate_exact_prompt_mentions": 0,
+      "sample_200": {
+        "rows": 200,
+        "input_equals_full_text": 200,
+        "prefix_stable": 200,
+        "target_equals_input_suffix": 200,
+        "target_token_value_mismatches_on_nonmasked_labels": 0,
+        "target_masked_positions": 0,
+        "samples_all_target_labels_active": 200,
+        "labels_nonmasked_equals_full_input": 200,
+        "mean_prompt_tokens": 102.89,
+        "mean_target_tokens": 12.905
+      },
+      "masked_target_token_ids": {},
+      "full_bank_divergence": {
+        "pairs": 27981,
+        "valid_divergences_with_active_label": 27981,
+        "identical_sequences": 0,
+        "strict_prefix_failures": 0,
+        "out_of_range_logit_positions": 0,
+        "positive_sequence_or_label_alignment_errors": 0,
+        "unstable_prompt_prefixes": 0,
+        "first_content_token_divergences": 12207,
+        "first_content_fraction": 0.4362603195025196,
+        "t_distribution": {
+          "2": 18682,
+          "3": 8861,
+          "4": 331,
+          "5": 62,
+          "6": 15,
+          "7": 8,
+          "8": 22
+        },
+        "unique_competition_tokens_after_dedup": 17895,
+        "duplicate_tokens_removed": 10086,
+        "qas_by_active_t_count": {
+          "1": 1161,
+          "2": 1812,
+          "3": 136
+        },
+        "examples": [
+          {
+            "qid": "task_qa:4",
+            "gold": "Nominations Received by an Award Nominee",
+            "negative": "TV Program Regular Actors",
+            "div_t": 2,
+            "gold_first_content_t": 2,
+            "negative_first_content_t": 3,
+            "logit_pos": 105
+          },
+          {
+            "qid": "task_qa:4",
+            "gold": "Nominations Received by an Award Nominee",
+            "negative": "SNL Cast Members by Season",
+            "div_t": 2,
+            "gold_first_content_t": 2,
+            "negative_first_content_t": 3,
+            "logit_pos": 105
+          },
+          {
+            "qid": "task_qa:4",
+            "gold": "Nominations Received by an Award Nominee",
+            "negative": "Instrumentalists of a Music Instrument",
+            "div_t": 2,
+            "gold_first_content_t": 2,
+            "negative_first_content_t": 3,
+            "logit_pos": 105
+          }
+        ]
+      }
+    },
+    "llama": {
+      "task_path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/task.json",
+      "task_sha256": "a0bbb19a7272cedbb5a08a4d0c005775920f5b9766c7fe301c858956d96601a4",
+      "bank_path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/bank/counterfactual_bank.jsonl",
+      "bank_sha256": "a52d0f81fe509a9b0fdd274a6f228586dc4d0c747e462b0f4c01f624b8ae40cf",
+      "task_counts": {
+        "entity_other_generation": 8214,
+        "eligible_relation": 3109,
+        "relation_phrase_not_eligible": 381,
+        "yes_no_generation": 432
+      },
+      "bank_rows": 3109,
+      "negative_k_histogram": {
+        "9": 3109
+      },
+      "tokenizer": {
+        "path": "/mnt/e/GRIP-CU/model_cache/meta-llama--Llama-3.1-8B-Instruct",
+        "bos": "<|begin_of_text|>",
+        "eos": "<|eot_id|>",
+        "eos_id": 128009,
+        "pad": "<|eot_id|>",
+        "pad_id": 128009
+      },
+      "prompt_option_marker_rows": 0,
+      "negative_candidate_exact_prompt_mentions": 0,
+      "sample_200": {
+        "rows": 200,
+        "input_equals_full_text": 200,
+        "prefix_stable": 200,
+        "target_equals_input_suffix": 200,
+        "target_token_value_mismatches_on_nonmasked_labels": 0,
+        "target_masked_positions": 200,
+        "samples_all_target_labels_active": 0,
+        "labels_nonmasked_equals_full_input": 0,
+        "mean_prompt_tokens": 120.935,
+        "mean_target_tokens": 11.905
+      },
+      "masked_target_token_ids": {
+        "128009": 200
+      },
+      "full_bank_divergence": {
+        "pairs": 27981,
+        "valid_divergences_with_active_label": 27981,
+        "identical_sequences": 0,
+        "strict_prefix_failures": 0,
+        "out_of_range_logit_positions": 0,
+        "positive_sequence_or_label_alignment_errors": 0,
+        "unstable_prompt_prefixes": 0,
+        "first_content_token_divergences": 12473,
+        "first_content_fraction": 0.4457667703084236,
+        "t_distribution": {
+          "2": 18424,
+          "3": 9048,
+          "4": 388,
+          "5": 66,
+          "6": 27,
+          "7": 11,
+          "8": 17
+        },
+        "unique_competition_tokens_after_dedup": 18162,
+        "duplicate_tokens_removed": 9819,
+        "qas_by_active_t_count": {
+          "1": 1096,
+          "2": 1861,
+          "3": 151,
+          "4": 1
+        },
+        "examples": [
+          {
+            "qid": "task_qa:4",
+            "gold": "Nominations Received by an Award Nominee",
+            "negative": "TV Programs Produced by a Producer",
+            "div_t": 2,
+            "gold_first_content_t": 2,
+            "negative_first_content_t": 3,
+            "logit_pos": 124
+          },
+          {
+            "qid": "task_qa:4",
+            "gold": "Nominations Received by an Award Nominee",
+            "negative": "Runtime of Films by Region",
+            "div_t": 2,
+            "gold_first_content_t": 2,
+            "negative_first_content_t": 3,
+            "logit_pos": 124
+          },
+          {
+            "qid": "task_qa:4",
+            "gold": "Nominations Received by an Award Nominee",
+            "negative": "International Tuition in Currency",
+            "div_t": 2,
+            "gold_first_content_t": 2,
+            "negative_first_content_t": 3,
+            "logit_pos": 124
+          }
+        ]
+      }
+    }
+  }
+}

@@ -196,6 +196,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max_grad_norm", type=float, default=1.0)
     parser.add_argument("--lambda_candidate", type=float, default=1.0)
     parser.add_argument(
+        "--lambda_branch",
+        type=float,
+        default=0.0,
+        help="Weight for first-divergence-prefix loss computed from generation logits.",
+    )
+    parser.add_argument(
+        "--branch_temperature",
+        type=float,
+        default=1.0,
+        help="Temperature for first-divergence-prefix loss.",
+    )
+    parser.add_argument(
         "--stop_after_step",
         type=int,
         default=0,
@@ -700,6 +712,7 @@ def train_stage2(
     output_dir: Path,
     *,
     lambda_candidate: float,
+    lambda_branch: float = 0.0,
     variant: str,
     record: dict | None = None,
     texts: list[str] | None = None,
@@ -721,9 +734,18 @@ def train_stage2(
         if record is None:
             raise ValueError("Stage 2 needs QA texts or a graph record")
         texts, metas = build_qa_assets(record, tokenizer)
-    dataset = ListedQADataset(texts, metas, tokenizer)
+    dataset = ListedQADataset(
+        texts,
+        metas,
+        tokenizer,
+        include_branch_targets=lambda_branch > 0,
+    )
     stage_args = copy(args)
-    use_checkpointing = lambda_candidate > 0 or bool(args.s1_gradient_checkpointing)
+    use_checkpointing = (
+        lambda_candidate > 0
+        or lambda_branch > 0
+        or bool(args.s1_gradient_checkpointing)
+    )
     if use_checkpointing:
         # Candidate scoring is one padded (K+1)-way forward. Keep the original
         # effective batch; microbatch stays 1 on 24GB Qwen2.5-7B.
@@ -734,7 +756,7 @@ def train_stage2(
     print(
         f"[{variant}] qa samples: {len(dataset)} listed_mean="
         f"{sum(len(m['listed_relations']) for m in metas) / len(metas):.1f} "
-        f"lambda={lambda_candidate} "
+        f"lambda={lambda_candidate} lambda_branch={lambda_branch} "
         f"per_qa_lambda={sum(1 for meta in metas if meta.get('lambda_candidate') is not None)} "
         f"batch={stage_args.per_device_train_batch_size} "
         f"accum={stage_args.gradient_accumulation_steps}",
@@ -755,7 +777,9 @@ def train_stage2(
         processing_class=tokenizer,
         data_collator=ListedDataCollator(tokenizer=tokenizer),
         lambda_candidate=lambda_candidate,
+        lambda_branch=lambda_branch,
         temperature=args.temperature,
+        branch_temperature=args.branch_temperature,
         candidate_loss_type=args.candidate_loss_type,
         preference_gamma=args.preference_gamma,
         memory_size=args.memory_size,
@@ -797,7 +821,9 @@ def train_stage2(
             "variant": variant,
             "model_name": args.model_name,
             "lambda_candidate": lambda_candidate,
+            "lambda_branch": lambda_branch,
             "candidate_loss_type": args.candidate_loss_type,
+            "branch_temperature": args.branch_temperature,
             "preference_gamma": args.preference_gamma,
             "memory_size": args.memory_size,
             "memory_forwards": trainer.memory_forwards,
@@ -810,11 +836,14 @@ def train_stage2(
                     "candidate_loss",
                     "contrastive_candidate_loss",
                     "lambda_candidate",
+                    "branch_loss",
+                    "branch_samples",
                 )
                 if key in trainer.logged_loss_fields
             },
             "last_microbatch_generation_loss": trainer.last_generation_loss,
             "last_microbatch_candidate_loss": trainer.last_candidate_loss,
+            "last_microbatch_branch_loss": trainer.last_branch_loss,
             "last_microbatch_lambda_candidate": trainer.last_lambda_candidate,
             "trainer_max_steps": int(trainer.state.max_steps),
             "trainer_global_step": int(trainer.state.global_step),
@@ -1090,8 +1119,10 @@ def write_run_config(output_dir: Path, args: argparse.Namespace) -> None:
         "adam_epsilon": getattr(args, "adam_epsilon", 1e-8),
         "max_grad_norm": args.max_grad_norm,
         "lambda_candidate": args.lambda_candidate,
+        "lambda_branch": args.lambda_branch,
         "memory_size": args.memory_size,
         "temperature": args.temperature,
+        "branch_temperature": args.branch_temperature,
         "candidate_loss_type": args.candidate_loss_type,
         "preference_gamma": args.preference_gamma,
         "gen_max_length": args.gen_max_length,
@@ -1430,6 +1461,7 @@ def _run_main(args: argparse.Namespace) -> None:
                 Path(s1_adapter),
                 output_dir,
                 lambda_candidate=0.0,
+                lambda_branch=0.0,
                 variant="b1",
                 record=record,
                 texts=qa_texts,
@@ -1467,6 +1499,7 @@ def _run_main(args: argparse.Namespace) -> None:
                 Path(s1_adapter),
                 output_dir,
                 lambda_candidate=args.lambda_candidate,
+                lambda_branch=args.lambda_branch,
                 variant="listed",
                 record=record,
                 texts=qa_texts,
