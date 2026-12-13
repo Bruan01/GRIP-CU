@@ -1,0 +1,177 @@
+{
+  "n": 3134,
+  "excluded_question_id": null,
+  "test_em": {
+    "strong_b1": 0.42724952137843014,
+    "soft_mix_1": 0.7389917038927888
+  },
+  "errors": {
+    "strong_b1": {
+      "correct": 1339,
+      "wrong_in_list": 1780,
+      "wrong_out_of_list": 15
+    },
+    "soft_mix_1": {
+      "correct": 2316,
+      "wrong_in_list": 736,
+      "wrong_out_of_list": 82
+    }
+  },
+  "gains": 1071,
+  "regressions": 94,
+  "net": 977,
+  "both_correct": 1245,
+  "both_wrong": 724,
+  "mcnemar": {
+    "discordant": 1165,
+    "p_value": 1.4597648311669508e-210,
+    "log10_p_value": -209.83571710363532,
+    "chi2_cc": 817.6618025751073
+  },
+  "common_in_list_confusions": {
+    "strong_b1": [
+      {
+        "gold": "derivationally related form",
+        "predicted_normalized": "verb group",
+        "count": 270
+      },
+      {
+        "gold": "hypernym",
+        "predicted_normalized": "verb group",
+        "count": 203
+      },
+      {
+        "gold": "derivationally related form",
+        "predicted_normalized": "hypernym",
+        "count": 145
+      },
+      {
+        "gold": "hypernym",
+        "predicted_normalized": "derivationally related form",
+        "count": 134
+      },
+      {
+        "gold": "hypernym",
+        "predicted_normalized": "instance hypernym",
+        "count": 83
+      }
+    ],
+    "soft_mix_1": [
+      {
+        "gold": "hypernym",
+        "predicted_normalized": "verb group",
+        "count": 175
+      },
+      {
+        "gold": "derivationally related form",
+        "predicted_normalized": "hypernym",
+        "count": 128
+      },
+      {
+        "gold": "derivationally related form",
+        "predicted_normalized": "verb group",
+        "count": 110
+      },
+      {
+        "gold": "has part",
+        "predicted_normalized": "hypernym",
+        "count": 59
+      },
+      {
+        "gold": "member meronym",
+        "predicted_normalized": "hypernym",
+        "count": 40
+      }
+    ]
+  },
+  "largest_net_gains_by_gold": [
+    [
+      "derivationally related form",
+      354
+    ],
+    [
+      "hypernym",
+      318
+    ],
+    [
+      "member meronym",
+      109
+    ],
+    [
+      "instance hypernym",
+      91
+    ],
+    [
+      "synset domain topic of",
+      76
+    ]
+  ],
+  "largest_net_losses_by_gold": [
+    [
+      "has part",
+      -6
+    ]
+  ],
+  "s2_training": {
+    "strong_b1": {},
+    "soft_mix_1": {
+      "seconds": 22736.3,
+      "trainer_global_step": 117,
+      "trainer_epoch": 3.0
+    }
+  },
+  "shared_s1_training": {
+    "seconds": 31135.6
+  },
+  "inputs": {
+    "results/runs/ccfb_llama_wn_strong_b1_seed2026/test/predictions_correct.jsonl": "a65f7782877c50f567fa908a99adff83a7a953bd9661d10a220b4f3d932e5b33",
+    "results/runs/ccfb_llama3_1_seed2026/wn18rr/test/soft_mix_1/predictions_correct.jsonl": "d3d4e12e07cc6bbe9c1301f63818538118411532d402c62fa5deeb06b23aaaac",
+    "data/wn18rr/recurrent_relation_prediction_full.json": "8afcb11652ab6fa6b1dc35b7eec7d2bd079e423ac5e7dcd3a3b71d2558c09657"
+  },
+  "seed": 2026,
+  "paper_llama_em": 0.6326,
+  "selection": {
+    "step": 117,
+    "validation_em": 0.42946605141727096,
+    "adapter": "results/runs/ccfb_llama_wn_strong_b1_seed2026/training/trainer_b1/checkpoint-117",
+    "adapter_sha256": "fdb4f438830a8e5823247a92ee4c5eceef76cfc10f30f4c775bb20af3e89cc67",
+    "candidates": {
+      "39": 0.37771918259723136,
+      "78": 0.4004614370468029,
+      "117": 0.42946605141727096,
+      "118": 0.4268292682926829
+    }
+  },
+  "training": {
+    "stage": "s2",
+    "variant": "b1",
+    "model_name": "llama3-8b",
+    "lambda_candidate": 0.0,
+    "memory_size": 0,
+    "memory_forwards": 0,
+    "qa_samples": 19782,
+    "candidate_forwards": 0,
+    "generation_loss": 0.0,
+    "candidate_loss": 0.0,
+    "contrastive_candidate_loss": 0.0,
+    "last_microbatch_generation_loss": 0.32355690002441406,
+    "last_microbatch_candidate_loss": 0.0,
+    "last_microbatch_lambda_candidate": 0.0,
+    "trainer_max_steps": 195,
+    "trainer_global_step": 118,
+    "trainer_epoch": 3.0258821150540895,
+    "s2_stop_loss_threshold": 0.15,
+    "s2_stop_loss_key": "loss",
+    "s2_optimizer": "inherit_s1",
+    "qa_loss_mask": "answer_only",
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 512,
+    "gradient_checkpointing": false,
+    "seconds": 7891.6,
+    "s1_adapter": "results/runs/ccfb_llama3_1_seed2026/wn18rr/s1_adapter",
+    "resumed_from": null,
+    "created_at_utc": "2026-11-30T15:00:30.599134+00:00"
+  },
+  "old_b1_em": 0.4259731971920868,
+  "comparison_protocol": "Same S1 and evaluation. Strong B1 uses loss stopping and validation selection; Soft-Mix uses the archived fixed three epochs."
+}

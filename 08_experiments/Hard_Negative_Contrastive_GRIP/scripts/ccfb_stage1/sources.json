@@ -1,0 +1,51 @@
+{
+  "historical_summaries": [
+    {
+      "name": "llama_fb15k237_generation_audit.json",
+      "file": "results/runs/ccfb_supplement_llama_fb15k237_seed2026/generation_audit.json",
+      "sha256": "4b8c9de736be463eda563fff971148678f2564b0b2ab98d58fc7da3416742096",
+      "archive_sha256": "4b8c9de736be463eda563fff971148678f2564b0b2ab98d58fc7da3416742096"
+    },
+    {
+      "name": "llama_fb15k237_candidate_results.json",
+      "file": "results/runs/ccfb_supplement_llama_fb15k237_seed2026/paired_candidate_results.json",
+      "sha256": "86890c40ec79e5d40cebe4cc48f3b06c264c3905e9f80272f9dc0fca19473d54",
+      "archive_sha256": "86890c40ec79e5d40cebe4cc48f3b06c264c3905e9f80272f9dc0fca19473d54"
+    },
+    {
+      "name": "llama_fb15k237_confirmation_results.json",
+      "file": "results/runs/ccfb_confirm_llama_fb15k237_seed2026/paired_candidate_results.json",
+      "sha256": "2c87fd11786200997dcfcccb5ee64fea135654ea21e9c2d1f83da0d348fa5c8e",
+      "archive_sha256": "2c87fd11786200997dcfcccb5ee64fea135654ea21e9c2d1f83da0d348fa5c8e"
+    },
+    {
+      "name": "llama_wn18rr_strong_b1_results.json",
+      "file": "results/runs/ccfb_llama_wn_strong_b1_seed2026/comparison.json",
+      "sha256": "7ac6a835f53a463638d2c12932a6586a8c1b4b9f2f0e1efe59cf825e259bb2a8",
+      "archive_sha256": "e21c7e89c3c3aa180ea2aed67a4b9fa28b5cd6cf58e3cd3c55e93a516f8d8b13"
+    },
+    {
+      "name": "qwen_fb15k237_teacher_shuffle_results.json",
+      "file": "results/runs/ccfb_fb_teacher_shuffle_seed2026/comparison.json",
+      "sha256": "d3ebaf0d831340b7d1b586c133300c1202673fe79c407317608b23974856f6f8",
+      "archive_sha256": "b996c070907fa4cb07fefb1e5d9d8911b75ca3e90175102a2d0d2a19ee385f6b"
+    }
+  ],
+  "closed_set_sha256": {
+    "b1": "0fe7255259a7b33f996e51e9fcf01a205b6e785e75e9c14443ed2997ee523af9",
+    "soft_mix_1": "ef37b1512a0d4528c1fa878514d3f1623777a6bf77f7c331e23bb77c75bf47c6"
+  },
+  "vocabulary_sha256": {
+    "data/raw_datasets/fb15k237/rel2text.json": "3c2b3785e7b9e4106d28634b7080755d5492a4ab28bfaa6227ba9cb1c06087d1",
+    "data/raw_datasets/wn18rr/rel2text.json": "ee248dfabf95fbf625d10883a664a7ba73d57caa67ef222ca535fb4aa2ddacfc",
+    "data/raw_datasets/codexm/rel2text.json": "b7a8f429d91000c715207b4da0c5bb322b1d4db091f926427a50ba8dd9efdf94",
+    "../RecurrentGRIP/v1_1_nell23k_first_2026-08-29/grip-exp/data/raw_datasets/nell23k/train.txt": "a55a45f9415df76cc75908775741fbddf0a7530d21430281efb238f006202f21",
+    "../RecurrentGRIP/v1_1_nell23k_first_2026-08-29/grip-exp/data/raw_datasets/nell23k/test.txt": "9d48fa18ac395e4960521bcb1563883624e9d695fec6a4c44f2fb657194440c2"
+  },
+  "code_sha256": {
+    "src/hard_negative_grip/decode_io.py": "b8ed2ebdc266eec8023fefe8db76867a3e9d2f0e635d61765b278ad6d099e313",
+    "src/hard_negative_grip/candidates.py": "31a1af08a3632bcaf8f27694cef74c79556d3d8dedde95959233548da1441420",
+    "src/hard_negative_grip/metrics.py": "a4affed6ed4e1a7cfb2da01df1d5bb6d4a7f9508c26dbc4c42fc6874bd2c056d",
+    "scripts/train_listed_contrastive.py": "6b661f7c421a503a2b404130409891d72b70b40e1d39d18ff093cae4a6a802e7"
+  }
+}

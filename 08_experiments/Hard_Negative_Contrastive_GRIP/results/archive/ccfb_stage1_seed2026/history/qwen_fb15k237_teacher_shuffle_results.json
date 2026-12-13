@@ -1,0 +1,346 @@
+{
+  "statistics": {
+    "n_listed": 3021,
+    "guided_sets_changed": 3021,
+    "mean_guided_overlap": 0.0407149950347567,
+    "mean_original_teacher_mass": 0.12913490340827863,
+    "mean_shuffled_teacher_mass_under_original_scores": 0.03930704789427956,
+    "shuffle_seed": 20261201
+  },
+  "training": {
+    "stage": "s2",
+    "variant": "listed",
+    "model_name": "qwen-7b",
+    "lambda_candidate": 0.0,
+    "memory_size": 0,
+    "memory_forwards": 0,
+    "qa_samples": 19845,
+    "candidate_forwards": 90630,
+    "generation_loss": 0.0,
+    "candidate_loss": 0.0,
+    "contrastive_candidate_loss": 0.0,
+    "last_microbatch_generation_loss": 0.13652576506137848,
+    "last_microbatch_candidate_loss": 0.0,
+    "last_microbatch_lambda_candidate": 1.0,
+    "trainer_max_steps": 117,
+    "trainer_global_step": 117,
+    "trainer_epoch": 3.0,
+    "s2_stop_loss_threshold": null,
+    "s2_stop_loss_key": "loss",
+    "s2_optimizer": "inherit_s1",
+    "qa_loss_mask": "answer_only",
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 512,
+    "gradient_checkpointing": true,
+    "seconds": 19055.9,
+    "s1_adapter": "results/runs/fb15k237_three_configs_seed2026/s1_adapter",
+    "resumed_from": null,
+    "created_at_utc": "2026-12-01T19:39:07.337737+00:00"
+  },
+  "validation_em": 0.9119,
+  "test_em": 0.9084,
+  "paired_comparisons": {
+    "soft_mix_1": {
+      "n": 10000,
+      "excluded_question_id": null,
+      "test_em": {
+        "teacher_shuffled": 0.9084,
+        "soft_mix_1": 0.9036
+      },
+      "errors": {
+        "teacher_shuffled": {
+          "correct": 9084,
+          "wrong_in_list": 531,
+          "wrong_out_of_list": 385
+        },
+        "soft_mix_1": {
+          "correct": 9036,
+          "wrong_in_list": 504,
+          "wrong_out_of_list": 460
+        }
+      },
+      "gains": 247,
+      "regressions": 295,
+      "net": -48,
+      "both_correct": 8789,
+      "both_wrong": 669,
+      "mcnemar": {
+        "discordant": 542,
+        "p_value": 0.043406255252032094,
+        "log10_p_value": -1.3624476800339034,
+        "chi2_cc": 4.075645756457565
+      },
+      "common_in_list_confusions": {
+        "teacher_shuffled": [
+          {
+            "gold": "Award Nominations for Individuals",
+            "predicted_normalized": "awards won by works",
+            "count": 13
+          },
+          {
+            "gold": "Nominations Received by an Award Nominee",
+            "predicted_normalized": "awards won by work",
+            "count": 11
+          },
+          {
+            "gold": "Award Nominations for Individuals",
+            "predicted_normalized": "award nominations received",
+            "count": 9
+          },
+          {
+            "gold": "Film Release Region and Date",
+            "predicted_normalized": "films country of production",
+            "count": 9
+          },
+          {
+            "gold": "Award Nominations for Individuals",
+            "predicted_normalized": "awards won by work",
+            "count": 8
+          }
+        ],
+        "soft_mix_1": [
+          {
+            "gold": "Award Nominations for Individuals",
+            "predicted_normalized": "awards won by works",
+            "count": 16
+          },
+          {
+            "gold": "Nominations Received by an Award Nominee",
+            "predicted_normalized": "award winners",
+            "count": 12
+          },
+          {
+            "gold": "Nominations Received by an Award Nominee",
+            "predicted_normalized": "awards won by individual",
+            "count": 10
+          },
+          {
+            "gold": "Film Release Region and Date",
+            "predicted_normalized": "films country of production",
+            "count": 8
+          },
+          {
+            "gold": "Nominations Received by an Award Nominee",
+            "predicted_normalized": "award nominations received",
+            "count": 7
+          }
+        ]
+      },
+      "largest_net_gains_by_gold": [
+        [
+          "Webpage Categories",
+          18
+        ],
+        [
+          "Honored Individuals at an Award Ceremony",
+          10
+        ],
+        [
+          "Olympic Athletes by Country",
+          6
+        ],
+        [
+          "International Organizations and Member States",
+          5
+        ],
+        [
+          "Films Distributed by Company",
+          5
+        ]
+      ],
+      "largest_net_losses_by_gold": [
+        [
+          "Award Nominations Received",
+          -16
+        ],
+        [
+          "Second Level Divisions of a Country",
+          -13
+        ],
+        [
+          "Cause of Death",
+          -9
+        ],
+        [
+          "Graduates of Educational Institution",
+          -8
+        ],
+        [
+          "Ethnic Groups and Their People",
+          -7
+        ]
+      ],
+      "s2_training": {
+        "teacher_shuffled": {
+          "seconds": 19055.9,
+          "trainer_global_step": 117,
+          "trainer_epoch": 3.0
+        },
+        "soft_mix_1": {
+          "seconds": 18958.2,
+          "trainer_global_step": 117,
+          "trainer_epoch": 3.0
+        }
+      },
+      "shared_s1_training": {
+        "seconds": 53436.3
+      },
+      "inputs": {
+        "results/runs/ccfb_fb_teacher_shuffle_seed2026/test/predictions_correct.jsonl": "11da92fd60cd7902cbfbe6eb31fa0e4b117e7ecaffd0e9d8eb0f970c9c3a467f",
+        "results/runs/fb15k237_three_configs_seed2026/test/soft_mix_1/predictions_correct.jsonl": "77c378e4a8647daa18d66f9b0057a4a9cc4e7c0a03ce5fad889321dfa01b877f",
+        "data/fb15k237/recurrent_relation_prediction_full.json": "c5c7bbca97693d69423682ce986146773d8f3e708174285d302796cb2745987e"
+      }
+    },
+    "top_k_hard": {
+      "n": 10000,
+      "excluded_question_id": null,
+      "test_em": {
+        "teacher_shuffled": 0.9084,
+        "top_k_hard": 0.9214
+      },
+      "errors": {
+        "teacher_shuffled": {
+          "correct": 9084,
+          "wrong_in_list": 531,
+          "wrong_out_of_list": 385
+        },
+        "top_k_hard": {
+          "correct": 9214,
+          "wrong_in_list": 507,
+          "wrong_out_of_list": 279
+        }
+      },
+      "gains": 385,
+      "regressions": 255,
+      "net": 130,
+      "both_correct": 8829,
+      "both_wrong": 531,
+      "mcnemar": {
+        "discordant": 640,
+        "p_value": 3.1204768844556783e-07,
+        "log10_p_value": -6.505779030192705,
+        "chi2_cc": 26.0015625
+      },
+      "common_in_list_confusions": {
+        "teacher_shuffled": [
+          {
+            "gold": "Award Nominations for Individuals",
+            "predicted_normalized": "awards won by works",
+            "count": 13
+          },
+          {
+            "gold": "Nominations Received by an Award Nominee",
+            "predicted_normalized": "awards won by work",
+            "count": 11
+          },
+          {
+            "gold": "Award Nominations for Individuals",
+            "predicted_normalized": "award nominations received",
+            "count": 9
+          },
+          {
+            "gold": "Film Release Region and Date",
+            "predicted_normalized": "films country of production",
+            "count": 9
+          },
+          {
+            "gold": "Award Nominations for Individuals",
+            "predicted_normalized": "awards won by work",
+            "count": 8
+          }
+        ],
+        "top_k_hard": [
+          {
+            "gold": "Award Nominations for Individuals",
+            "predicted_normalized": "award nominations received",
+            "count": 15
+          },
+          {
+            "gold": "Nominations Received by an Award Nominee",
+            "predicted_normalized": "award nominations received",
+            "count": 14
+          },
+          {
+            "gold": "Award Nominations for Individuals",
+            "predicted_normalized": "awards won by works",
+            "count": 11
+          },
+          {
+            "gold": "Film Release Region and Date",
+            "predicted_normalized": "films country of production",
+            "count": 11
+          },
+          {
+            "gold": "Award Nominations for Individuals",
+            "predicted_normalized": "nominated works for awards",
+            "count": 9
+          }
+        ]
+      },
+      "largest_net_gains_by_gold": [
+        [
+          "Nominations Received by an Award Nominee",
+          91
+        ],
+        [
+          "Webpage Categories",
+          26
+        ],
+        [
+          "Taxonomy Subject Entries",
+          11
+        ],
+        [
+          "Estimated Number of Mortgages in HUD Foreclosure Area",
+          8
+        ],
+        [
+          "Executive Producers of a Film",
+          8
+        ]
+      ],
+      "largest_net_losses_by_gold": [
+        [
+          "Award Winners at a Ceremony",
+          -20
+        ],
+        [
+          "Graduates of Educational Institution",
+          -12
+        ],
+        [
+          "Award Nominations for Individuals",
+          -11
+        ],
+        [
+          "Film Release Region and Date",
+          -8
+        ],
+        [
+          "Geographical Containment",
+          -6
+        ]
+      ],
+      "s2_training": {
+        "teacher_shuffled": {
+          "seconds": 19055.9,
+          "trainer_global_step": 117,
+          "trainer_epoch": 3.0
+        },
+        "top_k_hard": {
+          "seconds": 19123.5,
+          "trainer_global_step": 117,
+          "trainer_epoch": 3.0
+        }
+      },
+      "shared_s1_training": {
+        "seconds": 53436.3
+      },
+      "inputs": {
+        "results/runs/ccfb_fb_teacher_shuffle_seed2026/test/predictions_correct.jsonl": "11da92fd60cd7902cbfbe6eb31fa0e4b117e7ecaffd0e9d8eb0f970c9c3a467f",
+        "results/runs/ccfb_top9_seed2026/fb15k237/test/predictions_correct.jsonl": "5e61680693c3ec7dfabe256ed6c592573cc4b1266798b2a315c338585ea6a49d",
+        "data/fb15k237/recurrent_relation_prediction_full.json": "c5c7bbca97693d69423682ce986146773d8f3e708174285d302796cb2745987e"
+      }
+    }
+  }
+}

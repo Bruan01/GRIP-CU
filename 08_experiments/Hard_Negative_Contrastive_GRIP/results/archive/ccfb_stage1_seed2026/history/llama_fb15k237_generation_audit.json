@@ -1,0 +1,1830 @@
+{
+  "dataset": "FB15k-237",
+  "backbone": "Llama-3.1-8B-Instruct",
+  "seed": 2026,
+  "stage": "automatic_generation_audit",
+  "n": 10000,
+  "transition_counts": {
+    "correct": {
+      "correct": 7472,
+      "in_list_error": 205,
+      "out_of_list_error": 640
+    },
+    "in_list_error": {
+      "correct": 899,
+      "in_list_error": 299,
+      "out_of_list_error": 324
+    },
+    "out_of_list_error": {
+      "correct": 71,
+      "in_list_error": 4,
+      "out_of_list_error": 86
+    }
+  },
+  "greedy": {
+    "b1": {
+      "n": 10000,
+      "correct": 8317,
+      "micro_accuracy": 0.8317,
+      "relation_macro_accuracy": 0.775932554617534,
+      "n_test_relations": 218,
+      "by_relation": {
+        "/award/award_category/category_of": {
+          "n": 10,
+          "correct": 9
+        },
+        "/award/award_category/disciplines_or_subjects": {
+          "n": 6,
+          "correct": 5
+        },
+        "/award/award_category/nominees./award/award_nomination/nominated_for": {
+          "n": 438,
+          "correct": 397
+        },
+        "/award/award_category/winners./award/award_honor/award_winner": {
+          "n": 108,
+          "correct": 101
+        },
+        "/award/award_category/winners./award/award_honor/ceremony": {
+          "n": 142,
+          "correct": 117
+        },
+        "/award/award_ceremony/awards_presented./award/award_honor/award_winner": {
+          "n": 149,
+          "correct": 122
+        },
+        "/award/award_ceremony/awards_presented./award/award_honor/honored_for": {
+          "n": 50,
+          "correct": 13
+        },
+        "/award/award_nominated_work/award_nominations./award/award_nomination/nominated_for": {
+          "n": 12,
+          "correct": 7
+        },
+        "/award/award_nominee/award_nominations./award/award_nomination/award": {
+          "n": 520,
+          "correct": 459
+        },
+        "/award/award_nominee/award_nominations./award/award_nomination/award_nominee": {
+          "n": 105,
+          "correct": 93
+        },
+        "/award/award_nominee/award_nominations./award/award_nomination/nominated_for": {
+          "n": 72,
+          "correct": 46
+        },
+        "/award/award_winner/awards_won./award/award_honor/award_winner": {
+          "n": 26,
+          "correct": 18
+        },
+        "/award/award_winning_work/awards_won./award/award_honor/award": {
+          "n": 61,
+          "correct": 58
+        },
+        "/award/award_winning_work/awards_won./award/award_honor/award_winner": {
+          "n": 12,
+          "correct": 6
+        },
+        "/award/award_winning_work/awards_won./award/award_honor/honored_for": {
+          "n": 5,
+          "correct": 0
+        },
+        "/award/hall_of_fame/inductees./award/hall_of_fame_induction/inductee": {
+          "n": 14,
+          "correct": 6
+        },
+        "/award/ranked_item/appears_in_ranked_lists./award/ranking/list": {
+          "n": 23,
+          "correct": 22
+        },
+        "/base/aareas/schema/administrative_area/administrative_area_type": {
+          "n": 9,
+          "correct": 2
+        },
+        "/base/aareas/schema/administrative_area/administrative_parent": {
+          "n": 15,
+          "correct": 13
+        },
+        "/base/americancomedy/celebrity_impressionist/celebrities_impersonated": {
+          "n": 5,
+          "correct": 0
+        },
+        "/base/biblioness/bibs_location/country": {
+          "n": 4,
+          "correct": 4
+        },
+        "/base/biblioness/bibs_location/state": {
+          "n": 5,
+          "correct": 4
+        },
+        "/base/culturalevent/event/entity_involved": {
+          "n": 8,
+          "correct": 3
+        },
+        "/base/eating/practicer_of_diet/diet": {
+          "n": 6,
+          "correct": 6
+        },
+        "/base/localfood/seasonal_month/produce_available./base/localfood/produce_availability/seasonal_months": {
+          "n": 1,
+          "correct": 1
+        },
+        "/base/locations/continents/countries_within": {
+          "n": 2,
+          "correct": 1
+        },
+        "/base/marchmadness/ncaa_basketball_tournament/seeds./base/marchmadness/ncaa_tournament_seed/team": {
+          "n": 22,
+          "correct": 22
+        },
+        "/base/petbreeds/city_with_dogs/top_breeds./base/petbreeds/dog_city_relationship/dog_breed": {
+          "n": 13,
+          "correct": 12
+        },
+        "/base/popstra/celebrity/canoodled./base/popstra/canoodled/participant": {
+          "n": 1,
+          "correct": 1
+        },
+        "/base/popstra/celebrity/dated./base/popstra/dated/participant": {
+          "n": 5,
+          "correct": 4
+        },
+        "/base/popstra/celebrity/friendship./base/popstra/friendship/participant": {
+          "n": 12,
+          "correct": 7
+        },
+        "/base/popstra/location/vacationers./base/popstra/vacation_choice/vacationer": {
+          "n": 16,
+          "correct": 6
+        },
+        "/base/saturdaynightlive/snl_cast_member/seasons./base/saturdaynightlive/snl_season_tenure/cast_members": {
+          "n": 1,
+          "correct": 1
+        },
+        "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/contact_category": {
+          "n": 9,
+          "correct": 8
+        },
+        "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language": {
+          "n": 11,
+          "correct": 9
+        },
+        "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location": {
+          "n": 15,
+          "correct": 9
+        },
+        "/base/schemastaging/person_extra/net_worth./measurement_unit/dated_money_value/currency": {
+          "n": 28,
+          "correct": 28
+        },
+        "/base/x2010fifaworldcupsouthafrica/world_cup_squad/current_world_cup_squad./base/x2010fifaworldcupsouthafrica/current_world_cup_squad/current_club": {
+          "n": 14,
+          "correct": 14
+        },
+        "/baseball/baseball_team/team_stats./baseball/baseball_team_stats/season": {
+          "n": 13,
+          "correct": 13
+        },
+        "/broadcast/content/artist": {
+          "n": 6,
+          "correct": 6
+        },
+        "/business/business_operation/industry": {
+          "n": 21,
+          "correct": 19
+        },
+        "/business/business_operation/revenue./measurement_unit/dated_money_value/currency": {
+          "n": 1,
+          "correct": 1
+        },
+        "/business/job_title/people_with_this_title./business/employment_tenure/company": {
+          "n": 42,
+          "correct": 36
+        },
+        "/common/topic/webpage./common/webpage/category": {
+          "n": 193,
+          "correct": 151
+        },
+        "/dataworld/gardening_hint/split_to": {
+          "n": 6,
+          "correct": 0
+        },
+        "/education/educational_degree/people_with_this_degree./education/education/institution": {
+          "n": 132,
+          "correct": 99
+        },
+        "/education/educational_degree/people_with_this_degree./education/education/major_field_of_study": {
+          "n": 34,
+          "correct": 34
+        },
+        "/education/educational_degree/people_with_this_degree./education/education/student": {
+          "n": 18,
+          "correct": 13
+        },
+        "/education/educational_institution/campuses": {
+          "n": 10,
+          "correct": 1
+        },
+        "/education/educational_institution/colors": {
+          "n": 48,
+          "correct": 46
+        },
+        "/education/educational_institution/school_type": {
+          "n": 40,
+          "correct": 37
+        },
+        "/education/educational_institution/students_graduates./education/education/major_field_of_study": {
+          "n": 149,
+          "correct": 146
+        },
+        "/education/educational_institution/students_graduates./education/education/student": {
+          "n": 152,
+          "correct": 152
+        },
+        "/education/educational_institution_campus/educational_institution": {
+          "n": 6,
+          "correct": 0
+        },
+        "/education/field_of_study/students_majoring./education/education/major_field_of_study": {
+          "n": 5,
+          "correct": 4
+        },
+        "/education/field_of_study/students_majoring./education/education/student": {
+          "n": 19,
+          "correct": 12
+        },
+        "/education/university/domestic_tuition./measurement_unit/dated_money_value/currency": {
+          "n": 3,
+          "correct": 2
+        },
+        "/education/university/fraternities_and_sororities": {
+          "n": 9,
+          "correct": 7
+        },
+        "/film/actor/dubbing_performances./film/dubbing_performance/language": {
+          "n": 2,
+          "correct": 0
+        },
+        "/film/actor/film./film/performance/film": {
+          "n": 405,
+          "correct": 272
+        },
+        "/film/actor/film./film/performance/special_performance_type": {
+          "n": 10,
+          "correct": 8
+        },
+        "/film/director/film": {
+          "n": 11,
+          "correct": 0
+        },
+        "/film/film/cinematography": {
+          "n": 11,
+          "correct": 11
+        },
+        "/film/film/costume_design_by": {
+          "n": 9,
+          "correct": 9
+        },
+        "/film/film/country": {
+          "n": 67,
+          "correct": 45
+        },
+        "/film/film/distributors./film/film_film_distributor_relationship/film_distribution_medium": {
+          "n": 21,
+          "correct": 17
+        },
+        "/film/film/distributors./film/film_film_distributor_relationship/region": {
+          "n": 6,
+          "correct": 2
+        },
+        "/film/film/dubbing_performances./film/dubbing_performance/actor": {
+          "n": 2,
+          "correct": 2
+        },
+        "/film/film/edited_by": {
+          "n": 10,
+          "correct": 9
+        },
+        "/film/film/estimated_budget./measurement_unit/dated_money_value/currency": {
+          "n": 72,
+          "correct": 54
+        },
+        "/film/film/executive_produced_by": {
+          "n": 37,
+          "correct": 35
+        },
+        "/film/film/featured_film_locations": {
+          "n": 64,
+          "correct": 44
+        },
+        "/film/film/film_art_direction_by": {
+          "n": 3,
+          "correct": 3
+        },
+        "/film/film/film_festivals": {
+          "n": 10,
+          "correct": 9
+        },
+        "/film/film/film_format": {
+          "n": 16,
+          "correct": 12
+        },
+        "/film/film/film_production_design_by": {
+          "n": 6,
+          "correct": 6
+        },
+        "/film/film/genre": {
+          "n": 344,
+          "correct": 323
+        },
+        "/film/film/language": {
+          "n": 137,
+          "correct": 125
+        },
+        "/film/film/music": {
+          "n": 46,
+          "correct": 44
+        },
+        "/film/film/other_crew./film/film_crew_gig/crewmember": {
+          "n": 11,
+          "correct": 7
+        },
+        "/film/film/other_crew./film/film_crew_gig/film_crew_role": {
+          "n": 283,
+          "correct": 242
+        },
+        "/film/film/personal_appearances./film/personal_film_appearance/person": {
+          "n": 7,
+          "correct": 6
+        },
+        "/film/film/prequel": {
+          "n": 5,
+          "correct": 4
+        },
+        "/film/film/produced_by": {
+          "n": 28,
+          "correct": 24
+        },
+        "/film/film/production_companies": {
+          "n": 38,
+          "correct": 36
+        },
+        "/film/film/release_date_s./film/film_regional_release_date/film_regional_debut_venue": {
+          "n": 9,
+          "correct": 6
+        },
+        "/film/film/release_date_s./film/film_regional_release_date/film_release_distribution_medium": {
+          "n": 82,
+          "correct": 77
+        },
+        "/film/film/release_date_s./film/film_regional_release_date/film_release_region": {
+          "n": 702,
+          "correct": 380
+        },
+        "/film/film/runtime./film/film_cut/film_release_region": {
+          "n": 3,
+          "correct": 0
+        },
+        "/film/film/story_by": {
+          "n": 18,
+          "correct": 16
+        },
+        "/film/film/written_by": {
+          "n": 10,
+          "correct": 9
+        },
+        "/film/film_distributor/films_distributed./film/film_film_distributor_relationship/film": {
+          "n": 73,
+          "correct": 44
+        },
+        "/film/film_set_designer/film_sets_designed": {
+          "n": 3,
+          "correct": 1
+        },
+        "/film/film_subject/films": {
+          "n": 37,
+          "correct": 26
+        },
+        "/film/person_or_entity_appearing_in_film/films./film/personal_film_appearance/type_of_appearance": {
+          "n": 2,
+          "correct": 0
+        },
+        "/film/special_film_performance_type/film_performance_type./film/performance/film": {
+          "n": 6,
+          "correct": 3
+        },
+        "/food/food/nutrients./food/nutrition_fact/nutrient": {
+          "n": 55,
+          "correct": 55
+        },
+        "/government/government_office_category/officeholders./government/government_position_held/jurisdiction_of_office": {
+          "n": 51,
+          "correct": 50
+        },
+        "/government/governmental_body/members./government/government_position_held/legislative_sessions": {
+          "n": 4,
+          "correct": 4
+        },
+        "/government/legislative_session/members./government/government_position_held/district_represented": {
+          "n": 52,
+          "correct": 49
+        },
+        "/government/legislative_session/members./government/government_position_held/legislative_sessions": {
+          "n": 2,
+          "correct": 2
+        },
+        "/government/political_party/politicians_in_this_party./government/political_party_tenure/politician": {
+          "n": 4,
+          "correct": 2
+        },
+        "/government/politician/government_positions_held./government/government_position_held/basic_title": {
+          "n": 7,
+          "correct": 6
+        },
+        "/government/politician/government_positions_held./government/government_position_held/jurisdiction_of_office": {
+          "n": 5,
+          "correct": 0
+        },
+        "/government/politician/government_positions_held./government/government_position_held/legislative_sessions": {
+          "n": 10,
+          "correct": 9
+        },
+        "/ice_hockey/hockey_team/current_roster./sports/sports_team_roster/position": {
+          "n": 3,
+          "correct": 3
+        },
+        "/influence/influence_node/influenced_by": {
+          "n": 104,
+          "correct": 96
+        },
+        "/language/human_language/countries_spoken_in": {
+          "n": 15,
+          "correct": 13
+        },
+        "/location/administrative_division/country": {
+          "n": 2,
+          "correct": 1
+        },
+        "/location/country/capital": {
+          "n": 3,
+          "correct": 2
+        },
+        "/location/country/form_of_government": {
+          "n": 21,
+          "correct": 21
+        },
+        "/location/country/official_language": {
+          "n": 7,
+          "correct": 3
+        },
+        "/location/country/second_level_divisions": {
+          "n": 23,
+          "correct": 19
+        },
+        "/location/hud_county_place/county": {
+          "n": 3,
+          "correct": 2
+        },
+        "/location/hud_county_place/place": {
+          "n": 21,
+          "correct": 20
+        },
+        "/location/hud_foreclosure_area/estimated_number_of_mortgages./measurement_unit/dated_integer/source": {
+          "n": 45,
+          "correct": 43
+        },
+        "/location/location/adjoin_s./location/adjoining_relationship/adjoins": {
+          "n": 26,
+          "correct": 26
+        },
+        "/location/location/contains": {
+          "n": 159,
+          "correct": 124
+        },
+        "/location/location/partially_contains": {
+          "n": 7,
+          "correct": 1
+        },
+        "/location/location/time_zones": {
+          "n": 65,
+          "correct": 65
+        },
+        "/location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency": {
+          "n": 3,
+          "correct": 1
+        },
+        "/location/statistical_region/gdp_nominal_per_capita./measurement_unit/dated_money_value/currency": {
+          "n": 2,
+          "correct": 1
+        },
+        "/location/statistical_region/places_exported_to./location/imports_and_exports/exported_to": {
+          "n": 7,
+          "correct": 4
+        },
+        "/location/statistical_region/religions./location/religion_percentage/religion": {
+          "n": 29,
+          "correct": 29
+        },
+        "/location/statistical_region/rent50_2./measurement_unit/dated_money_value/currency": {
+          "n": 15,
+          "correct": 15
+        },
+        "/location/us_county/county_seat": {
+          "n": 1,
+          "correct": 1
+        },
+        "/media_common/netflix_genre/titles": {
+          "n": 67,
+          "correct": 49
+        },
+        "/medicine/disease/notable_people_with_this_condition": {
+          "n": 5,
+          "correct": 5
+        },
+        "/medicine/disease/risk_factors": {
+          "n": 6,
+          "correct": 3
+        },
+        "/medicine/symptom/symptom_of": {
+          "n": 13,
+          "correct": 12
+        },
+        "/military/military_combatant/military_conflicts./military/military_combatant_group/combatants": {
+          "n": 7,
+          "correct": 7
+        },
+        "/military/military_conflict/combatants./military/military_combatant_group/combatants": {
+          "n": 22,
+          "correct": 22
+        },
+        "/music/artist/contribution./music/recording_contribution/performance_role": {
+          "n": 8,
+          "correct": 3
+        },
+        "/music/artist/origin": {
+          "n": 17,
+          "correct": 15
+        },
+        "/music/artist/track_contributions./music/track_contribution/role": {
+          "n": 77,
+          "correct": 65
+        },
+        "/music/genre/artists": {
+          "n": 330,
+          "correct": 317
+        },
+        "/music/genre/parent_genre": {
+          "n": 42,
+          "correct": 42
+        },
+        "/music/group_member/membership./music/group_membership/group": {
+          "n": 10,
+          "correct": 9
+        },
+        "/music/group_member/membership./music/group_membership/role": {
+          "n": 15,
+          "correct": 2
+        },
+        "/music/instrument/family": {
+          "n": 4,
+          "correct": 3
+        },
+        "/music/instrument/instrumentalists": {
+          "n": 81,
+          "correct": 74
+        },
+        "/music/performance_role/regular_performances./music/group_membership/group": {
+          "n": 77,
+          "correct": 71
+        },
+        "/music/performance_role/regular_performances./music/group_membership/role": {
+          "n": 15,
+          "correct": 15
+        },
+        "/music/performance_role/track_performances./music/track_contribution/role": {
+          "n": 27,
+          "correct": 20
+        },
+        "/music/record_label/artist": {
+          "n": 124,
+          "correct": 123
+        },
+        "/olympics/olympic_games/medals_awarded./olympics/olympic_medal_honor/medal": {
+          "n": 8,
+          "correct": 7
+        },
+        "/olympics/olympic_games/participating_countries": {
+          "n": 15,
+          "correct": 15
+        },
+        "/olympics/olympic_games/sports": {
+          "n": 8,
+          "correct": 8
+        },
+        "/olympics/olympic_participating_country/athletes./olympics/olympic_athlete_affiliation/olympics": {
+          "n": 14,
+          "correct": 14
+        },
+        "/olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/medal": {
+          "n": 15,
+          "correct": 12
+        },
+        "/olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics": {
+          "n": 27,
+          "correct": 26
+        },
+        "/olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country": {
+          "n": 129,
+          "correct": 123
+        },
+        "/olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/olympics": {
+          "n": 5,
+          "correct": 5
+        },
+        "/organization/endowed_organization/endowment./measurement_unit/dated_money_value/currency": {
+          "n": 1,
+          "correct": 1
+        },
+        "/organization/non_profit_organization/registered_with./organization/non_profit_registration/registering_agency": {
+          "n": 9,
+          "correct": 9
+        },
+        "/organization/organization/child./organization/organization_relationship/child": {
+          "n": 11,
+          "correct": 11
+        },
+        "/organization/organization/headquarters./location/mailing_address/citytown": {
+          "n": 24,
+          "correct": 23
+        },
+        "/organization/organization/headquarters./location/mailing_address/country": {
+          "n": 2,
+          "correct": 1
+        },
+        "/organization/organization/headquarters./location/mailing_address/state_province_region": {
+          "n": 19,
+          "correct": 16
+        },
+        "/organization/organization/place_founded": {
+          "n": 7,
+          "correct": 6
+        },
+        "/organization/organization_founder/organizations_founded": {
+          "n": 6,
+          "correct": 5
+        },
+        "/organization/organization_member/member_of./organization/organization_membership/organization": {
+          "n": 48,
+          "correct": 45
+        },
+        "/organization/role/leaders./organization/leadership/organization": {
+          "n": 32,
+          "correct": 32
+        },
+        "/people/cause_of_death/people": {
+          "n": 41,
+          "correct": 17
+        },
+        "/people/deceased_person/place_of_burial": {
+          "n": 1,
+          "correct": 1
+        },
+        "/people/deceased_person/place_of_death": {
+          "n": 42,
+          "correct": 40
+        },
+        "/people/ethnicity/geographic_distribution": {
+          "n": 8,
+          "correct": 7
+        },
+        "/people/ethnicity/languages_spoken": {
+          "n": 16,
+          "correct": 7
+        },
+        "/people/ethnicity/people": {
+          "n": 123,
+          "correct": 48
+        },
+        "/people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony": {
+          "n": 22,
+          "correct": 20
+        },
+        "/people/person/employment_history./business/employment_tenure/company": {
+          "n": 17,
+          "correct": 10
+        },
+        "/people/person/gender": {
+          "n": 214,
+          "correct": 211
+        },
+        "/people/person/languages": {
+          "n": 49,
+          "correct": 17
+        },
+        "/people/person/nationality": {
+          "n": 233,
+          "correct": 216
+        },
+        "/people/person/place_of_birth": {
+          "n": 87,
+          "correct": 71
+        },
+        "/people/person/places_lived./people/place_lived/location": {
+          "n": 153,
+          "correct": 148
+        },
+        "/people/person/profession": {
+          "n": 654,
+          "correct": 643
+        },
+        "/people/person/religion": {
+          "n": 61,
+          "correct": 53
+        },
+        "/people/person/sibling_s./people/sibling_relationship/sibling": {
+          "n": 6,
+          "correct": 6
+        },
+        "/people/person/spouse_s./people/marriage/location_of_ceremony": {
+          "n": 19,
+          "correct": 7
+        },
+        "/people/person/spouse_s./people/marriage/spouse": {
+          "n": 2,
+          "correct": 2
+        },
+        "/people/person/spouse_s./people/marriage/type_of_union": {
+          "n": 173,
+          "correct": 149
+        },
+        "/people/profession/specialization_of": {
+          "n": 10,
+          "correct": 5
+        },
+        "/soccer/football_player/current_team./sports/sports_team_roster/team": {
+          "n": 3,
+          "correct": 3
+        },
+        "/soccer/football_team/current_roster./soccer/football_roster_position/position": {
+          "n": 6,
+          "correct": 6
+        },
+        "/soccer/football_team/current_roster./sports/sports_team_roster/position": {
+          "n": 7,
+          "correct": 7
+        },
+        "/sports/pro_athlete/teams./sports/sports_team_roster/team": {
+          "n": 10,
+          "correct": 9
+        },
+        "/sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/draft": {
+          "n": 15,
+          "correct": 15
+        },
+        "/sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/school": {
+          "n": 44,
+          "correct": 30
+        },
+        "/sports/sport/pro_athletes./sports/pro_sports_played/athlete": {
+          "n": 7,
+          "correct": 2
+        },
+        "/sports/sports_league/teams./sports/sports_league_participation/team": {
+          "n": 7,
+          "correct": 4
+        },
+        "/sports/sports_league_draft/picks./sports/sports_league_draft_pick/school": {
+          "n": 19,
+          "correct": 15
+        },
+        "/sports/sports_position/players./sports/sports_team_roster/team": {
+          "n": 14,
+          "correct": 13
+        },
+        "/sports/sports_team/colors": {
+          "n": 45,
+          "correct": 44
+        },
+        "/sports/sports_team/roster./american_football/football_roster_position/position": {
+          "n": 1,
+          "correct": 1
+        },
+        "/sports/sports_team/roster./baseball/baseball_roster_position/position": {
+          "n": 3,
+          "correct": 3
+        },
+        "/sports/sports_team/sport": {
+          "n": 27,
+          "correct": 23
+        },
+        "/sports/sports_team_location/teams": {
+          "n": 26,
+          "correct": 25
+        },
+        "/time/event/instance_of_recurring_event": {
+          "n": 7,
+          "correct": 2
+        },
+        "/time/event/locations": {
+          "n": 20,
+          "correct": 15
+        },
+        "/travel/travel_destination/climate./travel/travel_destination_monthly_climate/month": {
+          "n": 31,
+          "correct": 31
+        },
+        "/travel/travel_destination/how_to_get_here./travel/transportation/mode_of_transportation": {
+          "n": 5,
+          "correct": 5
+        },
+        "/tv/non_character_role/tv_regular_personal_appearances./tv/tv_regular_personal_appearance/person": {
+          "n": 3,
+          "correct": 2
+        },
+        "/tv/tv_network/programs./tv/tv_network_duration/program": {
+          "n": 16,
+          "correct": 13
+        },
+        "/tv/tv_personality/tv_regular_appearances./tv/tv_regular_personal_appearance/program": {
+          "n": 5,
+          "correct": 3
+        },
+        "/tv/tv_producer/programs_produced./tv/tv_producer_term/producer_type": {
+          "n": 14,
+          "correct": 14
+        },
+        "/tv/tv_producer/programs_produced./tv/tv_producer_term/program": {
+          "n": 1,
+          "correct": 1
+        },
+        "/tv/tv_program/country_of_origin": {
+          "n": 16,
+          "correct": 16
+        },
+        "/tv/tv_program/genre": {
+          "n": 48,
+          "correct": 48
+        },
+        "/tv/tv_program/languages": {
+          "n": 11,
+          "correct": 4
+        },
+        "/tv/tv_program/program_creator": {
+          "n": 1,
+          "correct": 1
+        },
+        "/tv/tv_program/regular_cast./tv/regular_tv_appearance/actor": {
+          "n": 44,
+          "correct": 42
+        },
+        "/tv/tv_program/tv_producer./tv/tv_producer_term/producer_type": {
+          "n": 8,
+          "correct": 6
+        },
+        "/tv/tv_writer/tv_programs./tv/tv_program_writer_relationship/tv_program": {
+          "n": 4,
+          "correct": 3
+        },
+        "/user/alexander/philosophy/philosopher/interests": {
+          "n": 6,
+          "correct": 6
+        },
+        "/user/jg/default_domain/olympic_games/sports": {
+          "n": 2,
+          "correct": 2
+        },
+        "/user/ktrueman/default_domain/international_organization/member_states": {
+          "n": 14,
+          "correct": 12
+        },
+        "/user/tsegaran/random/taxonomy_subject/entry./user/tsegaran/random/taxonomy_entry/taxonomy": {
+          "n": 33,
+          "correct": 6
+        }
+      }
+    },
+    "soft_mix_1": {
+      "n": 10000,
+      "correct": 8442,
+      "micro_accuracy": 0.8442,
+      "relation_macro_accuracy": 0.6877221197390383,
+      "n_test_relations": 218,
+      "by_relation": {
+        "/award/award_category/category_of": {
+          "n": 10,
+          "correct": 6
+        },
+        "/award/award_category/disciplines_or_subjects": {
+          "n": 6,
+          "correct": 6
+        },
+        "/award/award_category/nominees./award/award_nomination/nominated_for": {
+          "n": 438,
+          "correct": 417
+        },
+        "/award/award_category/winners./award/award_honor/award_winner": {
+          "n": 108,
+          "correct": 104
+        },
+        "/award/award_category/winners./award/award_honor/ceremony": {
+          "n": 142,
+          "correct": 138
+        },
+        "/award/award_ceremony/awards_presented./award/award_honor/award_winner": {
+          "n": 149,
+          "correct": 134
+        },
+        "/award/award_ceremony/awards_presented./award/award_honor/honored_for": {
+          "n": 50,
+          "correct": 17
+        },
+        "/award/award_nominated_work/award_nominations./award/award_nomination/nominated_for": {
+          "n": 12,
+          "correct": 6
+        },
+        "/award/award_nominee/award_nominations./award/award_nomination/award": {
+          "n": 520,
+          "correct": 391
+        },
+        "/award/award_nominee/award_nominations./award/award_nomination/award_nominee": {
+          "n": 105,
+          "correct": 99
+        },
+        "/award/award_nominee/award_nominations./award/award_nomination/nominated_for": {
+          "n": 72,
+          "correct": 41
+        },
+        "/award/award_winner/awards_won./award/award_honor/award_winner": {
+          "n": 26,
+          "correct": 9
+        },
+        "/award/award_winning_work/awards_won./award/award_honor/award": {
+          "n": 61,
+          "correct": 39
+        },
+        "/award/award_winning_work/awards_won./award/award_honor/award_winner": {
+          "n": 12,
+          "correct": 5
+        },
+        "/award/award_winning_work/awards_won./award/award_honor/honored_for": {
+          "n": 5,
+          "correct": 1
+        },
+        "/award/hall_of_fame/inductees./award/hall_of_fame_induction/inductee": {
+          "n": 14,
+          "correct": 11
+        },
+        "/award/ranked_item/appears_in_ranked_lists./award/ranking/list": {
+          "n": 23,
+          "correct": 21
+        },
+        "/base/aareas/schema/administrative_area/administrative_area_type": {
+          "n": 9,
+          "correct": 2
+        },
+        "/base/aareas/schema/administrative_area/administrative_parent": {
+          "n": 15,
+          "correct": 7
+        },
+        "/base/americancomedy/celebrity_impressionist/celebrities_impersonated": {
+          "n": 5,
+          "correct": 0
+        },
+        "/base/biblioness/bibs_location/country": {
+          "n": 4,
+          "correct": 2
+        },
+        "/base/biblioness/bibs_location/state": {
+          "n": 5,
+          "correct": 0
+        },
+        "/base/culturalevent/event/entity_involved": {
+          "n": 8,
+          "correct": 7
+        },
+        "/base/eating/practicer_of_diet/diet": {
+          "n": 6,
+          "correct": 6
+        },
+        "/base/localfood/seasonal_month/produce_available./base/localfood/produce_availability/seasonal_months": {
+          "n": 1,
+          "correct": 0
+        },
+        "/base/locations/continents/countries_within": {
+          "n": 2,
+          "correct": 0
+        },
+        "/base/marchmadness/ncaa_basketball_tournament/seeds./base/marchmadness/ncaa_tournament_seed/team": {
+          "n": 22,
+          "correct": 21
+        },
+        "/base/petbreeds/city_with_dogs/top_breeds./base/petbreeds/dog_city_relationship/dog_breed": {
+          "n": 13,
+          "correct": 12
+        },
+        "/base/popstra/celebrity/canoodled./base/popstra/canoodled/participant": {
+          "n": 1,
+          "correct": 1
+        },
+        "/base/popstra/celebrity/dated./base/popstra/dated/participant": {
+          "n": 5,
+          "correct": 1
+        },
+        "/base/popstra/celebrity/friendship./base/popstra/friendship/participant": {
+          "n": 12,
+          "correct": 5
+        },
+        "/base/popstra/location/vacationers./base/popstra/vacation_choice/vacationer": {
+          "n": 16,
+          "correct": 1
+        },
+        "/base/saturdaynightlive/snl_cast_member/seasons./base/saturdaynightlive/snl_season_tenure/cast_members": {
+          "n": 1,
+          "correct": 0
+        },
+        "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/contact_category": {
+          "n": 9,
+          "correct": 8
+        },
+        "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_language": {
+          "n": 11,
+          "correct": 11
+        },
+        "/base/schemastaging/organization_extra/phone_number./base/schemastaging/phone_sandbox/service_location": {
+          "n": 15,
+          "correct": 6
+        },
+        "/base/schemastaging/person_extra/net_worth./measurement_unit/dated_money_value/currency": {
+          "n": 28,
+          "correct": 27
+        },
+        "/base/x2010fifaworldcupsouthafrica/world_cup_squad/current_world_cup_squad./base/x2010fifaworldcupsouthafrica/current_world_cup_squad/current_club": {
+          "n": 14,
+          "correct": 12
+        },
+        "/baseball/baseball_team/team_stats./baseball/baseball_team_stats/season": {
+          "n": 13,
+          "correct": 13
+        },
+        "/broadcast/content/artist": {
+          "n": 6,
+          "correct": 6
+        },
+        "/business/business_operation/industry": {
+          "n": 21,
+          "correct": 20
+        },
+        "/business/business_operation/revenue./measurement_unit/dated_money_value/currency": {
+          "n": 1,
+          "correct": 1
+        },
+        "/business/job_title/people_with_this_title./business/employment_tenure/company": {
+          "n": 42,
+          "correct": 21
+        },
+        "/common/topic/webpage./common/webpage/category": {
+          "n": 193,
+          "correct": 85
+        },
+        "/dataworld/gardening_hint/split_to": {
+          "n": 6,
+          "correct": 0
+        },
+        "/education/educational_degree/people_with_this_degree./education/education/institution": {
+          "n": 132,
+          "correct": 124
+        },
+        "/education/educational_degree/people_with_this_degree./education/education/major_field_of_study": {
+          "n": 34,
+          "correct": 29
+        },
+        "/education/educational_degree/people_with_this_degree./education/education/student": {
+          "n": 18,
+          "correct": 13
+        },
+        "/education/educational_institution/campuses": {
+          "n": 10,
+          "correct": 2
+        },
+        "/education/educational_institution/colors": {
+          "n": 48,
+          "correct": 43
+        },
+        "/education/educational_institution/school_type": {
+          "n": 40,
+          "correct": 34
+        },
+        "/education/educational_institution/students_graduates./education/education/major_field_of_study": {
+          "n": 149,
+          "correct": 140
+        },
+        "/education/educational_institution/students_graduates./education/education/student": {
+          "n": 152,
+          "correct": 151
+        },
+        "/education/educational_institution_campus/educational_institution": {
+          "n": 6,
+          "correct": 0
+        },
+        "/education/field_of_study/students_majoring./education/education/major_field_of_study": {
+          "n": 5,
+          "correct": 3
+        },
+        "/education/field_of_study/students_majoring./education/education/student": {
+          "n": 19,
+          "correct": 7
+        },
+        "/education/university/domestic_tuition./measurement_unit/dated_money_value/currency": {
+          "n": 3,
+          "correct": 2
+        },
+        "/education/university/fraternities_and_sororities": {
+          "n": 9,
+          "correct": 6
+        },
+        "/film/actor/dubbing_performances./film/dubbing_performance/language": {
+          "n": 2,
+          "correct": 0
+        },
+        "/film/actor/film./film/performance/film": {
+          "n": 405,
+          "correct": 345
+        },
+        "/film/actor/film./film/performance/special_performance_type": {
+          "n": 10,
+          "correct": 8
+        },
+        "/film/director/film": {
+          "n": 11,
+          "correct": 3
+        },
+        "/film/film/cinematography": {
+          "n": 11,
+          "correct": 11
+        },
+        "/film/film/costume_design_by": {
+          "n": 9,
+          "correct": 7
+        },
+        "/film/film/country": {
+          "n": 67,
+          "correct": 52
+        },
+        "/film/film/distributors./film/film_film_distributor_relationship/film_distribution_medium": {
+          "n": 21,
+          "correct": 11
+        },
+        "/film/film/distributors./film/film_film_distributor_relationship/region": {
+          "n": 6,
+          "correct": 1
+        },
+        "/film/film/dubbing_performances./film/dubbing_performance/actor": {
+          "n": 2,
+          "correct": 1
+        },
+        "/film/film/edited_by": {
+          "n": 10,
+          "correct": 8
+        },
+        "/film/film/estimated_budget./measurement_unit/dated_money_value/currency": {
+          "n": 72,
+          "correct": 54
+        },
+        "/film/film/executive_produced_by": {
+          "n": 37,
+          "correct": 32
+        },
+        "/film/film/featured_film_locations": {
+          "n": 64,
+          "correct": 44
+        },
+        "/film/film/film_art_direction_by": {
+          "n": 3,
+          "correct": 3
+        },
+        "/film/film/film_festivals": {
+          "n": 10,
+          "correct": 9
+        },
+        "/film/film/film_format": {
+          "n": 16,
+          "correct": 15
+        },
+        "/film/film/film_production_design_by": {
+          "n": 6,
+          "correct": 6
+        },
+        "/film/film/genre": {
+          "n": 344,
+          "correct": 332
+        },
+        "/film/film/language": {
+          "n": 137,
+          "correct": 128
+        },
+        "/film/film/music": {
+          "n": 46,
+          "correct": 44
+        },
+        "/film/film/other_crew./film/film_crew_gig/crewmember": {
+          "n": 11,
+          "correct": 6
+        },
+        "/film/film/other_crew./film/film_crew_gig/film_crew_role": {
+          "n": 283,
+          "correct": 272
+        },
+        "/film/film/personal_appearances./film/personal_film_appearance/person": {
+          "n": 7,
+          "correct": 2
+        },
+        "/film/film/prequel": {
+          "n": 5,
+          "correct": 5
+        },
+        "/film/film/produced_by": {
+          "n": 28,
+          "correct": 24
+        },
+        "/film/film/production_companies": {
+          "n": 38,
+          "correct": 37
+        },
+        "/film/film/release_date_s./film/film_regional_release_date/film_regional_debut_venue": {
+          "n": 9,
+          "correct": 8
+        },
+        "/film/film/release_date_s./film/film_regional_release_date/film_release_distribution_medium": {
+          "n": 82,
+          "correct": 69
+        },
+        "/film/film/release_date_s./film/film_regional_release_date/film_release_region": {
+          "n": 702,
+          "correct": 556
+        },
+        "/film/film/runtime./film/film_cut/film_release_region": {
+          "n": 3,
+          "correct": 1
+        },
+        "/film/film/story_by": {
+          "n": 18,
+          "correct": 11
+        },
+        "/film/film/written_by": {
+          "n": 10,
+          "correct": 10
+        },
+        "/film/film_distributor/films_distributed./film/film_film_distributor_relationship/film": {
+          "n": 73,
+          "correct": 66
+        },
+        "/film/film_set_designer/film_sets_designed": {
+          "n": 3,
+          "correct": 1
+        },
+        "/film/film_subject/films": {
+          "n": 37,
+          "correct": 37
+        },
+        "/film/person_or_entity_appearing_in_film/films./film/personal_film_appearance/type_of_appearance": {
+          "n": 2,
+          "correct": 0
+        },
+        "/film/special_film_performance_type/film_performance_type./film/performance/film": {
+          "n": 6,
+          "correct": 1
+        },
+        "/food/food/nutrients./food/nutrition_fact/nutrient": {
+          "n": 55,
+          "correct": 55
+        },
+        "/government/government_office_category/officeholders./government/government_position_held/jurisdiction_of_office": {
+          "n": 51,
+          "correct": 45
+        },
+        "/government/governmental_body/members./government/government_position_held/legislative_sessions": {
+          "n": 4,
+          "correct": 0
+        },
+        "/government/legislative_session/members./government/government_position_held/district_represented": {
+          "n": 52,
+          "correct": 49
+        },
+        "/government/legislative_session/members./government/government_position_held/legislative_sessions": {
+          "n": 2,
+          "correct": 2
+        },
+        "/government/political_party/politicians_in_this_party./government/political_party_tenure/politician": {
+          "n": 4,
+          "correct": 2
+        },
+        "/government/politician/government_positions_held./government/government_position_held/basic_title": {
+          "n": 7,
+          "correct": 6
+        },
+        "/government/politician/government_positions_held./government/government_position_held/jurisdiction_of_office": {
+          "n": 5,
+          "correct": 0
+        },
+        "/government/politician/government_positions_held./government/government_position_held/legislative_sessions": {
+          "n": 10,
+          "correct": 9
+        },
+        "/ice_hockey/hockey_team/current_roster./sports/sports_team_roster/position": {
+          "n": 3,
+          "correct": 2
+        },
+        "/influence/influence_node/influenced_by": {
+          "n": 104,
+          "correct": 95
+        },
+        "/language/human_language/countries_spoken_in": {
+          "n": 15,
+          "correct": 5
+        },
+        "/location/administrative_division/country": {
+          "n": 2,
+          "correct": 0
+        },
+        "/location/country/capital": {
+          "n": 3,
+          "correct": 2
+        },
+        "/location/country/form_of_government": {
+          "n": 21,
+          "correct": 20
+        },
+        "/location/country/official_language": {
+          "n": 7,
+          "correct": 5
+        },
+        "/location/country/second_level_divisions": {
+          "n": 23,
+          "correct": 4
+        },
+        "/location/hud_county_place/county": {
+          "n": 3,
+          "correct": 2
+        },
+        "/location/hud_county_place/place": {
+          "n": 21,
+          "correct": 14
+        },
+        "/location/hud_foreclosure_area/estimated_number_of_mortgages./measurement_unit/dated_integer/source": {
+          "n": 45,
+          "correct": 37
+        },
+        "/location/location/adjoin_s./location/adjoining_relationship/adjoins": {
+          "n": 26,
+          "correct": 26
+        },
+        "/location/location/contains": {
+          "n": 159,
+          "correct": 152
+        },
+        "/location/location/partially_contains": {
+          "n": 7,
+          "correct": 1
+        },
+        "/location/location/time_zones": {
+          "n": 65,
+          "correct": 63
+        },
+        "/location/statistical_region/gdp_nominal./measurement_unit/dated_money_value/currency": {
+          "n": 3,
+          "correct": 1
+        },
+        "/location/statistical_region/gdp_nominal_per_capita./measurement_unit/dated_money_value/currency": {
+          "n": 2,
+          "correct": 1
+        },
+        "/location/statistical_region/places_exported_to./location/imports_and_exports/exported_to": {
+          "n": 7,
+          "correct": 2
+        },
+        "/location/statistical_region/religions./location/religion_percentage/religion": {
+          "n": 29,
+          "correct": 22
+        },
+        "/location/statistical_region/rent50_2./measurement_unit/dated_money_value/currency": {
+          "n": 15,
+          "correct": 13
+        },
+        "/location/us_county/county_seat": {
+          "n": 1,
+          "correct": 0
+        },
+        "/media_common/netflix_genre/titles": {
+          "n": 67,
+          "correct": 45
+        },
+        "/medicine/disease/notable_people_with_this_condition": {
+          "n": 5,
+          "correct": 5
+        },
+        "/medicine/disease/risk_factors": {
+          "n": 6,
+          "correct": 3
+        },
+        "/medicine/symptom/symptom_of": {
+          "n": 13,
+          "correct": 11
+        },
+        "/military/military_combatant/military_conflicts./military/military_combatant_group/combatants": {
+          "n": 7,
+          "correct": 7
+        },
+        "/military/military_conflict/combatants./military/military_combatant_group/combatants": {
+          "n": 22,
+          "correct": 20
+        },
+        "/music/artist/contribution./music/recording_contribution/performance_role": {
+          "n": 8,
+          "correct": 1
+        },
+        "/music/artist/origin": {
+          "n": 17,
+          "correct": 9
+        },
+        "/music/artist/track_contributions./music/track_contribution/role": {
+          "n": 77,
+          "correct": 50
+        },
+        "/music/genre/artists": {
+          "n": 330,
+          "correct": 316
+        },
+        "/music/genre/parent_genre": {
+          "n": 42,
+          "correct": 42
+        },
+        "/music/group_member/membership./music/group_membership/group": {
+          "n": 10,
+          "correct": 7
+        },
+        "/music/group_member/membership./music/group_membership/role": {
+          "n": 15,
+          "correct": 4
+        },
+        "/music/instrument/family": {
+          "n": 4,
+          "correct": 1
+        },
+        "/music/instrument/instrumentalists": {
+          "n": 81,
+          "correct": 68
+        },
+        "/music/performance_role/regular_performances./music/group_membership/group": {
+          "n": 77,
+          "correct": 75
+        },
+        "/music/performance_role/regular_performances./music/group_membership/role": {
+          "n": 15,
+          "correct": 15
+        },
+        "/music/performance_role/track_performances./music/track_contribution/role": {
+          "n": 27,
+          "correct": 5
+        },
+        "/music/record_label/artist": {
+          "n": 124,
+          "correct": 123
+        },
+        "/olympics/olympic_games/medals_awarded./olympics/olympic_medal_honor/medal": {
+          "n": 8,
+          "correct": 5
+        },
+        "/olympics/olympic_games/participating_countries": {
+          "n": 15,
+          "correct": 15
+        },
+        "/olympics/olympic_games/sports": {
+          "n": 8,
+          "correct": 5
+        },
+        "/olympics/olympic_participating_country/athletes./olympics/olympic_athlete_affiliation/olympics": {
+          "n": 14,
+          "correct": 12
+        },
+        "/olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/medal": {
+          "n": 15,
+          "correct": 7
+        },
+        "/olympics/olympic_participating_country/medals_won./olympics/olympic_medal_honor/olympics": {
+          "n": 27,
+          "correct": 6
+        },
+        "/olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/country": {
+          "n": 129,
+          "correct": 110
+        },
+        "/olympics/olympic_sport/athletes./olympics/olympic_athlete_affiliation/olympics": {
+          "n": 5,
+          "correct": 5
+        },
+        "/organization/endowed_organization/endowment./measurement_unit/dated_money_value/currency": {
+          "n": 1,
+          "correct": 1
+        },
+        "/organization/non_profit_organization/registered_with./organization/non_profit_registration/registering_agency": {
+          "n": 9,
+          "correct": 9
+        },
+        "/organization/organization/child./organization/organization_relationship/child": {
+          "n": 11,
+          "correct": 11
+        },
+        "/organization/organization/headquarters./location/mailing_address/citytown": {
+          "n": 24,
+          "correct": 23
+        },
+        "/organization/organization/headquarters./location/mailing_address/country": {
+          "n": 2,
+          "correct": 1
+        },
+        "/organization/organization/headquarters./location/mailing_address/state_province_region": {
+          "n": 19,
+          "correct": 18
+        },
+        "/organization/organization/place_founded": {
+          "n": 7,
+          "correct": 4
+        },
+        "/organization/organization_founder/organizations_founded": {
+          "n": 6,
+          "correct": 5
+        },
+        "/organization/organization_member/member_of./organization/organization_membership/organization": {
+          "n": 48,
+          "correct": 46
+        },
+        "/organization/role/leaders./organization/leadership/organization": {
+          "n": 32,
+          "correct": 32
+        },
+        "/people/cause_of_death/people": {
+          "n": 41,
+          "correct": 32
+        },
+        "/people/deceased_person/place_of_burial": {
+          "n": 1,
+          "correct": 1
+        },
+        "/people/deceased_person/place_of_death": {
+          "n": 42,
+          "correct": 36
+        },
+        "/people/ethnicity/geographic_distribution": {
+          "n": 8,
+          "correct": 1
+        },
+        "/people/ethnicity/languages_spoken": {
+          "n": 16,
+          "correct": 11
+        },
+        "/people/ethnicity/people": {
+          "n": 123,
+          "correct": 113
+        },
+        "/people/marriage_union_type/unions_of_this_type./people/marriage/location_of_ceremony": {
+          "n": 22,
+          "correct": 19
+        },
+        "/people/person/employment_history./business/employment_tenure/company": {
+          "n": 17,
+          "correct": 6
+        },
+        "/people/person/gender": {
+          "n": 214,
+          "correct": 211
+        },
+        "/people/person/languages": {
+          "n": 49,
+          "correct": 33
+        },
+        "/people/person/nationality": {
+          "n": 233,
+          "correct": 227
+        },
+        "/people/person/place_of_birth": {
+          "n": 87,
+          "correct": 77
+        },
+        "/people/person/places_lived./people/place_lived/location": {
+          "n": 153,
+          "correct": 129
+        },
+        "/people/person/profession": {
+          "n": 654,
+          "correct": 652
+        },
+        "/people/person/religion": {
+          "n": 61,
+          "correct": 54
+        },
+        "/people/person/sibling_s./people/sibling_relationship/sibling": {
+          "n": 6,
+          "correct": 5
+        },
+        "/people/person/spouse_s./people/marriage/location_of_ceremony": {
+          "n": 19,
+          "correct": 3
+        },
+        "/people/person/spouse_s./people/marriage/spouse": {
+          "n": 2,
+          "correct": 1
+        },
+        "/people/person/spouse_s./people/marriage/type_of_union": {
+          "n": 173,
+          "correct": 160
+        },
+        "/people/profession/specialization_of": {
+          "n": 10,
+          "correct": 7
+        },
+        "/soccer/football_player/current_team./sports/sports_team_roster/team": {
+          "n": 3,
+          "correct": 3
+        },
+        "/soccer/football_team/current_roster./soccer/football_roster_position/position": {
+          "n": 6,
+          "correct": 6
+        },
+        "/soccer/football_team/current_roster./sports/sports_team_roster/position": {
+          "n": 7,
+          "correct": 7
+        },
+        "/sports/pro_athlete/teams./sports/sports_team_roster/team": {
+          "n": 10,
+          "correct": 10
+        },
+        "/sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/draft": {
+          "n": 15,
+          "correct": 15
+        },
+        "/sports/professional_sports_team/draft_picks./sports/sports_league_draft_pick/school": {
+          "n": 44,
+          "correct": 35
+        },
+        "/sports/sport/pro_athletes./sports/pro_sports_played/athlete": {
+          "n": 7,
+          "correct": 3
+        },
+        "/sports/sports_league/teams./sports/sports_league_participation/team": {
+          "n": 7,
+          "correct": 0
+        },
+        "/sports/sports_league_draft/picks./sports/sports_league_draft_pick/school": {
+          "n": 19,
+          "correct": 16
+        },
+        "/sports/sports_position/players./sports/sports_team_roster/team": {
+          "n": 14,
+          "correct": 11
+        },
+        "/sports/sports_team/colors": {
+          "n": 45,
+          "correct": 44
+        },
+        "/sports/sports_team/roster./american_football/football_roster_position/position": {
+          "n": 1,
+          "correct": 1
+        },
+        "/sports/sports_team/roster./baseball/baseball_roster_position/position": {
+          "n": 3,
+          "correct": 2
+        },
+        "/sports/sports_team/sport": {
+          "n": 27,
+          "correct": 19
+        },
+        "/sports/sports_team_location/teams": {
+          "n": 26,
+          "correct": 26
+        },
+        "/time/event/instance_of_recurring_event": {
+          "n": 7,
+          "correct": 1
+        },
+        "/time/event/locations": {
+          "n": 20,
+          "correct": 13
+        },
+        "/travel/travel_destination/climate./travel/travel_destination_monthly_climate/month": {
+          "n": 31,
+          "correct": 22
+        },
+        "/travel/travel_destination/how_to_get_here./travel/transportation/mode_of_transportation": {
+          "n": 5,
+          "correct": 3
+        },
+        "/tv/non_character_role/tv_regular_personal_appearances./tv/tv_regular_personal_appearance/person": {
+          "n": 3,
+          "correct": 2
+        },
+        "/tv/tv_network/programs./tv/tv_network_duration/program": {
+          "n": 16,
+          "correct": 11
+        },
+        "/tv/tv_personality/tv_regular_appearances./tv/tv_regular_personal_appearance/program": {
+          "n": 5,
+          "correct": 3
+        },
+        "/tv/tv_producer/programs_produced./tv/tv_producer_term/producer_type": {
+          "n": 14,
+          "correct": 5
+        },
+        "/tv/tv_producer/programs_produced./tv/tv_producer_term/program": {
+          "n": 1,
+          "correct": 0
+        },
+        "/tv/tv_program/country_of_origin": {
+          "n": 16,
+          "correct": 15
+        },
+        "/tv/tv_program/genre": {
+          "n": 48,
+          "correct": 45
+        },
+        "/tv/tv_program/languages": {
+          "n": 11,
+          "correct": 7
+        },
+        "/tv/tv_program/program_creator": {
+          "n": 1,
+          "correct": 1
+        },
+        "/tv/tv_program/regular_cast./tv/regular_tv_appearance/actor": {
+          "n": 44,
+          "correct": 41
+        },
+        "/tv/tv_program/tv_producer./tv/tv_producer_term/producer_type": {
+          "n": 8,
+          "correct": 8
+        },
+        "/tv/tv_writer/tv_programs./tv/tv_program_writer_relationship/tv_program": {
+          "n": 4,
+          "correct": 3
+        },
+        "/user/alexander/philosophy/philosopher/interests": {
+          "n": 6,
+          "correct": 6
+        },
+        "/user/jg/default_domain/olympic_games/sports": {
+          "n": 2,
+          "correct": 2
+        },
+        "/user/ktrueman/default_domain/international_organization/member_states": {
+          "n": 14,
+          "correct": 0
+        },
+        "/user/tsegaran/random/taxonomy_subject/entry./user/tsegaran/random/taxonomy_entry/taxonomy": {
+          "n": 33,
+          "correct": 27
+        }
+      }
+    }
+  },
+  "out_of_list_categories": {
+    "b1": {
+      "unmapped_answer_text": 68,
+      "other_canonical_relation": 93
+    },
+    "soft_mix_1": {
+      "unmapped_answer_text": 579,
+      "other_canonical_relation": 470,
+      "no_official_answer": 1
+    }
+  },
+  "soft_mix_1_new_out_of_list_by_b1_state": {
+    "in_list_error": {
+      "unmapped_answer_text": 209,
+      "other_canonical_relation": 115
+    },
+    "correct": {
+      "other_canonical_relation": 307,
+      "unmapped_answer_text": 332,
+      "no_official_answer": 1
+    }
+  },
+  "multiple_listed_answers": {
+    "b1": {
+      "total": 0,
+      "contains_gold": 0
+    },
+    "soft_mix_1": {
+      "total": 66,
+      "contains_gold": 63
+    }
+  },
+  "soft_mix_1_multiple_listed_answers_by_b1_state": {
+    "in_list_error": {
+      "total": 29,
+      "contains_gold": 27
+    },
+    "correct": {
+      "total": 36,
+      "contains_gold": 35
+    }
+  }
+}
