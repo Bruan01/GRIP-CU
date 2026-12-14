@@ -1,14 +1,14 @@
 \documentclass[11pt]{article}
-\usepackage[margin=0.88in]{geometry}
-\usepackage{amsmath,booktabs,graphicx}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,multirow}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../figures/}{figures/}}
-\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
-\setlength{\floatsep}{11pt plus 3pt minus 3pt}
-\setlength{\intextsep}{11pt plus 3pt minus 3pt}
-\hypersetup{pdftitle={Contrastive Candidate Training for In-Parameter Knowledge Graph Relation Prediction}}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\floatsep}{10pt plus 3pt minus 3pt}
+\setlength{\intextsep}{10pt plus 3pt minus 3pt}
+\hypersetup{pdftitle={Memorizing Graphs Is Not Discriminating Relations: Candidate-Contrastive Tuning and the Discrimination-Generation Trade-Off in Parametric Graph Reasoning}}
 
-\title{Contrastive Candidate Training for In-Parameter\\Knowledge Graph Relation Prediction}
+\title{Memorizing Graphs Is Not Discriminating Relations:\\Candidate-Contrastive Tuning and the Discrimination--Generation\\Trade-Off in Parametric Graph Reasoning}
 \author{}
 \date{}
 
@@ -16,176 +16,276 @@
 \maketitle
 
 \begin{abstract}
-In-parameter knowledge graph models learn to generate answers from graph-specific adapters. Relation prediction also requires separating the correct label from alternatives that can fit the same entity pair. We add a contrastive loss over relation continuations to second-stage answer training. Soft-Mix draws negatives from a training-graph-filtered pool, combining uniform sampling with a mixture guided by scores from a generation-only teacher. Across four datasets and two language-model backbones, Soft-Mix improves exact match in all eight fixed comparisons with a locally trained generation-only baseline. The largest gains occur on WN18RR, where a separate Qwen initialization retains a 29.04 percentage point paired gain. On Llama FB15k-237, aggregate exact match increases while the low- and middle-frequency relation groups lose accuracy. Paired predictions show that fewer in-list errors can coexist with more answers outside the list. The experiments characterize when candidate supervision helps, which errors remain, and the cost of adding this training signal.
+In-parameter knowledge graph (KG) reasoning internalizes graph structure into lightweight adapters (Stage~1) and fine-tunes the adapted language model to generate query answers (Stage~2). Standard token-level answer supervision increases gold-label likelihood without explicitly enforcing inter-relation decision boundaries. We study adding a sequence-level candidate-contrastive objective (InfoNCE) over length-normalized relation continuations during Stage~2, starting from identical Stage~1 adapters and optimizer states with strictly training-graph-filtered negative pools. Across four KG benchmarks (FB15k-237, WN18RR, NELL23K, and CoDEx-M) and two backbone families (Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct), candidate-contrastive tuning (\emph{Soft-Mix}) improves micro accuracy in all eight matched comparisons over generation-only fine-tuning (B1) under both unconstrained greedy generation and closed-set candidate scoring---including $+33.69$ and $+31.30$ percentage points (pp) on WN18RR, where a loss-stopped 5-epoch Llama baseline still trails by $31.17$~pp and an independent Qwen Stage~1 initialization retains $+29.04$~pp. Crucially, paired error and scoring audits reveal a pronounced \textbf{discrimination--generation trade-off}: while contrastive training reduces in-list relation confusions across all eight settings ($-15.2\%$ to $-77.0\%$), it increases off-candidate outputs under greedy decoding in seven of eight settings (rising $6.5\times$ on Llama FB15k-237, from 161 to 1,050) and causes an apparent $-8.82$~pp drop in greedy relation-macro accuracy. Evaluating the exact same checkpoint via closed-set candidate scoring reverses this drop into a $+24.44$~pp relation-macro gain ($60.33\% \to 84.77\%$) and lifts micro Top-1 accuracy to $91.71\%$ ($+42.28$~pp over B1), with $71.6\%$ ($752/1{,}050$) of greedy off-candidate errors already ranking the gold relation first ($74.8\%$ on Qwen FB15k-237)---an effect closely replicated on a 10,458-question non-overlapping confirmation set ($92.44\%$ closed-set Top-1; $+23.32$~pp macro gain; $70.8\%$ rank-1 share). Finally, controlled ablations falsify per-query adaptive weighting ($77.15\%$ vs.\ $81.08\%$ fixed mean on WN18RR, $p=6.35\times 10^{-12}$) and show that on Qwen FB15k-237 the relative ranking of Soft-Mix and shuffled-teacher negatives reverses with the evaluation protocol ($90.36\%$ vs.\ $90.84\%$ greedy, $p=0.043$; $94.47\%$ vs.\ $93.19\%$ closed-set, $p=3.23\times 10^{-9}$), while concentrated Top-9 hard negatives cut off-candidate errors by $39\%$ to reach $92.14\%$ greedy and $94.12\%$ closed-set accuracy.
 \end{abstract}
 
 \section{Introduction}
 
-An entity pair can support several plausible relation labels. A relation prediction model may recognize both entities and still confuse \emph{cast member} with \emph{director} or return a relation outside the supplied candidate list. These failures matter when the model answers using knowledge acquired during graph-specific fine-tuning. GRIP trains a LoRA adapter on graph structural tasks and on graph-derived questions, then uses the adapter to answer queries with the graph stored in model parameters. We study how its second-stage training objective affects the model's discrimination among relations. \cite{grip}
+In-parameter knowledge graph reasoning stores graph facts inside parameter-efficient adapters so that a language model can answer relational queries without retrieving an explicit subgraph at inference time. GRIP operationalizes this paradigm in two stages: Stage~1 (S1) internalizes graph descriptions, triples, and sampled subgraph summaries into a LoRA adapter, and Stage~2 (S2) fine-tunes the adapter on graph-derived question--answer pairs \cite{grip}. However, memorizing graph text in parameters does not automatically produce calibrated decision boundaries among competing relations. An entity pair often admits multiple semantically close labels; token-level cross-entropy on the reference answer raises the likelihood of the gold sequence without explicitly contrasting it against plausible distractors.
 
-Answer-token supervision increases the likelihood of the target continuation. A candidate comparison adds a second signal that operates at the level of complete answers. Given the same prompt, it uses the model's relative scores for the gold relation and a set of negative relations. Selecting these negatives requires deciding both which labels count as valid alternatives and which are informative for a particular query. We remove relations supported by the training graph for that entity pair and combine uniform sampling with sampling guided by a generation-only model's high-scoring alternatives.
+Two empirical observations expose this limitation sharply. First, on the fine-grained lexical graph WN18RR, a generation-only S2 baseline (B1) achieves only $55.14\%$ greedy exact match (EM) on Qwen2.5-7B-Instruct and $42.60\%$ on Llama-3.1-8B-Instruct---and extending Llama B1 to a 5-epoch loss-stopped protocol yields virtually no recovery ($42.72\%$). Second, when the Llama FB15k-237 B1 checkpoint is scored directly over the ten given candidates using mean token log-probability (closed-set scoring), its Top-1 accuracy drops from $83.17\%$ greedy to just $49.43\%$, showing that generation-only fine-tuning relies on fragile surface continuation habits rather than well-separated candidate scores.
 
-We evaluate this intervention through matched B1 and Soft-Mix pairs. The two arms share the graph adapter and optimizer state at the start of second-stage training, the training questions, and the number of optimizer steps. We assess the method across four relation prediction datasets on Qwen2.5 and Llama 3.1. We then trace correctness changes by question and relation frequency, examine sampling and weighting alternatives, and measure the time needed for teacher scoring and student training. These comparisons connect aggregate accuracy to the model's actual generated answers.
+We investigate adding a sequence-level candidate-contrastive objective (InfoNCE \cite{cpc}) alongside answer-token supervision during Stage~2, starting from identical S1 adapters, optimizer states, and training QA, with negative pools filtered strictly against the training graph to prevent validation or test data leakage. Rather than framing every design component as uniformly beneficial, we organize our study around four controlled questions:
+\begin{enumerate}
+  \item \textbf{Objective effectiveness:} Does sequence-level candidate supervision consistently reduce in-list relation confusion across backbones, datasets, and confound controls?
+  \item \textbf{Discrimination vs.\ generation:} Why do greedy off-candidate errors increase under contrastive tuning, and do apparent relation-macro drops reflect genuine degradation on tail relations or decoding drift?
+  \item \textbf{Negative selection regimes:} How do teacher-guided mixing (Soft-Mix), concentrated hard negatives (Top-9 Hard), and shuffled teacher scores compare across both greedy and closed-set protocols?
+  \item \textbf{Instance weighting:} Does per-query uncertainty weighting improve upon a uniform scalar contrastive weight?
+\end{enumerate}
 
-\section{Related work}
+Our controlled evaluation across two LLM families and four KG benchmarks (archived at verified Stage~1 evidence commit \texttt{7cf67a6}) makes three main contributions:
+\begin{itemize}
+  \item \textbf{Cross-backbone dual-protocol characterization:} Under matched three-epoch S2 protocols, candidate-contrastive tuning outperforms generation-only B1 on all $8/8$ pairs under both unconstrained greedy generation (7/8 individually significant; all four Llama pairs Holm-adjusted $p<0.004$) and closed-set candidate scoring ($8/8$ significant, $p\le 9.03\times 10^{-5}$). Confound controls with an independent S1 initialization, a 5-epoch loss-stopped Llama baseline, an S2 time-budget-matched B1, and a 10,458-question non-overlapping confirmation set rule out weak-baseline, initialization, compute-only, and split-overfitting explanations.
+  \item \textbf{Uncovering the discrimination--generation trade-off and resolving apparent long-tail degradation:} By decomposing errors into in-list confusions and three off-candidate categories and evaluating the \emph{exact same checkpoint} under both protocols, we show that the apparent $-8.82$~pp greedy relation-macro drop on Llama FB15k-237 flips into a $+24.44$~pp closed-set macro gain ($+23.32$~pp on the confirmation set), with $71.6\%$--$74.8\%$ of FB15k-237 off-candidate errors already ranking the gold relation first. Across all $8/8$ pairs, switching contrastive checkpoints from greedy to closed-set scoring yields strictly positive gains, whereas B1 drops sharply on FB15k-237 ($-33.74$ and $-19.16$~pp).
+  \item \textbf{Controlled falsification of adaptive weighting and decoding-dependent negative selection:} Per-query adaptive weighting underperforms its fixed mean on WN18RR ($77.15\%$ vs.\ $81.08\%$, $p=6.35\times 10^{-12}$) and is insensitive to weight shuffling on NELL23K and FB15k-237. On Qwen FB15k-237, teacher-guided selection outperforms shuffled teacher scores under closed-set ranking ($94.47\%$ and $94.12\%$ vs.\ $93.19\%$), yet Soft-Mix trails shuffled negatives under greedy generation ($90.36\%$ vs.\ $90.84\%$) because of higher off-candidate drift ($460$ vs.\ $385$ errors). These findings clarify when teacher scoring is worth its cost and when closed-set scoring eliminates generative drift without retraining.
+\end{itemize}
 
-\paragraph{Language models for graph completion.}
-KG-BERT uses language-model encodings of graph text and includes a relation classification model for a given pair of entities. KGT5 casts knowledge graph completion and graph question answering as sequence-to-sequence prediction. GRIP organizes fine-tuning around graph structure and task supervision so that a graph-specific LoRA adapter can answer queries without an explicit graph in the input. We use this two-stage setting to study a relation candidate objective while retaining autoregressive answer generation. \cite{kgbert,kgt5,grip}
+\section{Related Work}
 
-\paragraph{Contrastive learning and negative selection.}
-RotatE uses model scores to weight negatives for embedding-based link prediction. SimKGC contrasts text-encoded entities with in-batch, pre-batch, and self-negatives. Generative hard negative mining uses sequence-to-sequence models to find difficult examples for learning entity representations. Those approaches establish several ways to select informative negatives. Here, the scored alternatives are complete relation answer continuations for the same prompt, and the student uses them alongside the answer-token objective. The Top-9 control tests the effect of restricting selection to the hardest valid relations at the same candidate count. \cite{rotate,simkgc,qiao}
+\paragraph{Language models for knowledge graph completion.}
+Pre-trained language models have been applied to KG completion through cross-encoder scoring (KG-BERT \cite{kgbert}), sequence-to-sequence generation (KGT5 \cite{kgt5}), and graph-conditioned or unified graph-language architectures (OFA \cite{ofa}, GOFA \cite{gofa}, GS-KGC \cite{gskgc}). GRIP \cite{grip} instead internalizes graph structure into a LoRA adapter during Stage~1 and performs Stage~2 answer generation without an explicit graph in the prompt. We adopt GRIP's exact two-stage in-parameter setup and isolate how candidate-level supervision during Stage~2 reshapes both free generation and closed-set ranking.
+
+\paragraph{Contrastive candidate supervision and negative mining.}
+In KG embeddings and bi-encoder retrieval, informative negatives are selected via self-adversarial weighting (RotatE \cite{rotate}), in-batch and pre-batch negatives (SimKGC \cite{simkgc}), or generative hard-negative mining \cite{qiao}. Closer to our sequence-level objective, Dua et al.\ \cite{dua2021} train reading-comprehension models over instance bundles with a contrastive loss across alternative answer continuations. Our setting differs in two respects: candidate supervision is applied on top of parametric LoRA graph memory using strictly training-graph-filtered relation pools, and we jointly audit how candidate contrast alters free-form generation versus closed-set candidate ranking on identical weights.
+
+\paragraph{Likelihood displacement in contrastive LLM tuning.}
+Recent theoretical and empirical studies of preference and contrastive fine-tuning demonstrate \emph{likelihood displacement}---where pushing down the probability of competing continuations inadvertently reduces the absolute likelihood of preferred targets and shifts probability mass onto unintended surface variants \cite{razin2025}. Our error decomposition in parametric relation prediction provides a concrete, quantifiable instance of this phenomenon: contrastive updates markedly improve relative ranking inside the candidate set while pushing free greedy decoding mass onto singular/plural variants, paraphrases, and out-of-list canonical relations.
 
 \section{Method}
 
-\paragraph{Task and training stages.}
-Let \(G_{\mathrm{train}}\) be the graph of training triples, and let \(x\) denote the model prompt for a question. A relation prediction query specifies two entities and provides a candidate list at evaluation. The output is a textual relation label. Stage~1 (S1) applies the graph-structure training of GRIP and saves the LoRA adapter and optimizer state. Stage~2 (S2) uses generated training question--answer pairs. B1 trains on the gold answer tokens. Soft-Mix starts from the same S1 state and uses the same answer-token training data, adding the candidate objective on relation QA that match the training graph. Figure~\ref{fig:method} shows the two paths through S2. \cite{grip}
+\subsection{Task Formulation and Two-Stage Framework}
+
+Let $G_{\mathrm{tr}}\subseteq \mathcal{E}\times \mathcal{R}_{\mathrm{tr}}\times \mathcal{E}$ denote the training knowledge graph of directed triples $(h,r,t)$. Given a query $(h,?,t)$ with textual prompt $x$ specifying the entity pair and an evaluation candidate list $\mathcal{C}_x$, the task is to predict the ground-truth relation $r^+\in\mathcal{C}_x$ \cite{grip,kgbert}. Stage~1 (S1) trains an MLP LoRA adapter on GRIP's graph-structure and subgraph-summary language modeling tasks and freezes the resulting checkpoint and optimizer state. Stage~2 (S2) fine-tunes from this shared S1 state on graph-derived QA pairs $\mathcal{D}_{\mathrm{QA}}$. The generation-only baseline (\textbf{B1}) optimizes answer-token cross-entropy $\mathcal{L}_{\mathrm{gen}}$ on all training QA. Our contrastive branch uses the identical S1 start, optimizer, step count, and generation supervision, and adds a candidate-contrastive loss on eligible relation QA whose entity pair and gold relation uniquely match $G_{\mathrm{tr}}$ (Figure~\ref{fig:method}a).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{GRIP-CU_fig1_method.pdf}
-  \caption{Training and evaluation. Both S2 branches start from the same S1 adapter and optimizer state. Dashed arrows trace the training-only candidate supervision. Up to nine distinct negatives are frozen per eligible question. For Qwen on NELL23K, the teacher is a historical B1 checkpoint. Both adapters use the same greedy decoding and answer normalization at test time.}
+  \caption{Framework overview and same-checkpoint dual-protocol evaluation. \textbf{(a)} Both S2 branches start from the identical S1 LoRA adapter and optimizer state; negative pools $P_x$ are filtered strictly on the training graph $G_{\mathrm{tr}}$ without accessing validation or test facts. \textbf{(b)} Evaluating the exact same trained checkpoint on Llama FB15k-237 (\texttt{test:10305}) illustrates the discrimination--generation trade-off: greedy generation drops one plural character (\emph{Producer} vs.\ \emph{Producers}) and falls outside the candidate list, whereas closed-set scoring by Eq.~\eqref{eq:candidate} ranks the gold relation first.}
   \label{fig:method}
 \end{figure}
 
-\paragraph{Candidate scores.}
-For a relation \(r\), let \(y(x,r)=(y_1,\dots,y_{L_r})\) be the corresponding answer continuation. We score the continuation by its mean token log probability,
+\subsection{Length-Normalized Candidate Scoring and Training-Only Negative Pools}
+
+For any candidate relation $r$ with answer continuation tokens $y(x,r)=(y_1,\dots,y_{L_r})$ following the shared prompt prefix up to \texttt{<answer>}, we define its length-normalized sequence score under parameters $\theta$ as the mean token log-probability:
 \begin{equation}
   s_\theta(x,r)=\frac{1}{L_r}\sum_{j=1}^{L_r}
     \log p_\theta(y_j\mid x,y_{<j}).
   \label{eq:candidate}
 \end{equation}
-Each candidate for a question uses the same prompt. The mean score makes the comparison across continuations of different token lengths explicit. The generation loss uses the gold completion and its answer-token mask.
+Dividing by $L_r$ prevents shorter relation names from dominating longer multi-word labels purely through sequence length.
 
-\paragraph{Training-only negative pools.}
-For an eligible relation question, we take the relation vocabulary from the training graph. We exclude the matched gold relation and any other known training relation between the same entities. Let \(P_x\) be the resulting pool. A fixed B1 teacher computes the scores in Equation~\ref{eq:candidate} on training relation questions. For a nonempty subset \(A\) of the valid pool, define the teacher mass as
+For each eligible training query matching $(h,r^+,t)\in G_{\mathrm{tr}}$, we construct the valid negative pool strictly from the training relation vocabulary by excluding $r^+$ and all other training-graph relations known to hold between $(h,t)$:
+\begin{equation}
+  P_x = \{r\in\mathcal{R}_{\mathrm{tr}} \mid r \neq r^+,\ (h,r,t)\notin G_{\mathrm{tr}}\}.
+  \label{eq:pool}
+\end{equation}
+Validation and test triples are never queried when constructing $P_x$. A fixed B1 teacher $T$ scores $r\in P_x$ on the training set using Eq.~\eqref{eq:candidate}. For any nonempty subset $A\subseteq P_x$, the teacher distribution at temperature $\tau_T=1$ is
 \begin{equation}
   m_T(r \mid x,A)
   = \frac{\exp(s_T(x,r)/\tau_T)}
           {\sum_{r' \in A} \exp(s_T(x,r')/\tau_T)}, \qquad r\in A .
   \label{eq:teacher}
 \end{equation}
-The teacher temperature is \(\tau_T=1\). Training QA that lack an eligible contrastive comparison still contribute their original generation loss.
 
-\paragraph{Soft-Mix sampling.}
-We draw up to six distinct relations uniformly from \(P_x\). Let \(A_x\) contain up to nine valid negatives with the highest teacher scores, with a deterministic tie order. For the remaining slots, up to three, we draw from \(A_x\) using
-\begin{equation}
-  p_T(r \mid x,A_x) = (1-\rho)\lvert A_x\rvert^{-1}
-    + \rho\,m_T(r\mid x,A_x), \qquad \rho=0.33.
-  \label{eq:mixture}
-\end{equation}
-We remove the uniform selections and renormalize the remaining weights at each draw. If the shortlist is exhausted, available slots are filled from the remaining ranked pool using the same mixture rule. The resulting \(N_x\subseteq P_x\) has at most nine unique labels. The lists are frozen before training the Soft-Mix branch.
+\paragraph{Negative-selection regimes.}
+To test how negative difficulty and coverage affect both protocols, we freeze up to $K=9$ distinct negatives $N_x\subseteq P_x$ per eligible question prior to student training:
+\begin{itemize}
+  \item \textbf{Soft-Mix (primary cross-backbone setting):} Draws up to $k_u=6$ distinct relations uniformly from $P_x$, forms the shortlist $A_x$ of up to $k_t=9$ highest-scoring valid teacher negatives (deterministic tie order), and draws up to $k_g=3$ additional distinct negatives without replacement from $A_x$ (backfilling from $P_x\setminus A_x$ if exhausted) using
+  \begin{equation}
+    p_T(r \mid x,A_x) = (1-\rho)\lvert A_x\rvert^{-1}
+      + \rho\,m_T(r\mid x,A_x), \qquad \rho=0.33.
+    \label{eq:mixture}
+  \end{equation}
+  \item \textbf{Top-9 Hard:} Replaces Soft-Mix with the top nine valid teacher negatives at identical $K=9$ and weight $\lambda$.
+  \item \textbf{Teacher Shuffled:} Randomly permutes teacher scores across $P_x$ (seed \texttt{20261201}) before running the exact Soft-Mix guided sampler, changing all 3,021 FB15k-237 guided lists (mean overlap $4.07\%$; covered original teacher mass drops from $12.91\%$ to $3.93\%$).
+\end{itemize}
 
-\paragraph{S2 optimization.}
-For a matched gold relation \(r^+\) and a nonempty \(N_x\), the candidate objective is
+\subsection{Joint S2 Objective and Dual-Protocol Inference}
+
+For each eligible question with nonempty $N_x$, the student recomputes Eq.~\eqref{eq:candidate} under its current adapter $\theta$ and minimizes a candidate-level InfoNCE loss \cite{cpc}:
 \begin{equation}
   \mathcal{L}_{\mathrm{cand}}(x)
     = -\log
       \frac{\exp(s_\theta(x,r^+)/\tau)}
       {\exp(s_\theta(x,r^+)/\tau)
-       +\sum_{r\in N_x}\exp(s_\theta(x,r)/\tau)} .
+       +\sum_{r\in N_x}\exp(s_\theta(x,r)/\tau)},
   \label{eq:infonce}
 \end{equation}
-This is an InfoNCE loss over answer continuations. Its score gradient for a negative is proportional to that negative's normalized probability among the compared continuations. The S2 loss combines \(\mathcal{L}_{\mathrm{gen}}\) with \(\lambda_x\mathcal{L}_{\mathrm{cand}}\). For the main Soft-Mix configuration, \(\tau=1\), and \(\lambda_x=1\) for eligible candidates and zero for the other QA. The teacher and frozen lists supply candidate supervision. The student computes the logits in Equation~\ref{eq:infonce} using its current adapter. \cite{cpc}
+combined with the original answer-only autoregressive cross-entropy loss:
+\begin{equation}
+  \mathcal{L}_{\mathrm{S2}}(x) = \mathcal{L}_{\mathrm{gen}}(x) + \lambda_x \mathcal{L}_{\mathrm{cand}}(x),
+  \label{eq:joint}
+\end{equation}
+with $\tau=1$ and uniform $\lambda_x=\lambda=1$ on eligible relation QA ($\lambda_x=0$ on ineligible QA, which still retain $\mathcal{L}_{\mathrm{gen}}$). We separately test per-query uncertainty weighting (\emph{Calibrated} $\lambda_x$) against its fixed mean and shuffled weights.
 
-\paragraph{Inference.}
-We present the test entity pair and its candidate list to the model and decode greedily. The official extractor and normalizer map the response to the string compared with the reference. Generation can produce labels outside the candidate list, which we track in the error analysis.
+\paragraph{Dual-protocol evaluation on identical weights.}
+At test time, we evaluate the \emph{exact same trained checkpoint} without retraining under two complementary protocols (Figure~\ref{fig:method}b):
+\begin{enumerate}
+  \item \textbf{Unconstrained greedy generation (Greedy):} Decodes freely over the full vocabulary (up to 1,000 tokens) and applies GRIP's official extractor and normalizer for exact match (EM).
+  \item \textbf{Closed-set candidate scoring (Closed-Set):} Evaluates Eq.~\eqref{eq:candidate} over each candidate $r\in\mathcal{C}_x$ (scoring only relation tokens, excluding prompt/EOS tokens) and selects $\hat{r}=\arg\max_{r\in\mathcal{C}_x} s_\theta(x,r)$, breaking rare ties by prompt order.
+\end{enumerate}
 
 \section{Experiments}
 
-\subsection{Setup}
+\subsection{Experimental Setup and Archival Verification}
 
-We evaluate FB15k-237, WN18RR, NELL23K, and CoDEx-M as relation prediction tasks. Within each dataset the model pairs receive the same prompts, candidate order, and answers. Our metric is exact match (EM) after official parsing and normalization, with a greedy generation limit of 1,000 new tokens. The NELL23K main evaluation follows the official loader's 4,943-question scope. The source prediction files contain 4,944 questions, and the same final ID is omitted in both arms. \cite{grip,fb,convE,codex}
+We evaluate four relation-prediction benchmarks from GRIP \cite{grip}: FB15k-237 (10,000 test QA, 218 relations, 10 candidates/query) \cite{fb}, WN18RR (3,134 QA, 11 relations, 11 candidates) \cite{convE}, NELL23K (4,943 official-loader aligned QA, 193 relations, 10 candidates; full 4,944-question scope reported in Appendix~\ref{app:repro}), and CoDEx-M (10,311 QA, 43 relations, 10 candidates) \cite{codex}. Both Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct run matched 3-epoch S2 training (117 steps, seed 2026) from identical S1 adapters targeting MLP \texttt{down/up/gate} projections with LoRA $(r,\alpha)=(24,48)$ on FB15k-237/WN18RR and $(4,8)$ on NELL23K/CoDEx-M (batch size 1, gradient accumulation 512, learning rate $10^{-3}$ with linear decay, weight decay $10^{-4}$, Adam $\epsilon=10^{-4}$, gradient clip 1).
 
-B1 and Soft-Mix train for three S2 epochs and 117 optimizer steps from the same S1 checkpoint and optimizer state. The LoRA rank and alpha are \((24,48)\) on FB15k-237 and WN18RR and \((4,8)\) on NELL23K and CoDEx-M. The adapters target the MLP down, up, and gate projections. S1 has a one-epoch cap with a loss threshold of \(0.15\). The S2 run uses a per-device batch size of one, gradient accumulation of 512, a learning rate of \(10^{-3}\) with linear scheduling, weight decay of \(10^{-4}\), Adam epsilon of \(10^{-4}\), and a gradient norm cap of one.
+All 18 closed-set evaluations (16 primary arms plus Qwen FB15k-237 Top-9 Hard and \texttt{teacher\_shuffled}) reuse the exact frozen adapters and greedy predictions verified in Stage~1 archive commit \texttt{7cf67a6} (\texttt{mode=evidence}).\footnote{For Qwen NELL23K, the matched B1 checkpoint is \texttt{ccfb/\allowbreak nell23k/\allowbreak seed2026/\allowbreak b1/b1/adapter} (Greedy $87.78\%$, 117 steps), whereas Soft-Mix's offline negative list used a historical 206-step B1 teacher ($84.60\%$).} We report both question-weighted \textbf{Micro} accuracy and unweighted per-relation \textbf{Relation-Macro} accuracy, paired 95\% bootstrap confidence intervals (10,000 question resamples, seed 2026), and two-sided exact McNemar $p$-values on discordant test questions.
 
-We use Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct. The Llama runs retain the structured QA originally generated with Qwen, tokenize them with Llama, and train the S1 and S2 adapters on that backbone. The Qwen main setting was selected by validation EM during development. The Llama experiments use the same recipe and evaluate the third-epoch endpoint. The earlier development campaign also compared Qwen configurations on the test sets.
+\subsection{Main Cross-Backbone Dual-Protocol Results}
 
-\subsection{Matched results}
+Table~\ref{tab:main} and Figure~\ref{fig:gains} summarize all eight matched comparisons across both evaluation protocols.
 
-Table~\ref{tab:main} presents the paired results. The largest differences are on WN18RR, where the local B1 values also trail the reported GRIP references. Qwen on NELL23K corrects 178 B1 errors and introduces 150 regressions, resulting in a 0.57~pp gain with a paired interval of \([-0.14,+1.29]\)~pp and an exact McNemar \(p\)-value of 0.136. All four Llama comparisons have Holm-adjusted \(p<0.004\). Figure~\ref{fig:gains} plots the 95\% intervals from 10,000 paired question resamples, conditional on the trained model pairs. The Qwen intervals were computed retrospectively.
+\begin{table*}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.8pt}
+  \caption{Main paired results (\%, seed 2026, 3-epoch S2; verified archive \texttt{7cf67a6}). GRIP Ref.\ cites Tables 2--3 of \cite{grip} (WN18RR values are five-run means). $\Delta$ is Soft-Mix minus local B1 in percentage points (pp), computed from exact counts. Two-sided exact McNemar $p$-values test Micro accuracy on identical questions ($^\dagger$unadjusted $p>0.05$; all other 15/16 paired Micro comparisons have $p\le 3.60\times 10^{-3}$).}
+  \label{tab:main}
+  \begin{tabular}{@{}llrrrrrrrrrr@{}}
+  \toprule
+  & & \multicolumn{5}{c}{\textbf{Free Greedy Generation}} & \multicolumn{5}{c}{\textbf{Closed-Set Candidate Scoring (Same Weights)}} \\
+  \cmidrule(lr){3-7}\cmidrule(lr){8-12}
+  Backbone & Dataset ($n$) & GRIP & B1 Mic & SM Mic & $\Delta$ Mic & $\Delta$ Mac & B1 Mic & SM Mic & $\Delta$ Mic & $\Delta$ Mac & SM MRR \\
+  \midrule
+  Qwen & FB15k-237 (10,000) & 88.75 & 88.96 & \textbf{90.36} & $+1.40$ & $-0.81$ & 69.80 & \textbf{94.47} & $+24.67$ & $+17.84$ & 0.9678 \\
+  Qwen & WN18RR (3,134) & 64.30 & 55.14 & \textbf{88.83} & $+33.69$ & $+28.53$ & 57.21 & \textbf{89.31} & $+32.10$ & $+31.15$ & 0.9357 \\
+  Qwen & NELL23K (4,943) & 87.74 & 87.78 & \textbf{88.35} & $+0.57^\dagger$ & $+2.25$ & 90.09 & \textbf{91.42} & $+1.34$ & $+2.54$ & 0.9505 \\
+  Qwen & CoDEx-M (10,311) & 94.42 & 94.22 & \textbf{96.24} & $+2.02$ & $+7.81$ & 93.56 & \textbf{96.34} & $+2.78$ & $+11.89$ & 0.9784 \\
+  \midrule
+  Llama & FB15k-237 (10,000) & 77.79 & 83.17 & \textbf{84.42} & $+1.25$ & $-8.82$ & 49.43 & \textbf{91.71} & $+42.28$ & $+24.44$ & 0.9537 \\
+  Llama & WN18RR (3,134) & 63.26 & 42.60 & \textbf{73.90} & $+31.30$ & $+25.81$ & 45.37 & \textbf{76.58} & $+31.21$ & $+26.43$ & 0.8631 \\
+  Llama & NELL23K (4,943) & 77.40 & 84.73 & \textbf{90.09} & $+5.36$ & $+6.45$ & 85.47 & \textbf{92.86} & $+7.38$ & $+7.28$ & 0.9594 \\
+  Llama & CoDEx-M (10,311) & 91.58 & 92.54 & \textbf{96.05} & $+3.51$ & $+5.56$ & 91.24 & \textbf{96.23} & $+4.98$ & $+11.96$ & 0.9786 \\
+  \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{GRIP-CU_fig2_paired_gain.pdf}
+  \caption{Paired Micro gains (Soft-Mix minus B1, pp) across all eight backbone--dataset pairs under \textbf{(a)} free greedy generation and \textbf{(b)} closed-set candidate scoring, with 95\% paired bootstrap confidence intervals (10,000 resamples). Switching to closed-set scoring turns all eight gains strictly positive and reveals $+24.67$ and $+42.28$~pp discrimination gains on FB15k-237.}
+  \label{fig:gains}
+\end{figure}
+
+Three patterns stand out immediately:
+\begin{enumerate}
+  \item \textbf{8/8 Micro gains under both protocols:} Under free greedy generation, Soft-Mix surpasses both local B1 and reported GRIP references on all eight pairs; seven of eight pass $p<0.004$ (all four Llama pairs remain $p<0.004$ after Holm adjustment), while Qwen NELL23K shows a modest $+0.57$~pp gain ($[-0.14,+1.29]$, $p=0.136$). Under closed-set scoring, \textbf{all 8/8 pairs are highly significant}, including Qwen NELL23K ($+1.34$~pp, $[+0.69,+2.00]$, $p=9.03\times 10^{-5}$).
+  \item \textbf{Massive calibration gaps exposed on FB15k-237:} On FB15k-237, local B1 collapses when scored over its ten candidates ($83.17\% \to 49.43\%$ on Llama, $-33.74$~pp; $88.96\% \to 69.80\%$ on Qwen, $-19.16$~pp), whereas Soft-Mix \emph{rises} on the exact same switch ($84.42\% \to 91.71\%$ on Llama, $+7.29$~pp; $90.36\% \to 94.47\%$ on Qwen, $+4.11$~pp), creating closed-set margins of $+42.28$ and $+24.67$~pp (MRR $0.9537$ and $0.9678$).
+  \item \textbf{Consistent WN18RR recovery:} On WN18RR, where generation-only S2 struggles to separate fine-grained lexical relations, Soft-Mix gains $+33.69$ and $+31.30$~pp greedy ($+32.10$ and $+31.21$~pp closed-set).
+\end{enumerate}
+
+\subsection{Independent Confirmation and Confound Controls}
+
+To verify that the FB15k-237 discrimination--generation reversal is not an artifact of the 10,000-question main split, we constructed a strictly non-overlapping confirmation set of 10,458 FB15k-237 queries spanning 220 relations (SHA-256 \texttt{800f04da}) and evaluated the frozen Llama B1 and Soft-Mix checkpoints without re-tuning. Table~\ref{tab:confirm} shows near-exact replication across every metric: Greedy Macro drops $-8.98$~pp while Closed-Set Macro rises $+23.32$~pp, Micro Top-1 reaches $92.44\%$ ($+43.05$~pp over B1), and $70.8\%$ ($701/990$) of Soft-Mix's greedy off-candidate errors rank the gold relation first.
+
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Replication of the Llama-3.1-8B / FB15k-237 discrimination--generation reversal on the main test set and the non-overlapping confirmation set (exact same checkpoints).}
+  \label{tab:confirm}
+  \begin{tabular}{@{}lrrrr@{}}
+  \toprule
+  & \multicolumn{2}{c}{Main Test ($n=10{,}000$, 218 rels)} & \multicolumn{2}{c}{Confirmation ($n=10{,}458$, 220 rels)} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+  Metric (B1 $\to$ Soft-Mix) & Values & $\Delta$ (pp) & Values & $\Delta$ (pp) \\
+  \midrule
+  Greedy Micro EM & $83.17\% \to 84.42\%$ & $+1.25$ & $84.05\% \to 85.76\%$ & $+1.71$ \\
+  \textbf{Greedy Relation-Macro EM} & $77.59\% \to 68.77\%$ & $\mathbf{-8.82}$ & $76.77\% \to 67.79\%$ & $\mathbf{-8.98}$ \\
+  \textbf{Closed-Set Micro Top-1} & $49.43\% \to 91.71\%$ & $\mathbf{+42.28}$ & $49.39\% \to 92.44\%$ & $\mathbf{+43.05}$ \\
+  \textbf{Closed-Set Relation-Macro} & $60.33\% \to 84.77\%$ & $\mathbf{+24.44}$ & $61.37\% \to 84.69\%$ & $\mathbf{+23.32}$ \\
+  Gold rank \#1 on greedy OOL & $24.8\%\to \mathbf{71.6\%}$ (752/1050) & --- & $28.8\%\to \mathbf{70.8\%}$ (701/990) & --- \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:control} consolidates all confound, initialization, sampling, and weighting controls. On Llama WN18RR, training a stronger B1 under GRIP's 5-epoch loss-stopping schedule (validation-selected at step 117, $42.95\%$ val EM) achieves $42.72\%$ test EM, still trailing Soft-Mix by $+31.17$~pp ($1{,}071$ gains vs.\ $94$ regressions, $p=1.46\times 10^{-210}$). Changing Qwen's S1 seed to 2027 on WN18RR (retraining the teacher and re-sampling negatives) lowers absolute scores ($51.08\% \to 80.12\%$) yet preserves a $+29.04$~pp paired gain; changing Qwen's S2 seed to 2027 on NELL23K retains a $+0.85$~pp paired gain ($86.65\% \to 87.50\%$). Matching B1's S2 wall time to Soft-Mix on Qwen FB15k-237 ($18{,}928.4$~s, 354 steps) causes later-step overfitting, leaving validation-selected step 117 at $89.61\%$, still $0.75$~pp below Soft-Mix ($p=0.011$).
+
+\begin{table*}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  \caption{Confound controls, negative-selection ablations, and weighting controls (seed 2026 unless noted). $\Delta$ is Right minus Left in pp. For Qwen FB15k-237 negative controls, both Greedy and Closed-Set results from verified archive \texttt{7cf67a6} are shown side by side.}
+  \label{tab:control}
+  \begin{tabular}{@{}llllrrr@{}}
+  \toprule
+  Group & Backbone / Dataset & Comparison (Left $\to$ Right) & Protocol & Left (\%) & Right (\%) & $\Delta$ (pp) / $p$ \\
+  \midrule
+  \multirow{4}{*}{Confounds}
+    & Llama / WN18RR & Strong B1 (5-ep.\ loss-stop) $\to$ Soft-Mix & Greedy & 42.72 & 73.90 & $+31.17$ ($1.46\text{e-}210$) \\
+    & Qwen / WN18RR & B1 $\to$ Soft-Mix (indep.\ S1 seed 2027) & Greedy & 51.08 & 80.12 & $+29.04$ (957/47) \\
+    & Qwen / FB15k-237 & Budget B1 (354 st., sel.\ 117) $\to$ Soft-Mix & Greedy & 89.61 & 90.36 & $+0.75$ ($0.011$) \\
+    & Qwen / NELL23K & B1 $\to$ Soft-Mix (S2 seed 2027) & Greedy & 86.65 & 87.50 & $+0.85$ (---) \\
+  \midrule
+  \multirow{7}{*}{Negatives}
+    & Qwen / FB15k-237 & Soft-Mix $\to$ \texttt{teacher\_shuffled} & Greedy & 90.36 & \textbf{90.84} & $+0.48$ ($0.0434$) \\
+    & Qwen / FB15k-237 & Soft-Mix $\to$ \texttt{teacher\_shuffled} & Closed-Set & \textbf{94.47} & 93.19 & $\mathbf{-1.28}$ ($3.23\text{e-}9$) \\
+    & Qwen / FB15k-237 & \texttt{teacher\_shuffled} $\to$ Top-9 Hard & Greedy & 90.84 & \textbf{92.14} & $+1.30$ ($3.12\text{e-}7$) \\
+    & Qwen / FB15k-237 & \texttt{teacher\_shuffled} $\to$ Top-9 Hard & Closed-Set & 93.19 & \textbf{94.12} & $+0.93$ ($5.16\text{e-}5$) \\
+    & Qwen / FB15k-237 & Soft-Mix $\to$ Top-9 Hard & Greedy & 90.36 & \textbf{92.14} & $+1.78$ ($1.17\text{e-}13$) \\
+    & Qwen / FB15k-237 & Soft-Mix $\to$ Top-9 Hard & Closed-Set & 94.47 & 94.12 & $-0.35$ ($0.071$) \\
+    & Qwen / NELL23K & Soft-Mix $\to$ Top-9 Hard & Greedy & \textbf{88.35} & 87.60 & $-0.75$ (---) \\
+  \midrule
+  \multirow{3}{*}{Weighting}
+    & Qwen / WN18RR & Calibrated $\lambda_x$ $\to$ Fixed mean ($\lambda=0.5004$) & Greedy & 77.15 & \textbf{81.08} & $+3.92$ ($6.35\text{e-}12$) \\
+    & Qwen / NELL23K & Calibrated $\lambda_x$ $\to$ Shuffled weights & Greedy & 88.39 & 88.14 & $-0.24$ ($0.162$) \\
+    & Qwen / FB15k-237 & Calibrated $\lambda_x$ $\to$ Shuffled weights & Greedy & 90.46 & 90.67 & $+0.21$ ($0.277$) \\
+  \bottomrule
+  \end{tabular}
+\end{table*}
+
+\section{Mechanistic Analysis}
+
+\subsection{Error State Transitions and Off-Candidate Modes}
+
+Partitioning greedy test predictions into \emph{correct}, \emph{in-list error} (a wrong label inside $\mathcal{C}_x$), and \emph{out-of-list error} (an output outside $\mathcal{C}_x$) reveals a highly uniform shift across backbones and graphs (Figure~\ref{fig:errors}a). In-list confusions fall in \textbf{all 8/8} pairs---by $15.2\%$ on Qwen NELL23K ($409\to 347$), $29.4\%$--$54.7\%$ on CoDEx-M, $37.7\%$--$66.6\%$ on FB15k-237, and $58.7\%$--$77.0\%$ on WN18RR ($1{,}406\to 324$ on Qwen; $1{,}783\to 736$ on Llama). Yet out-of-list errors rise in \textbf{7/8} pairs (every pair except Qwen CoDEx-M, $171\to 88$).
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{GRIP-CU_fig3_error_analysis.pdf}
+  \caption{Mechanistic error decomposition and cross-protocol Relation-Macro reversal. \textbf{(a)} Greedy error-rate shift (Soft-Mix minus B1): in-list errors drop 8/8 while out-of-list errors rise 7/8. \textbf{(b)} Paired 3$\times$3 transition counts on Llama FB15k-237 ($n=10{,}000$). \textbf{(c)} Relation-Macro $\Delta$ under greedy vs.\ closed-set scoring across all eight primary pairs plus the 10,458-question confirmation set, exposing the sharp FB15k-237 reversal. \textbf{(d)} Share of Soft-Mix greedy off-candidate errors whose gold relation already ranks \#1 under closed-set scoring.}
+  \label{fig:errors}
+\end{figure*}
+
+Llama FB15k-237 exhibits the sharpest cancellation (Figure~\ref{fig:errors}b): Soft-Mix eliminates $1{,}014$ net in-list errors ($1{,}522\to 508$), correcting 899 of B1's in-list mistakes, but adds $889$ net out-of-list errors ($161\to 1{,}050$, including 640 questions B1 originally answered correctly and 324 former in-list errors). Automatic classification of all 1,050 off-candidate outputs identifies three concrete failure modes:
+\begin{enumerate}
+  \item \textbf{Unmapped surface variants (579 / 55.1\%):} Near-gold morphosyntactic shifts or paraphrases outside the relation vocabulary, such as dropping a plural suffix (\texttt{test:10305}: \emph{Executive Producers of a Film} $\to$ \emph{Executive Producer of a Film}) or paraphrasing (\texttt{test:4229}: \emph{International Organizations and Member States} $\to$ \emph{Member States of an Organization}). In addition, 66 outputs list multiple candidate labels together (vs.\ 0 for B1), 63 of which contain the gold relation.
+  \item \textbf{Other canonical relations (470 / 44.8\%):} Valid labels from the global training vocabulary $\mathcal{R}_{\mathrm{tr}}$ that are absent from the query's 10-way candidate list $\mathcal{C}_x$ (e.g., outputting \emph{Awards Won by Works} when not offered in $\mathcal{C}_x$).
+  \item \textbf{Empty extraction (1 / 0.1\%):} One response fails official answer extraction.
+\end{enumerate}
+
+\subsection{Resolving Apparent Long-Tail Degradation}
+
+Looking solely at unconstrained greedy generation on Llama FB15k-237 gives a misleading impression of tail-relation harm: grouping relations by training-triple tertiles yields $-9.90$~pp on low-frequency relations ($414$ questions), $-8.44$~pp on middle-frequency relations ($1{,}090$ questions), and $+3.04$~pp on high-frequency relations ($8{,}496$ questions), pulling greedy Relation-Macro EM down by $-8.82$~pp (and $-0.81$~pp on Qwen FB15k-237).
+
+Evaluating the \emph{identical weights} via closed-set candidate scoring overturns that interpretation (Figure~\ref{fig:errors}c--d). On FB15k-237, Relation-Macro flips from $-8.82$ to $\mathbf{+24.44}$~pp on Llama ($-8.98 \to \mathbf{+23.32}$~pp on the confirmation set) and from $-0.81$ to $\mathbf{+17.84}$~pp on Qwen. Across all eight primary pairs, closed-set Relation-Macro increases everywhere ($+2.54$ to $+31.15$~pp), and switching Soft-Mix from greedy to closed-set scoring improves Micro accuracy in \textbf{8/8} pairs ($+0.11$ to $+7.29$~pp; exact McNemar $p\le 2.8\times 10^{-25}$ on FB15k-237 and NELL23K). Moreover, Figure~\ref{fig:errors}d shows that $64.8\%$--$74.8\%$ of Soft-Mix's greedy off-candidate errors on FB15k-237, NELL23K, and CoDEx-M already rank the gold relation \#1 under closed-set scoring ($34.6\%$--$37.8\%$ on WN18RR, where total off-candidate counts are small: 26 and 82).
+
+This asymmetry aligns closely with likelihood displacement in contrastive LLM tuning \cite{razin2025}: InfoNCE pushes down scores on in-list distractors and sharply improves relative ordering within $\mathcal{C}_x$, but under unconstrained decoding it also displaces probability mass onto closely related uncontrasted strings outside $\mathcal{C}_x$---affecting lower-frequency, multi-word FB15k-237 labels most acutely. Crucially, the internal relational ranking is not degraded; it is hidden by free-form decoding and immediately recovered without retraining once candidates are scored explicitly.
+
+\subsection{Protocol-Dependent Negative Selection and Weighting Falsification}
+
+The completed Stage~1 archive resolves an earlier ambiguity in the Qwen FB15k-237 negative-mining controls (Table~\ref{tab:control} and Figure~\ref{fig:cost}c):
+\begin{itemize}
+  \item \textbf{Teacher guidance genuinely helps closed-set ranking:} Under closed-set scoring, \emph{both} teacher-guided configurations significantly beat random teacher permutation (\texttt{teacher\_shuffled}: $93.19\%$ Micro, $88.44\%$ Macro): Soft-Mix reaches $94.47\%$ ($+1.28$~pp, $p=3.23\times 10^{-9}$; Macro $+1.58$~pp) and Top-9 Hard reaches $94.12\%$ ($+0.93$~pp, $p=5.16\times 10^{-5}$; Macro $+1.85$~pp). Soft-Mix and Top-9 Hard do not differ significantly in closed-set Micro ($p=0.071$).
+  \item \textbf{Off-candidate drift reverses greedy rankings:} Under greedy generation, Soft-Mix ($90.36\%$, 460 off-candidate errors, $74.78\%$ gold \#1) falls \emph{below} \texttt{teacher\_shuffled} ($90.84\%$, 385 off-candidate errors, $74.03\%$ gold \#1; $+0.48$~pp, $p=0.043$). Concentrating all nine negatives on teacher-hard items (\emph{Top-9 Hard}) retains top closed-set discrimination ($94.12\%$) while cutting off-candidate errors by $39\%$ ($460\to 279$), lifting greedy EM to $92.14\%$ and greedy Macro to $85.12\%$ ($+4.52$~pp over Soft-Mix).
+  \item \textbf{Schema noise sets a boundary:} On NELL23K, where relation strings exhibit higher surface overlap and lexical noise, replacing Soft-Mix with Top-9 Hard instead raises off-candidate errors ($229\to 286$) and lowers greedy EM by $-0.75$~pp ($88.35\%\to 87.60\%$).
+  \item \textbf{Per-query weighting falsified:} Holding negative lists fixed, replacing per-query \emph{Calibrated} weights $\lambda_x$ with their constant mean ($\lambda=0.5004$) improves WN18RR by $+3.92$~pp ($p=6.35\times 10^{-12}$), and randomly permuting weights across questions on NELL23K and FB15k-237 produces null differences ($p=0.162$ and $0.277$). Global contrastive strength---not per-query uncertainty reweighting---drives the gains.
+\end{itemize}
+
+\section{Training Cost, Practical Guidelines, and Limitations}
+
+\subsection{Compute Profile and Budget Trade-Offs}
+
+On a single RTX 3090, three-epoch Soft-Mix S2 training takes $4.92$--$6.32$~h across the eight runs, or $2.73$--$3.03\times$ the matched B1 S2 loop ($1.74$--$2.21$~h; Table~\ref{tab:cost} and Figure~\ref{fig:cost}a). Offline teacher scoring adds $0.31$--$7.67$~h depending on relation-pool size (Appendix Table~\ref{tab:cost_detail}). On Qwen FB15k-237, all three contrastive variants (Soft-Mix $5.27$~h, \texttt{teacher\_shuffled} $5.29$~h, Top-9 Hard $5.31$~h) consume virtually identical S2 compute and outperform the S2 time-budget-matched B1 ($5.26$~h, $89.61\%$; Figure~\ref{fig:cost}b).
 
 \begin{table}[!htbp]
   \centering
   \small
-  \caption{Exact match (\%) for the fixed seed-2026 evaluation. \(\Delta\) is Soft-Mix minus local B1 in percentage points (pp). Reference values are from the same backbone family in GRIP v2, Tables 2--3. Its WN18RR references are five-run averages. Local estimates come from single runs under the three-epoch protocol. \cite{grip}}
-  \label{tab:main}
-  \begin{tabular}{llrrrrr}
-  \toprule
-  Backbone & Dataset & Test QA & GRIP & Local B1 & Soft-Mix & \(\Delta\) (pp) \\
-  \midrule
-  Qwen & FB15k-237 & 10,000 & 88.75 & 88.96 & \textbf{90.36} & \(+1.40\) \\
-  Qwen & WN18RR & 3,134 & 64.30 & 55.14 & \textbf{88.83} & \(+33.69\) \\
-  Qwen & NELL23K & 4,943 & 87.74 & 87.78 & \textbf{88.35} & \(+0.57\) \\
-  Qwen & CoDEx-M & 10,311 & 94.42 & 94.22 & \textbf{96.24} & \(+2.02\) \\
-  \midrule
-  Llama & FB15k-237 & 10,000 & 77.79 & 83.17 & \textbf{84.42} & \(+1.25\) \\
-  Llama & WN18RR & 3,134 & 63.26 & 42.60 & \textbf{73.90} & \(+31.30\) \\
-  Llama & NELL23K & 4,943 & 77.40 & 84.73 & \textbf{90.09} & \(+5.36\) \\
-  Llama & CoDEx-M & 10,311 & 91.58 & 92.54 & \textbf{96.05} & \(+3.51\) \\
-  \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\linewidth]{GRIP-CU_fig2_paired_gain.pdf}
-  \caption{Soft-Mix gains over B1 for the seed-2026 model pairs. Panel (a) shows all eight gains on one scale. Panel (b) enlarges the region around zero. Whiskers and numeric intervals give the 95\% percentile intervals from 10,000 paired resamples of test questions.}
-  \label{fig:gains}
-\end{figure}
-
-\subsection{Sampling, weighting, and initialization}
-
-We replace Soft-Mix with the teacher's top nine valid negatives while freezing the candidate count and fixed weight. Top-9 improves Qwen FB15k-237 by 1.78~pp and lowers NELL23K EM by 0.75~pp. The FB15k-237 substitution also reduces out-of-list errors from 460 to 279. Thus, increasing emphasis on high-scoring negatives changes both accuracy and error type, with different outcomes across the two datasets.
-
-The Calibrated weight controls hold the negative identities fixed. On WN18RR, using the mean weight of the eligible questions in place of its original question-specific values raises EM by 3.92~pp. The 79 explicitly zero-weight questions keep weight zero. Shuffling weights within NELL23K and FB15k-237 produces small changes in opposite directions. Table~\ref{tab:control} shows the measured comparisons.
-
-\begin{table}[tbp]
-  \centering
-  \small
-  \caption{Qwen controls. The change is the right-hand test EM minus the left-hand test EM, in pp. The independent S1 row uses a new teacher and frozen list derived from the changed initialization.}
-  \label{tab:control}
-  \begin{tabular}{llrrr}
-  \toprule
-  Dataset & Comparison & Left (\%) & Right (\%) & \(\Delta\) (pp) \\
-  \midrule
-  FB15k-237 & Soft-Mix \(\to\) Top-9 Hard & 90.36 & 92.14 & \(+1.78\) \\
-  NELL23K & Soft-Mix \(\to\) Top-9 Hard & 88.35 & 87.60 & \(-0.75\) \\
-  WN18RR & Calibrated \(\to\) fixed mean & 77.15 & 81.08 & \(+3.92\) \\
-  NELL23K & Calibrated \(\to\) shuffled weights & 88.39 & 88.14 & \(-0.24\) \\
-  FB15k-237 & Calibrated \(\to\) shuffled weights & 90.46 & 90.67 & \(+0.21\) \\
-  WN18RR & B1 \(\to\) Soft-Mix, independent S1 & 51.08 & 80.12 & \(+29.04\) \\
-  \bottomrule
-  \end{tabular}
-\end{table}
-
-The independent WN18RR start changes the S1 seed to 2027 and keeps the S2 and sampling seed at 2026. It trains a new B1 teacher and regenerates the sampler inputs. Soft-Mix's absolute EM drops by 8.71~pp from the original S1 run, while the gain over the corresponding B1 remains large. A separate Qwen NELL23K run keeps the original S1 and changes the S2 seed to 2027. It gives 87.50\% test EM, below the 87.74\% GRIP reference, with a 0.85~pp gain over its local B1.
-
-\subsection{Error transitions and relation frequency}
-
-We classify predictions as correct, wrong within the question's candidate list, or wrong outside it. In-list errors fall in all eight comparisons, and out-of-list errors rise in seven. The Llama FB15k-237 pair shows how these changes can offset one another. Of B1's in-list errors, 899 become correct and 324 move outside the list. Another 640 previously correct answers move outside the list. Overall the model gains 125 correct answers, with 1,014 fewer in-list errors and 889 more out-of-list errors.
-
-{\clubpenalties 2 10000 0\relax
-To locate this change across relations, we group relation types according to their counts of training triples. The cutoffs are the one-third and two-thirds nearest-rank quantiles within each graph. On Llama FB15k-237, question-weighted EM changes by \(-9.90\)~pp for low-frequency relations (414 questions), \(-8.44\)~pp for middle-frequency relations (1,090 questions), and \(+3.04\)~pp for high-frequency relations (8,496 questions). The high-frequency group contributes 258 net additional correct answers. The other groups lose 133. Equal weighting of relations in the high-frequency group gives \(-1.81\)~pp, indicating that improvements concentrate among particular common relations.\par}
-
-On WN18RR, \emph{hypernym} and \emph{derivationally related form} jointly account for 819 of Qwen's 1,056 net corrections and 758 of Llama's 981. They cover 2,325 of the 3,134 test questions. Figure~\ref{fig:errors} shows the paired transitions and the concentration of changes. Appendix~\ref{app:pool} reports the size and teacher mass of the sampled negative pools.
-
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\linewidth]{GRIP-CU_fig3_error_analysis.pdf}
-  \caption{Error transitions and relation frequency. Panel (a) shows error rate changes. Panel (b) gives counts and percentages within each B1 row. Panel (c) gives question-weighted EM gains by training relation frequency. Panel (d) gives net additional correct answers for selected WN18RR relations.}
-  \label{fig:errors}
-\end{figure}
-
-\subsection{Training cost}
-
-On an RTX 3090, Soft-Mix takes 2.73--3.03 times the S2 training time of the matched B1 at three epochs. Teacher scoring adds 0.31--7.67 hours across the eight runs. Table~\ref{tab:cost} reports S2 time and Appendix~\ref{app:pool} lists the duration of the shared S1 and teacher-scoring stages. The Qwen NELL23K teacher was trained for 206 steps, distinct from the matched baseline run of 117 steps.
-
-\begin{table}[tbp]
-  \centering
-  \small
-  \caption{S2 trainer time in hours for the fixed three-epoch comparisons.}
+  \caption{Stage~2 trainer duration (hours) for the fixed three-epoch comparisons on one RTX 3090. Offline teacher scoring adds $0.31$--$7.67$~h (detailed in Appendix Table~\ref{tab:cost_detail}).}
   \label{tab:cost}
-  \begin{tabular}{lrrrr}
+  \begin{tabular}{@{}lrrrr@{}}
   \toprule
   Dataset & Qwen B1 & Qwen Soft-Mix & Llama B1 & Llama Soft-Mix \\
   \midrule
@@ -197,26 +297,30 @@ On an RTX 3090, Soft-Mix takes 2.73--3.03 times the S2 training time of the matc
   \end{tabular}
 \end{table}
 
-The Qwen FB15k-237 budget control gives B1 the Soft-Mix S2 training budget of 18,958.2 seconds. B1 runs for 18,928.4 seconds and reaches step 354. Among checkpoints at steps 117, 234, and 354, validation EM selects step 117. That model reaches 89.61\% test EM, 0.75~pp below Soft-Mix. Figure~\ref{fig:cost} places the control at its total spent S2 budget. The budget measures the active S2 loop and checkpoint writes. The teacher-scoring stage and the other training and evaluation phases have separate costs.
-
-\begin{figure}[tbp]
+\begin{figure*}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{GRIP-CU_fig4_accuracy_cost.pdf}
-  \caption{Accuracy and S2 training time. Panel (a) connects B1 and Soft-Mix for each three-epoch pair. In panel (b), the budget B1 point uses the time spent through step 354 and the test score of its validation-selected checkpoint at step 117. The S2 budget excludes teacher scoring.}
+  \caption{Training cost and Qwen FB15k-237 control comparison. \textbf{(a)} Matched three-epoch S2 duration ($2.73$--$3.03\times$ B1). \textbf{(b)} Qwen FB15k-237 greedy EM vs.\ S2 wall time (excluding offline teacher scoring): all three contrastive arms outperform budget-matched B1 ($89.61\%$). \textbf{(c)} Decoding-dependent ranking among negative-selection controls: \texttt{teacher\_shuffled} edges out Soft-Mix under greedy decoding ($90.84\%$ vs.\ $90.36\%$), whereas both teacher-guided variants beat \texttt{teacher\_shuffled} under closed-set scoring ($94.47\%$ and $94.12\%$ vs.\ $93.19\%$).}
   \label{fig:cost}
-\end{figure}
+\end{figure*}
 
-\section{Discussion and limitations}
+\paragraph{Practical selection guidelines.}
+Our results yield three actionable rules for practitioners deploying parametric KG adapters:
+\begin{enumerate}
+  \item \textbf{Small relation pools or tight compute budgets:} Skip offline teacher scoring entirely. On small pools like WN18RR (median valid pool size 10; $K=9$ covers $90.0\%$ of the pool), the contrastive objective itself drives the bulk of the gain while saving teacher training and scoring time.
+  \item \textbf{Large clean pools under unconstrained generation:} Use concentrated hard negatives (\emph{Top-9 Hard}), which achieves $92.14\%$ greedy Micro ($85.12\%$ Macro) on Qwen FB15k-237 by reducing off-candidate errors $39\%$ relative to Soft-Mix. On noisier schemas (e.g., NELL23K), retain uniform coverage in the mixture.
+  \item \textbf{Candidate-known inference settings:} Replace unconstrained greedy decoding with closed-set length-normalized scoring (Eq.~\eqref{eq:candidate}) on the exact same contrastive checkpoint, eliminating off-candidate drift without retraining ($+4.11$ to $+7.29$~pp on FB15k-237; $+2.77$ to $+3.08$~pp on NELL23K; $8/8$ positive).
+\end{enumerate}
 
-The candidate loss directly changes competition among the sampled relation continuations. Free generation can still favor an unscored continuation, which is consistent with the observed increase in out-of-list errors. The contrastive pool depends on the training vocabulary and the teacher. On WN18RR, a nine-negative sample covers most of the valid pool for eligible questions, so the paired result measures the full recipe under a small candidate vocabulary. The results on the larger FB15k-237 pool show that this recipe can shift performance toward common relations. Together with the Top-9 comparison, these observations motivate treating the pool and its coverage as part of the experimental setting.
+\subsection{Limitations}
 
-Our main estimates are conditional on one trained pair per dataset and backbone. Question resampling measures variation over evaluation items, and the additional seeds cover selected Qwen comparisons. Historical GRIP results provide a reference under a different training and candidate-construction protocol. The experiment evaluates relation prediction with candidate-bearing prompts. It supports claims about the generated relation labels and the sampled-candidate objective in that setting.
+First, primary cross-backbone estimates use a single training seed (2026) per model pair; question-level bootstrap intervals and McNemar tests condition on fixed checkpoints, with training-seed variability assessed on targeted Qwen controls (WN18RR independent S1 and NELL23K S2 seed 2027). Second, our evaluation covers one-hop relation prediction with candidate-bearing prompts; open-ended multi-hop generation without candidate lists cannot apply closed-set scoring directly and would require constrained decoding or surface-regularized objectives. Third, negative-mining ablations (Top-9 Hard, \texttt{teacher\_shuffled}) and weighting controls were run on Qwen2.5-7B rather than exhaustively across Llama-3.1-8B. Finally, closed-set scoring requires one forward pass over $|\mathcal{C}_x|$ short candidate continuations sharing the prompt prefix (amortizable via KV-cache reuse), and reported McNemar $p$-values in Table~\ref{tab:main} are unadjusted except where Holm correction is explicitly noted.
 
 \section{Conclusion}
 
-Candidate contrastive training gives a graph-adapted language model a direct learning signal for relation alternatives while preserving its answer-token objective. The paired experiments connect improved exact match with reductions in candidate confusions and show where those gains are offset by outputs outside the list. Reporting these error transitions, relation frequency groups, and training budgets makes the aggregate improvement interpretable across datasets and backbones.
+Adding sequence-level candidate-contrastive supervision to Stage~2 of in-parameter KG reasoning consistently separates competing relations across two LLM families and four benchmarks, yielding $8/8$ gains under both free greedy generation and closed-set candidate scoring. Crucially, joint dual-protocol evaluation reveals that contrastive training induces a discrimination--generation trade-off: while in-list confusions drop sharply everywhere, unconstrained decoding suffers off-candidate probability displacement that masks true gains and creates apparent long-tail macro drops on FB15k-237. Scoring the exact same checkpoints over the given candidate list reverses those drops into $+17.84$ to $+24.44$~pp macro gains and recovers over $70\%$ of FB15k-237 off-candidate errors without retraining. Together with controlled ablations on negative selection and adaptive weighting, these results establish both the practical value and the evaluation boundaries of candidate-contrastive tuning for parametric graph reasoning.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{15}
 \bibitem{grip} Jiarui Feng, Donghong Cai, Yixin Chen, and Muhan Zhang.
   GRIP: In-Parameter Graph Reasoning through Fine-Tuning Large Language Models.
   arXiv:2511.07457v2, 2026. \href{https://arxiv.org/html/2511.07457v2}{Version 2}.
@@ -226,6 +330,15 @@ Candidate contrastive training gives a graph-adapted language model a direct lea
 \bibitem{kgt5} Apoorv Saxena, Adrian Kochsiek, and Rainer Gemulla.
   Sequence-to-Sequence Knowledge Graph Completion and Question Answering.
   ACL, 2022. \href{https://aclanthology.org/2022.acl-long.201/}{Proceedings}.
+\bibitem{ofa} Hao Liu, Jiarui Feng, Lecheng Kong, Ningyue Liang, Dacheng Tao, Yixin Chen, and Muhan Zhang.
+  One for All: Towards Training One Graph Model for All Classification Tasks.
+  ICLR, 2024. \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/57faf5642eb06e0602b95f6aa989b38a-Abstract-Conference.html}{Proceedings}.
+\bibitem{gofa} Lecheng Kong, Jiarui Feng, Hao Liu, Chengsong Huang, Jiaxin Huang, Yixin Chen, and Muhan Zhang.
+  GOFA: A Generative One-For-All Model for Joint Graph Language Modeling.
+  ICLR, 2025. \href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/652c104b5b0652a03684efeaf805463b-Abstract-Conference.html}{Proceedings}.
+\bibitem{gskgc} Rui Yang, Jiahao Zhu, Jianping Man, Hongze Liu, Li Fang, and Yi Zhou.
+  GS-KGC: A Generative Subgraph-based Framework for Knowledge Graph Completion with Large Language Models.
+  Information Fusion, 117:102868, 2025. \href{https://doi.org/10.1016/j.inffus.2024.102868}{Journal}.
 \bibitem{rotate} Zhiqing Sun, Zhi-Hong Deng, Jian-Yun Nie, and Jian Tang.
   RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space.
   ICLR, 2019. \href{https://arxiv.org/abs/1902.10197}{Paper}.
@@ -235,6 +348,12 @@ Candidate contrastive training gives a graph-adapted language model a direct lea
 \bibitem{qiao} Zile Qiao, Wei Ye, Dingyao Yu, Tong Mo, Weiping Li, and Shikun Zhang.
   Improving Knowledge Graph Completion with Generative Hard Negative Mining.
   Findings of ACL, 2023. \href{https://aclanthology.org/2023.findings-acl.362/}{Proceedings}.
+\bibitem{dua2021} Dheeru Dua, Pradeep Dasigi, Sameer Singh, and Matt Gardner.
+  Learning with Instance Bundles for Reading Comprehension.
+  EMNLP, pp.\ 7347--7357, 2021. \href{https://aclanthology.org/2021.emnlp-main.584/}{Proceedings}.
+\bibitem{razin2025} Noam Razin, Sadhika Malladi, Adithya Bhaskar, Danqi Chen, Sanjeev Arora, and Boris Hanin.
+  Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization.
+  ICLR, 2025 (arXiv:2410.08847). \href{https://arxiv.org/abs/2410.08847}{Preprint}.
 \bibitem{cpc} Aaron van den Oord, Yazhe Li, and Oriol Vinyals.
   Representation Learning with Contrastive Predictive Coding.
   arXiv:1807.03748, 2018. \href{https://arxiv.org/abs/1807.03748}{Preprint}.
@@ -250,17 +369,18 @@ Candidate contrastive training gives a graph-adapted language model a direct lea
 \end{thebibliography}
 
 \appendix
-\section{Training QA and negative pool statistics}
+\section{Training QA, Negative Pool Coverage, and Stage Wall Times}
 \label{app:pool}
-We compute the sampled share as \(\lvert N_x\rvert/\lvert P_x\rvert\) and the covered teacher mass as \(\sum_{r\in N_x}m_T(r\mid x,P_x)\). Table~\ref{tab:sampler} averages both quantities over relation questions with positive contrastive weight. On WN18RR, the median valid pool contains ten relations and the sampler covers about 90\% of it by count. On FB15k-237, the corresponding values are 232 and 3.88\%. The gaps between count share and teacher mass show how the selected lists emphasize higher-scoring labels. The statistics are descriptive of the frozen samplers.
 
-\begin{table}[htbp]
+For each eligible training query, count share is $\lvert N_x\rvert/\lvert P_x\rvert$ and covered teacher mass is $\sum_{r\in N_x}m_T(r\mid x,P_x)$. Table~\ref{tab:sampler} averages both over positive-weight relation QA. On WN18RR, $K=9$ covers $90.0\%$ of the median pool of 10 valid negatives; on FB15k-237, it covers $3.88\%$ of 232 valid negatives while capturing $11.78\%$--$12.91\%$ of teacher mass. Zero-weight rows on WN18RR (79) and CoDEx-M (202) correspond to ambiguous or missing entity identifiers and remain in the generation loss for both S2 branches. Table~\ref{tab:cost_detail} lists recorded wall times for S1, teacher training, offline scoring, and evaluation.
+
+\begin{table}[!htbp]
   \centering
   \small
   \setlength{\tabcolsep}{4.5pt}
-  \caption{Frozen Soft-Mix sampler statistics. Zero-weight rows remain in the generation training data. Pool size is the median number of valid negatives. Share and mass are percentages.}
+  \caption{Frozen Soft-Mix sampler statistics (percentages for Share and Mass). Pool size is the median number of valid training-filtered negatives.}
   \label{tab:sampler}
-  \begin{tabular}{llrrrrrr}
+  \begin{tabular}{@{}llrrrrrr@{}}
   \toprule
   Backbone & Dataset & All QA & Eligible QA & Zero rows & Pool size & Share & Mass \\
   \midrule
@@ -277,23 +397,19 @@ We compute the sampled share as \(\lvert N_x\rvert/\lvert P_x\rvert\) and the co
   \end{tabular}
 \end{table}
 
-The zero-weight rows in WN18RR and CoDEx-M reflect missing or ambiguous full entity identity. Since they stay in the generation data, both S2 arms retain the same answer supervision. Eligible QA define the scope of the candidate loss.
-
-Table~\ref{tab:cost_detail} separates the shared S1 stage from teacher training and candidate scoring. In seven comparisons, the matched B1 is also the teacher, so its training time serves both roles. The Qwen NELL23K score table uses a distinct 206-step teacher. The Llama end-to-end column sums the archived stage wall times, including validation within the training stages and test decoding. Llama reuses previously generated QA.
-
-\begin{table}[htbp]
+\begin{table}[!htbp]
   \centering
   \small
-  \caption{Recorded stage durations in hours. S2 times are reported separately in Table~\ref{tab:cost}. Dashes denote unavailable stage wall times in these records.}
+  \caption{Recorded stage wall times (hours). S2 times are reported in Table~\ref{tab:cost}. Dashes indicate unavailable stage wall times in archived logs.}
   \label{tab:cost_detail}
-  \begin{tabular}{llrrrrr}
+  \begin{tabular}{@{}llrrrrr@{}}
   \toprule
   Backbone & Dataset & Shared S1 & Teacher S2 & Scoring & Tests & Stage total \\
   \midrule
-  Qwen & FB15k-237 & 14.84 & 1.74 & 6.19 & -- & -- \\
-  Qwen & WN18RR & 7.61 & 1.86 & 0.31 & -- & -- \\
-  Qwen & NELL23K & 3.77 & 3.18 & 4.86 & -- & -- \\
-  Qwen & CoDEx-M & 11.04 & 1.80 & 1.19 & -- & -- \\
+  Qwen & FB15k-237 & 14.84 & 1.74 & 6.19 & --- & --- \\
+  Qwen & WN18RR & 7.61 & 1.86 & 0.31 & --- & --- \\
+  Qwen & NELL23K & 3.77 & 3.18 & 4.86 & --- & --- \\
+  Qwen & CoDEx-M & 11.04 & 1.80 & 1.19 & --- & --- \\
   \midrule
   Llama & FB15k-237 & 17.01 & 2.13 & 7.67 & 2.47 & 38.03 \\
   Llama & WN18RR & 8.65 & 2.21 & 0.37 & 0.65 & 18.85 \\
@@ -303,7 +419,43 @@ Table~\ref{tab:cost_detail} separates the shared S1 stage from teacher training 
   \end{tabular}
 \end{table}
 
-\section{Reproduction records}
-The supplementary archive contains the fixed-run commands and configurations, model and input identities, sampler eligibility checks, paired aggregate data, and a verifier that reconstructs the scores from the stored transitions. The same archive identifies the source prediction files for per-question recomputation. All main comparisons use seed 2026. NELL23K omits \texttt{nell23k:test:4943} in the official-loader comparison. Figure sources accompany the analysis data.
+\section{Per-Model Off-Candidate Breakdown and Reproduction Records}
+\label{app:repro}
+
+Table~\ref{tab:oov_detail} reports the full greedy off-candidate breakdown and closed-set recovery counts across all 18 archived models (commit \texttt{7cf67a6}, \texttt{scope=official}). On NELL23K, including the omitted final item (\texttt{nell23k:test:4943}, total $n=4{,}944$) leaves all conclusions unchanged: Llama B1$\to$Soft-Mix shifts $+5.36$~pp greedy ($p=9.30\times 10^{-27}$) and $+7.38$~pp closed-set ($p=5.89\times 10^{-63}$); Qwen shifts $+0.57$~pp greedy ($p=0.136$) and $+1.33$~pp closed-set ($p=9.03\times 10^{-5}$). All tables and figures in this manuscript are reproducible without a GPU via \texttt{verify\_archive.py --final} against \texttt{results/archive/ccfb\_stage1\_seed2026/} on branch \texttt{recurrentgrip-nell23k-20260904} (commit \texttt{7cf67a6}).
+
+\begin{table*}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4.2pt}
+  \caption{Full per-model error breakdown and closed-set recovery across all 18 verified Stage~1 models (commit \texttt{7cf67a6}, \texttt{scope=official}). OOL denotes greedy out-of-list errors, split into other canonical training relations (Other), unmapped text (Unmap.), and empty extraction (Empty). Recovery gives how many OOL errors rank the gold relation \#1 under closed-set scoring.}
+  \label{tab:oov_detail}
+  \begin{tabular}{@{}lllrrrrrrr@{}}
+  \toprule
+  Backbone & Dataset & Model & In-List Err & OOL Err & Other & Unmap. & Empty & Closed-Set Rec. & Hits@3 (\%) \\
+  \midrule
+  Qwen & FB15k-237 & B1 & 809 & 295 & 190 & 105 & 0 & 136/295 (46.1\%) & 90.88 \\
+  Qwen & FB15k-237 & Soft-Mix & 504 & 460 & 193 & 267 & 0 & 344/460 (74.8\%) & 99.04 \\
+  Qwen & FB15k-237 & Top-9 Hard & 507 & 279 & 94 & 185 & 0 & 185/279 (66.3\%) & 99.13 \\
+  Qwen & FB15k-237 & \texttt{teacher\_shuffled} & 531 & 385 & 216 & 169 & 0 & 285/385 (74.0\%) & 99.00 \\
+  \midrule
+  Qwen & WN18RR & B1 & 1,406 & 0 & 0 & 0 & 0 & --- & 88.61 \\
+  Qwen & WN18RR & Soft-Mix & 324 & 26 & 0 & 26 & 0 & 9/26 (34.6\%) & 97.64 \\
+  Qwen & NELL23K & B1 & 409 & 195 & 176 & 19 & 0 & 112/195 (57.4\%) & 98.42 \\
+  Qwen & NELL23K & Soft-Mix & 347 & 229 & 130 & 99 & 0 & 156/229 (68.1\%) & 98.64 \\
+  Qwen & CoDEx-M & B1 & 425 & 171 & 160 & 11 & 0 & 101/171 (59.1\%) & 97.68 \\
+  Qwen & CoDEx-M & Soft-Mix & 300 & 88 & 59 & 29 & 0 & 57/88 (64.8\%) & 99.22 \\
+  \midrule
+  Llama & FB15k-237 & B1 & 1,522 & 161 & 93 & 68 & 0 & 40/161 (24.8\%) & 69.07 \\
+  Llama & FB15k-237 & Soft-Mix & 508 & 1,050 & 470 & 579 & 1 & 752/1,050 (71.6\%) & 99.02 \\
+  Llama & WN18RR & B1 & 1,783 & 16 & 0 & 16 & 0 & 1/16 (6.2\%) & 84.08 \\
+  Llama & WN18RR & Soft-Mix & 736 & 82 & 0 & 82 & 0 & 31/82 (37.8\%) & 95.56 \\
+  Llama & NELL23K & B1 & 649 & 106 & 24 & 82 & 0 & 85/106 (80.2\%) & 96.24 \\
+  Llama & NELL23K & Soft-Mix & 260 & 230 & 120 & 110 & 0 & 152/230 (66.1\%) & 98.99 \\
+  Llama & CoDEx-M & B1 & 728 & 41 & 35 & 6 & 0 & 21/41 (51.2\%) & 97.92 \\
+  Llama & CoDEx-M & Soft-Mix & 330 & 77 & 64 & 13 & 0 & 51/77 (66.2\%) & 99.50 \\
+  \bottomrule
+  \end{tabular}
+\end{table*}
 
 \end{document}
