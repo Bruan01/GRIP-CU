@@ -73,12 +73,12 @@ RotatE 采用自对抗负采样加权\cite{rotate}，SimKGC 结合批内、预�
 
 \subsection{任务定义与两阶段整体框架}
 
-设训练知识图谱 $G_{\mathrm{tr}}\subseteq\mathcal{E}\times\mathcal{R}_{\mathrm{tr}}\times\mathcal{E}$ 由有向三元组 $(h,r,t)$ 组成。对查询 $(h,?,t)$，提示 $x$ 给出实体对及测试期候选关系集合 $\mathcal{C}_x$，目标是预测正确关系 $r^+\in\mathcal{C}_x$\cite{grip,kgbert}。第一阶段（S1）沿用 GRIP 的图文本与采样子图摘要语言建模，仅更新 MLP LoRA 适配器并保存检查点与优化器状态。第二阶段（S2）从该共享 S1 状态出发，在图衍生的训练问答集 $\mathcal{D}_{\mathrm{QA}}$ 上微调。纯生成基线（\textbf{B1}）对全部问答仅计算参考答案词元的交叉熵损失 $\mathcal{L}_{\mathrm{gen}}$；候选对比分支保持相同的 S1 起点、优化器、更新步数与全部生成监督，仅对能在训练图中唯一定位实体对并匹配正确关系的问答额外施加候选对比损失（图~\ref{fig:method}a）。
+设训练知识图谱 $G_{\mathrm{tr}}\subseteq\mathcal{E}\times\mathcal{R}_{\mathrm{tr}}\times\mathcal{E}$ 由有向三元组 $(h,r,t)$ 组成。对查询 $(h,?,t)$，提示 $x$ 给出实体对及测试期候选关系集合 $\mathcal{C}_x$，目标是预测正确关系 $r^+\in\mathcal{C}_x$\cite{grip,kgbert}。第一阶段（S1）沿用 GRIP 的图文本与采样子图摘要语言建模，仅更新 MLP LoRA 适配器并保存检查点与优化器状态。第二阶段（S2）从该共享 S1 状态出发，在图衍生的训练问答集 $\mathcal{D}_{\mathrm{QA}}$ 上微调。纯生成基线（\textbf{B1}）对全部问答仅计算参考答案词元的交叉熵损失 $\mathcal{L}_{\mathrm{gen}}$；候选对比分支保持相同的 S1 起点、优化器、更新步数与全部生成监督，仅对能在训练图中唯一定位实体对并匹配正确关系的问答额外施加候选对比损失（图~\ref{fig:method}）。
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{GRIP-CU_fig1_method.pdf}
-  \caption{方法框架与同一检查点的双协议评测。\textbf{(a)} 两条 S2 分支共享完全相同的 S1 权重与优化器状态；负例池 $P_x$ 仅按训练图 $G_{\mathrm{tr}}$ 排除已知正边，绝不访问验证集或测试集事实。\textbf{(b)} 以 Llama / FB15k-237 真实测试题（\texttt{test:10305}）为例，同一检查点在自由贪心生成下漏写复数词尾 \texttt{s} 落出候选集而判错，在闭集候选打分下则直接将正确关系排在第 1 位。}
+  \caption{方法框架与同一检查点的双协议评测。\textbf{第一阶段}将图结构与子图摘要内化至共享 MLP LoRA 适配器，两条第二阶段分支严格从同一权重与优化器起点出发；\textbf{第二阶段}仅依据训练图 $G_{\mathrm{tr}}$ 排除已知正边构造负例池 $P_x$（不访问验证集与测试集），联合优化生成交叉熵与长度归一化候选 InfoNCE，跨 8/8 组拉开候选关系得分边界；\textbf{推理评测}对同一检查点直接执行双协议对比，以 Llama / FB15k-237 真实测试题（\texttt{test:10305}）为例，自由贪心生成漏写复数词尾 \texttt{s} 落出候选集而判错，闭集候选打分则按式~\eqref{eq:candidate} 将正确关系排在第 1 位。}
   \label{fig:method}
 \end{figure}
 
@@ -133,7 +133,7 @@ RotatE 采用自对抗负采样加权\cite{rotate}，SimKGC 结合批内、预�
 主配置中 $\tau=1$，有效关系题固定 $\lambda_x=\lambda=1$，其余问答 $\lambda_x=0$（仅保留生成损失）。本文另通过独立对照检验逐题不确定性加权（Calibrated $\lambda_x$）相对固定均值与随机打乱权重的效果。
 
 \paragraph{同一检查点的两种推理评测协议。}
-测试时无需任何重新训练，直接对同一最终权重分别执行两套评测（图~\ref{fig:method}b）：
+测试时无需任何重新训练，直接对同一最终权重分别执行两套评测（图~\ref{fig:method} 右栏）：
 \begin{enumerate}
   \item \textbf{自由贪心生成（Greedy）}：在完整词表上贪心解码（上限 1,000 词元），按 GRIP 官方规则抽取并归一化文本计算 EM。
   \item \textbf{闭集候选打分（Closed-Set）}：对题面给定的候选集合 $\mathcal{C}_x$ 中每条关系按式~\eqref{eq:candidate} 计算平均词元对数概率（仅计关系词元，不含前缀与结束符），选取得分最高的 $\hat{r}=\arg\max_{r\in\mathcal{C}_x} s_\theta(x,r)$，极少数同分按题面顺序处理。
@@ -179,7 +179,7 @@ RotatE 采用自对抗负采样加权\cite{rotate}，SimKGC 结合批内、预�
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{GRIP-CU_fig2_paired_gain.pdf}
-  \caption{全部 8 组主配对在 \textbf{(a)} 自由贪心生成与 \textbf{(b)} 闭集候选打分下的 Micro 增益（Soft-Mix 减 B1，百分点）及 95\% 逐题配对 bootstrap 置信区间。切换至闭集打分后，8 组增益全部严格为正，FB15k-237 判别优势扩大至 $+24.67$ 与 $+42.28$ 个百分点。}
+  \caption{全部 8 组主配对的准确率跃迁与同检查点协议切换对比。\textbf{(a)} 自由贪心生成（珊瑚红）与闭集候选打分（翠绿色）下，从本地 B1（空心圆）到 Soft-Mix（实心点）的微平均准确率变化（直接标注提升百分点）。\textbf{(b)} 同一检查点从自由生成切换至闭集打分的微平均准确率差值及 95\% 配对 bootstrap 置信区间（10,000 次重采样）：Soft-Mix 在全部 8/8 组均严格为正（$+0.1$ 至 $+7.3$ 个百分点），而 B1 在 FB15k-237 上骤降 $-19.2$ 与 $-33.7$ 个百分点。}
   \label{fig:gains}
 \end{figure}
 
@@ -275,7 +275,7 @@ Llama FB15k-237 的抵消最为剧烈（图~\ref{fig:errors}b）：Soft-Mix 净�
 
 \subsection{负例选择随协议反转与逐题加权消融}
 
-结合刚完成的 Qwen FB15k-237 闭集对照（表~\ref{tab:control} 与图~\ref{fig:cost}c），负例选择与加权消融呈现出清晰的机制边界：
+结合刚完成的 Qwen FB15k-237 闭集对照（表~\ref{tab:control} 与图~\ref{fig:cost}b），负例选择与加权消融呈现出清晰的机制边界：
 \begin{itemize}
   \item \textbf{闭集排序下教师引导显著有效}：在闭集打分协议下，Soft-Mix（94.47\%，宏平均 90.02\%）与 Top-9 Hard（94.12\%，宏平均 90.29\%）均显著超越随机置换教师分数的 \texttt{teacher\_shuffled}（93.19\%，宏平均 88.44\%），差值分别为 $+1.28$ 个百分点（$p=3.23\times 10^{-9}$）与 $+0.93$ 个百分点（$p=5.16\times 10^{-5}$）；两者之间则无显著差异（$p=0.071$）。
   \item \textbf{候选外偏移导致自由生成排序反转}：在自由生成协议下，Soft-Mix 因产生了更多候选外错答（460 vs.\ 385，其中 74.8\% 与 74.0\% 在闭集排第 1），其自由生成 EM（90.36\%）反低于 \texttt{teacher\_shuffled}（90.84\%，$p=0.043$）。将全部 9 个负例集中于教师高分难例的 Top-9 Hard 则在维持顶级闭集排序（94.12\%）的同时，将候选外错答压降 39\%（460 $\to$ 279），从而将自由生成 EM 推高至 92.14\%（宏平均 85.12\%）。
@@ -309,7 +309,7 @@ Llama FB15k-237 的抵消最为剧烈（图~\ref{fig:errors}b）：Soft-Mix 净�
 \begin{figure*}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{GRIP-CU_fig4_accuracy_cost.pdf}
-  \caption{S2 训练耗时与 Qwen FB15k-237 负例对照。\textbf{(a)} 8 组配对三轮 S2 耗时对比（2.73--3.03$\times$ B1）。\textbf{(b)} Qwen FB15k-237 自由生成 EM 与 S2 耗时（不含离线教师打分）：三种对比变体均优于等时 B1（89.61\%）。\textbf{(c)} 负例选择排序随评测协议反转：自由生成下教师置换略高于 Soft-Mix（90.84\% vs.\ 90.36\%），闭集打分下两种教师引导策略均显著高于教师置换（94.47\% 与 94.12\% vs.\ 93.19\%）。}
+  \caption{算力开销拆解与 Qwen FB15k-237 等算力双协议反转。\textbf{(a)} 单卡 RTX 3090 上三轮 B1 S2 与 Soft-Mix S2（2.73--3.03$\times$）叠加一次性离线教师打分耗时（0.31--7.67 小时，对应表~\ref{tab:cost} 与附录表~\ref{tab:cost_detail}）。\textbf{(b)} 相同约 5.3 小时 S2 算力下的双协议斜率图：三种对比变体自由生成 EM 均高于等时 B1（89.61\%），而同一检查点切换至闭集打分后，Soft-Mix（90.36\% $\to$ 94.47\%，排第 1）与 \texttt{teacher\_shuffled}（90.84\% $\to$ 93.19\%，$p=3.23\times 10^{-9}$）的相对排序发生反转。}
   \label{fig:cost}
 \end{figure*}
 

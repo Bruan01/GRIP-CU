@@ -6,6 +6,12 @@
 \setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
 \setlength{\floatsep}{10pt plus 3pt minus 3pt}
 \setlength{\intextsep}{10pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.68}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
 \hypersetup{pdftitle={Memorizing Graphs Is Not Discriminating Relations: Candidate-Contrastive Tuning and the Discrimination-Generation Trade-Off in Parametric Graph Reasoning}}
 
 \title{Memorizing Graphs Is Not Discriminating Relations:\\Candidate-Contrastive Tuning and the Discrimination--Generation\\Trade-Off in Parametric Graph Reasoning}
@@ -55,12 +61,12 @@ Recent theoretical and empirical studies of preference and contrastive fine-tuni
 
 \subsection{Task Formulation and Two-Stage Framework}
 
-Let $G_{\mathrm{tr}}\subseteq \mathcal{E}\times \mathcal{R}_{\mathrm{tr}}\times \mathcal{E}$ denote the training knowledge graph of directed triples $(h,r,t)$. Given a query $(h,?,t)$ with textual prompt $x$ specifying the entity pair and an evaluation candidate list $\mathcal{C}_x$, the task is to predict the ground-truth relation $r^+\in\mathcal{C}_x$ \cite{grip,kgbert}. Stage~1 (S1) trains an MLP LoRA adapter on GRIP's graph-structure and subgraph-summary language modeling tasks and freezes the resulting checkpoint and optimizer state. Stage~2 (S2) fine-tunes from this shared S1 state on graph-derived QA pairs $\mathcal{D}_{\mathrm{QA}}$. The generation-only baseline (\textbf{B1}) optimizes answer-token cross-entropy $\mathcal{L}_{\mathrm{gen}}$ on all training QA. Our contrastive branch uses the identical S1 start, optimizer, step count, and generation supervision, and adds a candidate-contrastive loss on eligible relation QA whose entity pair and gold relation uniquely match $G_{\mathrm{tr}}$ (Figure~\ref{fig:method}a).
+Let $G_{\mathrm{tr}}\subseteq \mathcal{E}\times \mathcal{R}_{\mathrm{tr}}\times \mathcal{E}$ denote the training knowledge graph of directed triples $(h,r,t)$. Given a query $(h,?,t)$ with textual prompt $x$ specifying the entity pair and an evaluation candidate list $\mathcal{C}_x$, the task is to predict the ground-truth relation $r^+\in\mathcal{C}_x$ \cite{grip,kgbert}. Stage~1 (S1) trains an MLP LoRA adapter on GRIP's graph-structure and subgraph-summary language modeling tasks and freezes the resulting checkpoint and optimizer state. Stage~2 (S2) fine-tunes from this shared S1 state on graph-derived QA pairs $\mathcal{D}_{\mathrm{QA}}$. The generation-only baseline (\textbf{B1}) optimizes answer-token cross-entropy $\mathcal{L}_{\mathrm{gen}}$ on all training QA. Our contrastive branch uses the identical S1 start, optimizer, step count, and generation supervision, and adds a candidate-contrastive loss on eligible relation QA whose entity pair and gold relation uniquely match $G_{\mathrm{tr}}$ (Figure~\ref{fig:method}).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{GRIP-CU_fig1_method.pdf}
-  \caption{Framework overview and same-checkpoint dual-protocol evaluation. \textbf{(a)} Both S2 branches start from the identical S1 LoRA adapter and optimizer state; negative pools $P_x$ are filtered strictly on the training graph $G_{\mathrm{tr}}$ without accessing validation or test facts. \textbf{(b)} Evaluating the exact same trained checkpoint on Llama FB15k-237 (\texttt{test:10305}) illustrates the discrimination--generation trade-off: greedy generation drops one plural character (\emph{Producer} vs.\ \emph{Producers}) and falls outside the candidate list, whereas closed-set scoring by Eq.~\eqref{eq:candidate} ranks the gold relation first.}
+  \caption{Framework overview and same-checkpoint dual-protocol evaluation. \textbf{Stage~1} internalizes graph facts into a shared MLP LoRA adapter whose exact weights and optimizer state initialize both Stage~2 branches. \textbf{Stage~2} filters negative pools $P_x$ strictly on the training graph $G_{\mathrm{tr}}$ (without validation or test access) and jointly trains generation cross-entropy with length-normalized candidate InfoNCE, widening candidate score margins and reducing in-list errors across all 8/8 pairs. \textbf{Inference} evaluates the exact same checkpoint under both protocols: greedy generation exhibits off-candidate drift (illustrated by Llama FB15k-237 \texttt{test:10305}, dropping plural `\texttt{s}'), whereas closed-set scoring by Eq.~\eqref{eq:candidate} ranks the gold relation first.}
   \label{fig:method}
 \end{figure}
 
@@ -119,7 +125,7 @@ combined with the original answer-only autoregressive cross-entropy loss:
 with $\tau=1$ and uniform $\lambda_x=\lambda=1$ on eligible relation QA ($\lambda_x=0$ on ineligible QA, which still retain $\mathcal{L}_{\mathrm{gen}}$). We separately test per-query uncertainty weighting (\emph{Calibrated} $\lambda_x$) against its fixed mean and shuffled weights.
 
 \paragraph{Dual-protocol evaluation on identical weights.}
-At test time, we evaluate the \emph{exact same trained checkpoint} without retraining under two complementary protocols (Figure~\ref{fig:method}b):
+At test time, we evaluate the \emph{exact same trained checkpoint} without retraining under two complementary protocols (Figure~\ref{fig:method}, right):
 \begin{enumerate}
   \item \textbf{Unconstrained greedy generation (Greedy):} Decodes freely over the full vocabulary (up to 1,000 tokens) and applies GRIP's official extractor and normalizer for exact match (EM).
   \item \textbf{Closed-set candidate scoring (Closed-Set):} Evaluates Eq.~\eqref{eq:candidate} over each candidate $r\in\mathcal{C}_x$ (scoring only relation tokens, excluding prompt/EOS tokens) and selects $\hat{r}=\arg\max_{r\in\mathcal{C}_x} s_\theta(x,r)$, breaking rare ties by prompt order.
@@ -165,7 +171,7 @@ Table~\ref{tab:main} and Figure~\ref{fig:gains} summarize all eight matched comp
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{GRIP-CU_fig2_paired_gain.pdf}
-  \caption{Paired Micro gains (Soft-Mix minus B1, pp) across all eight backbone--dataset pairs under \textbf{(a)} free greedy generation and \textbf{(b)} closed-set candidate scoring, with 95\% paired bootstrap confidence intervals (10,000 resamples). Switching to closed-set scoring turns all eight gains strictly positive and reveals $+24.67$ and $+42.28$~pp discrimination gains on FB15k-237.}
+  \caption{Paired accuracy trajectories and same-checkpoint protocol shifts across all eight backbone--dataset pairs. \textbf{(a)} Paired Micro accuracy transitions from local B1 (hollow circle) to Soft-Mix (solid dot) under both greedy generation (coral) and closed-set scoring (teal), with percentage-point gains labeled directly. \textbf{(b)} Same-checkpoint shift from greedy generation to closed-set scoring with 95\% paired bootstrap confidence intervals (10,000 resamples): Soft-Mix improves in all 8/8 pairs ($+0.1$ to $+7.3$~pp), whereas B1 collapses on FB15k-237 ($-19.2$ and $-33.7$~pp).}
   \label{fig:gains}
 \end{figure}
 
@@ -266,7 +272,7 @@ This asymmetry aligns closely with likelihood displacement in contrastive LLM tu
 
 \subsection{Protocol-Dependent Negative Selection and Weighting Falsification}
 
-The completed Stage~1 archive resolves an earlier ambiguity in the Qwen FB15k-237 negative-mining controls (Table~\ref{tab:control} and Figure~\ref{fig:cost}c):
+The completed Stage~1 archive resolves an earlier ambiguity in the Qwen FB15k-237 negative-mining controls (Table~\ref{tab:control} and Figure~\ref{fig:cost}b):
 \begin{itemize}
   \item \textbf{Teacher guidance genuinely helps closed-set ranking:} Under closed-set scoring, \emph{both} teacher-guided configurations significantly beat random teacher permutation (\texttt{teacher\_shuffled}: $93.19\%$ Micro, $88.44\%$ Macro): Soft-Mix reaches $94.47\%$ ($+1.28$~pp, $p=3.23\times 10^{-9}$; Macro $+1.58$~pp) and Top-9 Hard reaches $94.12\%$ ($+0.93$~pp, $p=5.16\times 10^{-5}$; Macro $+1.85$~pp). Soft-Mix and Top-9 Hard do not differ significantly in closed-set Micro ($p=0.071$).
   \item \textbf{Off-candidate drift reverses greedy rankings:} Under greedy generation, Soft-Mix ($90.36\%$, 460 off-candidate errors, $74.78\%$ gold \#1) falls \emph{below} \texttt{teacher\_shuffled} ($90.84\%$, 385 off-candidate errors, $74.03\%$ gold \#1; $+0.48$~pp, $p=0.043$). Concentrating all nine negatives on teacher-hard items (\emph{Top-9 Hard}) retains top closed-set discrimination ($94.12\%$) while cutting off-candidate errors by $39\%$ ($460\to 279$), lifting greedy EM to $92.14\%$ and greedy Macro to $85.12\%$ ($+4.52$~pp over Soft-Mix).
@@ -300,7 +306,7 @@ On a single RTX 3090, three-epoch Soft-Mix S2 training takes $4.92$--$6.32$~h ac
 \begin{figure*}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{GRIP-CU_fig4_accuracy_cost.pdf}
-  \caption{Training cost and Qwen FB15k-237 control comparison. \textbf{(a)} Matched three-epoch S2 duration ($2.73$--$3.03\times$ B1). \textbf{(b)} Qwen FB15k-237 greedy EM vs.\ S2 wall time (excluding offline teacher scoring): all three contrastive arms outperform budget-matched B1 ($89.61\%$). \textbf{(c)} Decoding-dependent ranking among negative-selection controls: \texttt{teacher\_shuffled} edges out Soft-Mix under greedy decoding ($90.84\%$ vs.\ $90.36\%$), whereas both teacher-guided variants beat \texttt{teacher\_shuffled} under closed-set scoring ($94.47\%$ and $94.12\%$ vs.\ $93.19\%$).}
+  \caption{Compute profile and matched-budget decoding reversal on Qwen FB15k-237. \textbf{(a)} Single-RTX-3090 wall-clock duration comparing three-epoch B1 S2 against Soft-Mix S2 ($2.73$--$3.03\times$) stacked with one-time offline teacher scoring ($0.31$--$7.67$~h; Table~\ref{tab:cost} and Appendix Table~\ref{tab:cost_detail}). \textbf{(b)} Crossing slopegraph over matched $\sim 5.3$~h S2 budgets on Qwen FB15k-237: all contrastive arms beat budget-matched B1 ($89.61\%$) on greedy EM, while switching the same checkpoints to closed-set scoring reverses the ranking of Soft-Mix ($90.36\%\to 94.47\%$, \#1) and \texttt{teacher\_shuffled} ($90.84\%\to 93.19\%$, $p=3.23\times 10^{-9}$).}
   \label{fig:cost}
 \end{figure*}
 
