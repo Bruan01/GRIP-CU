@@ -130,7 +130,7 @@ RotatE 采用自对抗负采样加权\cite{rotate}，SimKGC 结合批内、预�
   \mathcal{L}_{\mathrm{S2}}(x)=\mathcal{L}_{\mathrm{gen}}(x)+\lambda_x\mathcal{L}_{\mathrm{cand}}(x).
   \label{eq:joint}
 \end{equation}
-主配置中 $\tau=1$，有效关系题固定 $\lambda_x=\lambda=1$，其余问答 $\lambda_x=0$（仅保留生成损失）。本文另通过独立对照检验基于教师预测不确定性的逐题自适应加权（Adaptive $\lambda_x$）相对固定均值与随机打乱权重的效果。
+主配置中 $\tau=1$，有效关系题固定 $\lambda_x=\lambda=1$，其余问答 $\lambda_x=0$（仅保留生成损失）。本文另通过独立对照检验基于教师预测不确定性的逐题自适应加权（Adaptive $\lambda_x=\lambda_0\,\mathrm{clip}(1-\beta\sum_{r\in A_x}m_T(r\mid x,P_x),\,\lambda_{\min}/\lambda_0,\,1)$，其中 $\lambda_0=1.0,\ \lambda_{\min}=0.25,\ \beta=0.5$，对教师概率质量集中于 $A_x$ 的样本降低权重）相对固定均值与随机打乱权重的效果。
 
 \paragraph{同一检查点的两种推理评测协议。}
 测试时无需任何重新训练，直接对同一最终权重分别执行两套评测（图~\ref{fig:method} 右栏）：
@@ -143,7 +143,7 @@ RotatE 采用自对抗负采样加权\cite{rotate}，SimKGC 结合批内、预�
 
 \subsection{实验配置与评测规范}
 
-实验覆盖 FB15k-237（10,000 题，218 种关系，每题 10 候选）\cite{fb}、WN18RR（3,134 题，11 种关系，11 候选）\cite{convE}、NELL23K（与 GRIP 数据加载器对齐的 4,943 题，193 种关系，10 候选；全量 4,944 题备查见附录~\ref{app:repro}）与 CoDEx-M（10,311 题，43 种关系，10 候选）\cite{codex}。主干模型为 Qwen2.5-7B-Instruct 与 Llama-3.1-8B-Instruct；两条 S2 分支均使用随机种子 2026，从同一 S1 检查点训练三轮（117 个优化步），LoRA 作用于 MLP 的下投影、上投影和门控投影，秩与缩放系数在 FB15k-237/WN18RR 上为 $(24,48)$，在 NELL23K/CoDEx-M 上为 $(4,8)$（其余优化超参见附录~\ref{app:repro}）。
+实验覆盖 FB15k-237（10,000 题，218 种关系，每题 10 候选）\cite{fb}、WN18RR（3,134 题，11 种关系，11 候选）\cite{convE}、NELL23K（与 GRIP 数据加载器对齐的 4,943 题，193 种关系，10 候选；全量 4,944 题备查见附录~\ref{app:repro}）\cite{nell23k}与 CoDEx-M（10,311 题，43 种关系，10 候选）\cite{codex}。主干模型为 Qwen2.5-7B-Instruct 与 Llama-3.1-8B-Instruct（Llama 复用相同 GRIP 训练问答文本并按 Llama 词表分词）；两条 S2 分支均使用随机种子 2026，从同一 S1 检查点训练三轮（117 个优化步），LoRA 作用于 MLP 的下投影、上投影和门控投影，秩与缩放系数在 FB15k-237/WN18RR 上为 $(24,48)$，在 NELL23K/CoDEx-M 上为 $(4,8)$（其余优化超参见附录~\ref{app:repro}）。
 
 全部 18 个模型的闭集评测（16 个主比较模型外加 Qwen FB15k-237 的 Top-9 Hard 与 \texttt{teacher\_\allowbreak shuffled}）均直接复用冻结的最终检查点与贪心预测，确保同一组权重在双协议下严格配对比较。\footnote{Qwen NELL23K 主表配对 B1 使用标准 117 步适配器（自由生成 EM 87.78\%）；Soft-Mix 的离线负例列表复用此前训练 206 步的同源 B1 教师检查点（84.60\%）。} 统计推断基于 10,000 次按题配对 bootstrap（95\% 置信区间，种子 2026）与双侧精确 McNemar 检验。
 
@@ -210,13 +210,13 @@ RotatE 采用自对抗负采样加权\cite{rotate}，SimKGC 结合批内、预�
   \end{tabular}
 \end{table}
 
-表~\ref{tab:control} 汇总全部混杂因素排除、负例选择与权重分配对照实验。Llama WN18RR 按原论文五轮、损失阈值 0.15 早停训练的强 B1（验证集从第 39、78、117、118 步中选定第 117 步，验证 EM 42.95\%）测试仅得 42.72\%，仍落后 Soft-Mix 31.17 个百分点（$p=1.46\times 10^{-210}$）。Qwen WN18RR 更换独立 S1 起点（种子 2027，重新训练教师并抽样）后，绝对 EM 下降 8.71 个百分点，但相对同起点 B1 的净增益仍达 $+29.04$ 个百分点（51.08\% $\to$ 80.12\%）；Qwen NELL23K 更换 S2 种子 2027 亦保持 $+0.85$ 个百分点增益（86.65\% $\to$ 87.50\%）。在 Qwen FB15k-237 上给 B1 匹配与 Soft-Mix 相同的 18,958.2 秒 S2 预算（实际运行 18,928.4 秒至第 354 步），后续步数反而过拟合，验证集选定的第 117 步测试得 89.61\%，仍低于 Soft-Mix 0.75 个百分点（$p=0.011$）。此外，Qwen NELL23K 开发对照中，三轮 Soft-Mix 将对比权重 $\lambda$ 从 0.5 升至 1.0 时，验证 EM 由 88.16\% 升至 88.97\%，测试 EM 同步由 87.64\% 升至 88.35\%；继续延训至五轮、十轮则验证 EM 分别回落至 87.58\% 与 83.72\%。
+表~\ref{tab:control} 汇总全部混杂因素排除、负例选择与权重分配对照实验。Llama WN18RR 按原论文五轮、损失阈值 0.15 早停训练的强 B1（验证集从第 39、78、117、118 步中选定第 117 步，验证 EM 42.95\%）测试仅得 42.72\%，仍落后 Soft-Mix 31.17 个百分点（$p=1.46\times 10^{-210}$）；同时，Soft-Mix 在 WN18RR 上分别超出原 GRIP 论文五次均值参照（64.30\% 与 63.26\%）24.53 与 10.64 个百分点，进一步排除了弱基线解释。Qwen WN18RR 更换独立 S1 起点（种子 2027，重新训练教师并抽样）后，绝对 EM 下降 8.71 个百分点，但相对同起点 B1 的净增益仍达 $+29.04$ 个百分点（51.08\% $\to$ 80.12\%）；Qwen NELL23K 更换 S2 种子 2027 亦保持 $+0.85$ 个百分点增益（86.65\% $\to$ 87.50\%）。在 Qwen FB15k-237 上给 B1 匹配与 Soft-Mix 相同的 18,958.2 秒 S2 预算（实际运行 18,928.4 秒至第 354 步），后续步数反而过拟合，验证集选定的第 117 步测试得 89.61\%，仍低于 Soft-Mix 0.75 个百分点（$p=0.011$）。此外，Qwen NELL23K 开发对照中，三轮 Soft-Mix 将对比权重 $\lambda$ 从 0.5 升至 1.0 时，验证 EM 由 88.16\% 升至 88.97\%，测试 EM 同步由 87.64\% 升至 88.35\%；继续延训至五轮、十轮则验证 EM 分别回落至 87.58\% 与 83.72\%，由此确定默认三轮与 $\lambda=1$ 配置。
 
 \begin{table*}[!htbp]
   \centering
   \scriptsize
   \setlength{\tabcolsep}{3.5pt}
-  \caption{混杂因素对照、负例选择消融与权重分配检验（默认种子 2026）。差值为右项减左项（百分点）。Qwen FB15k-237 的负例对照同时列出自由生成与闭集打分两套结果。}
+  \caption{混杂因素对照、负例选择消融与权重分配检验（默认种子 2026）。差值为右项减左项的百分点（由未舍入计数计算）。Qwen FB15k-237 的负例对照同时列出自由生成与闭集打分两套结果。}
   \label{tab:control}
   \begin{tabular}{@{}llllrrr@{}}
   \toprule
@@ -322,13 +322,13 @@ Llama FB15k-237 的抵消最为剧烈（图~\ref{fig:errors}b）：Soft-Mix 净�
 
 \subsection{局限性}
 
-第一，主实验 8 组配对基于单一训练种子（2026），bootstrap 区间与 McNemar 检验均以固定模型对为条件；训练随机性仅在 Qwen 的 WN18RR 独立 S1 与 NELL23K S2 种子 2027 上进行了定向核验。第二，本文评测范围为提供候选列表的单跳关系预测；若扩展至无候选集的开放式多跳问答，闭集打分无法直接套用，需进一步探索受限解码或输出格式约束目标。第三，Top-9 Hard、教师置换与权重消融主要在 Qwen2.5-7B 上开展，尚未在 Llama-3.1-8B 上全量复现。第四，闭集打分在推理时需对 $|\mathcal{C}_x|$ 条共享前缀的短关系续写评分（可通过前缀 KV 缓存复用摊薄开销），表~\ref{tab:main} 的 $p$ 值除文中专门注明的 Holm 校正外均为未校正检验值。
+第一，主实验 8 组配对基于单一训练种子（2026），bootstrap 区间与 McNemar 检验均以固定模型对为条件；训练随机性仅在 Qwen 的 WN18RR 独立 S1 与 NELL23K S2 种子 2027 上进行了定向核验。第二，本文评测范围为提供候选列表的单跳关系预测；若扩展至无候选集的开放式多跳问答，闭集打分无法直接套用，需进一步探索受限解码或输出格式约束目标。第三，Top-9 Hard、教师置换与权重消融主要在 Qwen2.5-7B 上开展，尚未在 Llama-3.1-8B 上全量复现。第四，闭集打分在推理时需对 $|\mathcal{C}_x|$ 条共享前缀的短关系续写评分（可通过前缀 KV 缓存复用摊薄开销，但本文未单列单题毫秒级推理时延实测），表~\ref{tab:main} 的 $p$ 值除文中专门注明的 Holm 校正外均为未校正检验值。
 
 \section{结论}
 
 在参数化知识图谱推理的第二阶段引入长度归一化序列级候选对比损失，能够在两个模型家族与四个图谱上持续压缩候选内混淆错误，在自由生成与闭集打分下均取得 8/8 全面提升。同时，同检查点双协议评测揭示了对比微调引发的判别---生成权衡：无约束自由生成下的候选外概率偏移会掩盖真实判别增益并造成 FB15k-237 长尾宏平均表面下降；切换至闭集候选打分即可无需重新训练实现 $+17.84$ 至 $+24.44$ 个百分点的宏平均反转，并在超过 70\% 的 FB15k-237 候选外错答上直接将正确关系排在第 1 位。结合负例选择协议反转与逐题加权消融，本文明确了候选对比微调在参数化图推理中的收益来源、适用边界与实用选型策略。
 
-\begin{thebibliography}{16}
+\begin{thebibliography}{17}
 \bibitem{ji2022} Shaoxiong Ji, Shirui Pan, Erik Cambria, Pekka Marttinen, and Philip S. Yu.
   A Survey on Knowledge Graphs: Representation, Acquisition, and Applications.
   IEEE Transactions on Neural Networks and Learning Systems, 33(2):494--514, 2022.
@@ -375,6 +375,9 @@ Llama FB15k-237 的抵消最为剧烈（图~\ref{fig:errors}b）：Soft-Mix 净�
 \bibitem{convE} Tim Dettmers, Pasquale Minervini, Pontus Stenetorp, and Sebastian Riedel.
   Convolutional 2D Knowledge Graph Embeddings.
   AAAI, 2018. \href{https://ojs.aaai.org/index.php/AAAI/article/view/11573}{论文集}.
+\bibitem{nell23k} Xin Lv, Xu Han, Lei Hou, Juanzi Li, Zhiyuan Liu, Wei Zhang, Yichi Zhang, Hao Kong, and Suhui Wu.
+  Dynamic Anticipation and Completion for Multi-Hop Reasoning over Sparse Knowledge Graph.
+  EMNLP, 2020. \href{https://aclanthology.org/2020.emnlp-main.459/}{论文集}.
 \bibitem{codex} Tara Safavi and Danai Koutra.
   CoDEx: A Comprehensive Knowledge Graph Completion Benchmark.
   EMNLP, 2020. \href{https://aclanthology.org/2020.emnlp-main.669/}{论文集}.
@@ -413,7 +416,7 @@ Llama FB15k-237 的抵消最为剧烈（图~\ref{fig:errors}b）：Soft-Mix 净�
   \centering
   \small
   \setlength{\tabcolsep}{4.2pt}
-  \caption{各阶段实测耗时（小时）。S2 主训练耗时见表~\ref{tab:cost}；横线表示运行记录缺少该阶段耗时。}
+  \caption{各阶段实测耗时（小时）。S2 主训练耗时见表~\ref{tab:cost}；Qwen NELL23K 教师 S2 对应脚注 1 所述的 206 步教师检查点。横线表示运行记录缺少该阶段耗时。}
   \label{tab:cost_detail}
   \begin{tabular}{@{}llrrrrr@{}}
   \toprule

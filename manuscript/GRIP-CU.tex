@@ -122,7 +122,7 @@ combined with the original answer-only autoregressive cross-entropy loss:
   \mathcal{L}_{\mathrm{S2}}(x) = \mathcal{L}_{\mathrm{gen}}(x) + \lambda_x \mathcal{L}_{\mathrm{cand}}(x),
   \label{eq:joint}
 \end{equation}
-with $\tau=1$ and uniform $\lambda_x=\lambda=1$ on eligible relation QA ($\lambda_x=0$ on ineligible QA, which still retain $\mathcal{L}_{\mathrm{gen}}$). We separately test teacher-uncertainty-based per-query adaptive weighting (\emph{Adaptive} $\lambda_x$) against its fixed scalar mean and shuffled weights.
+with $\tau=1$ and uniform $\lambda_x=\lambda=1$ on eligible relation QA ($\lambda_x=0$ on ineligible QA, which still retain $\mathcal{L}_{\mathrm{gen}}$). We separately test teacher-uncertainty-based per-query adaptive weighting (\emph{Adaptive} $\lambda_x=\lambda_0\,\mathrm{clip}(1-\beta\sum_{r\in A_x}m_T(r\mid x,P_x),\,\lambda_{\min}/\lambda_0,\,1)$ with $\lambda_0=1.0$, $\lambda_{\min}=0.25$, $\beta=0.5$, down-weighting queries whose teacher mass concentrates on $A_x$) against its fixed scalar mean and shuffled weights.
 
 \paragraph{Dual-protocol evaluation on identical weights.}
 At test time, we evaluate the \emph{exact same trained checkpoint} without retraining under two complementary protocols (Figure~\ref{fig:method}, right):
@@ -135,7 +135,7 @@ At test time, we evaluate the \emph{exact same trained checkpoint} without retra
 
 \subsection{Experimental Setup and Evaluation Protocol}
 
-We evaluate four relation-prediction benchmarks from GRIP \cite{grip}: FB15k-237 (10,000 test QA, 218 relations, 10 candidates/query) \cite{fb}, WN18RR (3,134 QA, 11 relations, 11 candidates) \cite{convE}, NELL23K (4,943 queries aligned with GRIP's data loader, 193 relations, 10 candidates; full 4,944-question scope reported in Appendix~\ref{app:repro}), and CoDEx-M (10,311 QA, 43 relations, 10 candidates) \cite{codex}. Both Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct run matched 3-epoch S2 training (117 steps, seed 2026) from identical S1 adapters targeting MLP \texttt{down/up/gate} projections with LoRA $(r,\alpha)=(24,48)$ on FB15k-237/WN18RR and $(4,8)$ on NELL23K/CoDEx-M (batch size 1, gradient accumulation 512, learning rate $10^{-3}$ with linear decay, weight decay $10^{-4}$, Adam $\epsilon=10^{-4}$, gradient clip 1).
+We evaluate four relation-prediction benchmarks from GRIP \cite{grip}: FB15k-237 (10,000 test QA, 218 relations, 10 candidates/query) \cite{fb}, WN18RR (3,134 QA, 11 relations, 11 candidates) \cite{convE}, NELL23K (4,943 queries aligned with GRIP's data loader, 193 relations, 10 candidates; full 4,944-question scope reported in Appendix~\ref{app:repro}) \cite{nell23k}, and CoDEx-M (10,311 QA, 43 relations, 10 candidates) \cite{codex}. Both Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct run matched 3-epoch S2 training (117 steps, seed 2026) from identical S1 adapters targeting MLP \texttt{down/up/gate} projections with LoRA $(r,\alpha)=(24,48)$ on FB15k-237/WN18RR and $(4,8)$ on NELL23K/CoDEx-M (Llama runs reuse the same GRIP training QA prompts tokenized with Llama; batch size 1, gradient accumulation 512, learning rate $10^{-3}$ with linear decay, weight decay $10^{-4}$, Adam $\epsilon=10^{-4}$, gradient clip 1).
 
 All 18 closed-set evaluations (16 primary models plus Qwen FB15k-237 Top-9 Hard and \texttt{teacher\_\allowbreak shuffled}) reuse the exact frozen final adapters and greedy predictions for strictly paired same-checkpoint comparison.\footnote{For Qwen NELL23K, the matched B1 checkpoint is the standard 117-step adapter (Greedy $87.78\%$), whereas Soft-Mix's offline negative list used a 206-step B1 teacher from the same S1 start ($84.60\%$).} We report both question-weighted \textbf{Micro} accuracy and unweighted per-relation \textbf{Relation-Macro} accuracy, paired 95\% bootstrap confidence intervals (10,000 question resamples, seed 2026), and two-sided exact McNemar $p$-values on discordant test questions.
 
@@ -207,13 +207,13 @@ To verify that the FB15k-237 discrimination--generation reversal is not an artif
   \end{tabular}
 \end{table}
 
-Table~\ref{tab:control} consolidates all confound, initialization, sampling, and weighting controls. On Llama WN18RR, training a stronger B1 under GRIP's 5-epoch loss-stopping schedule (validation-selected at step 117, $42.95\%$ val EM) achieves $42.72\%$ test EM, still trailing Soft-Mix by $+31.17$~pp ($1{,}071$ gains vs.\ $94$ regressions, $p=1.46\times 10^{-210}$). Changing Qwen's S1 seed to 2027 on WN18RR (retraining the teacher and re-sampling negatives) lowers absolute scores ($51.08\% \to 80.12\%$) yet preserves a $+29.04$~pp paired gain; changing Qwen's S2 seed to 2027 on NELL23K retains a $+0.85$~pp paired gain ($86.65\% \to 87.50\%$). Matching B1's S2 wall time to Soft-Mix on Qwen FB15k-237 ($18{,}928.4$~s, 354 steps) causes later-step overfitting, leaving validation-selected step 117 at $89.61\%$, still $0.75$~pp below Soft-Mix ($p=0.011$).
+Table~\ref{tab:control} consolidates all confound, initialization, sampling, and weighting controls. On Llama WN18RR, training a stronger B1 under GRIP's 5-epoch loss-stopping schedule (validation-selected at step 117, $42.95\%$ val EM) achieves $42.72\%$ test EM, still trailing Soft-Mix by $+31.17$~pp ($1{,}071$ gains vs.\ $94$ regressions, $p=1.46\times 10^{-210}$); moreover, Soft-Mix exceeds GRIP's external 5-run references ($64.30\%$ Qwen, $63.26\%$ Llama) by $+24.53$ and $+10.64$~pp, ruling out a weak-baseline explanation. Changing Qwen's S1 seed to 2027 on WN18RR (retraining the teacher and re-sampling negatives) lowers absolute scores ($51.08\% \to 80.12\%$, $-8.71$~pp vs.\ seed 2026) yet preserves a $+29.04$~pp paired gain; changing Qwen's S2 seed to 2027 on NELL23K retains a $+0.85$~pp paired gain ($86.65\% \to 87.50\%$). Matching B1's S2 wall time to Soft-Mix on Qwen FB15k-237 ($18{,}928.4$~s, 354 steps) causes later-step overfitting, leaving validation-selected step 117 at $89.61\%$, still $0.75$~pp below Soft-Mix ($p=0.011$). In Qwen NELL23K development checks motivating our default $(\lambda=1,\text{3 epochs})$, raising $\lambda$ from $0.5$ to $1.0$ lifts validation EM from $88.16\%$ to $88.97\%$ (test $87.64\% \to 88.35\%$), whereas extending training to 5 or 10 epochs degrades validation EM to $87.58\%$ and $83.72\%$.
 
 \begin{table*}[!htbp]
   \centering
   \scriptsize
   \setlength{\tabcolsep}{3.6pt}
-  \caption{Confound controls, negative-selection ablations, and weighting controls (seed 2026 unless noted). $\Delta$ is Right minus Left in pp. For Qwen FB15k-237 negative controls, both Greedy and Closed-Set results are shown side by side.}
+  \caption{Confound controls, negative-selection ablations, and weighting controls (seed 2026 unless noted). $\Delta$ is Right minus Left in pp (computed from exact counts). For Qwen FB15k-237 negative controls, both Greedy and Closed-Set results are shown side by side.}
   \label{tab:control}
   \begin{tabular}{@{}llllrrr@{}}
   \toprule
@@ -266,7 +266,7 @@ Llama FB15k-237 exhibits the sharpest cancellation (Figure~\ref{fig:errors}b): S
 
 Looking solely at unconstrained greedy generation on Llama FB15k-237 gives a misleading impression of tail-relation harm: grouping relations by training-triple tertiles yields $-9.90$~pp on low-frequency relations ($414$ questions), $-8.44$~pp on middle-frequency relations ($1{,}090$ questions), and $+3.04$~pp on high-frequency relations ($8{,}496$ questions), pulling greedy Relation-Macro EM down by $-8.82$~pp (and $-0.81$~pp on Qwen FB15k-237).
 
-Evaluating the \emph{identical weights} via closed-set candidate scoring overturns that interpretation (Figure~\ref{fig:errors}c--d). On FB15k-237, Relation-Macro flips from $-8.82$ to $\mathbf{+24.44}$~pp on Llama ($-8.98 \to \mathbf{+23.32}$~pp on the confirmation set) and from $-0.81$ to $\mathbf{+17.84}$~pp on Qwen. Across all eight primary pairs, closed-set Relation-Macro increases everywhere ($+2.54$ to $+31.15$~pp), and switching Soft-Mix from greedy to closed-set scoring improves Micro accuracy in \textbf{8/8} pairs ($+0.11$ to $+7.29$~pp; exact McNemar $p\le 2.8\times 10^{-25}$ on FB15k-237 and NELL23K). Moreover, Figure~\ref{fig:errors}d shows that $64.8\%$--$74.8\%$ of Soft-Mix's greedy off-candidate errors on FB15k-237, NELL23K, and CoDEx-M already rank the gold relation \#1 under closed-set scoring ($34.6\%$--$37.8\%$ on WN18RR, where total off-candidate counts are small: 26 and 82).
+Evaluating the \emph{identical weights} via closed-set candidate scoring overturns that interpretation (Figure~\ref{fig:errors}c--d). On FB15k-237, Relation-Macro flips from $-8.82$ to $\mathbf{+24.44}$~pp on Llama ($-8.98 \to \mathbf{+23.32}$~pp on the confirmation set) and from $-0.81$ to $\mathbf{+17.84}$~pp on Qwen. Across all eight primary pairs, closed-set Relation-Macro increases everywhere ($+2.54$ to $+31.15$~pp), and switching Soft-Mix from greedy to closed-set scoring improves Micro accuracy in \textbf{8/8} pairs ($+0.11$ to $+7.29$~pp; exact McNemar $p\le 3.93\times 10^{-25}$ on FB15k-237 and NELL23K). Moreover, Figure~\ref{fig:errors}d shows that $64.8\%$--$74.8\%$ of Soft-Mix's greedy off-candidate errors on FB15k-237, NELL23K, and CoDEx-M already rank the gold relation \#1 under closed-set scoring ($34.6\%$--$37.8\%$ on WN18RR, where total off-candidate counts are small: 26 and 82).
 
 This asymmetry aligns closely with likelihood displacement in contrastive LLM tuning \cite{razin2025}: InfoNCE pushes down scores on in-list distractors and sharply improves relative ordering within $\mathcal{C}_x$, but under unconstrained decoding it also displaces probability mass onto closely related uncontrasted strings outside $\mathcal{C}_x$---affecting lower-frequency, multi-word FB15k-237 labels most acutely. Importantly, the internal relational ranking is not degraded; it is masked by unconstrained decoding and immediately recovered without retraining once candidates are scored explicitly.
 
@@ -320,13 +320,13 @@ Our results suggest three practical guidelines for deploying parametric KG adapt
 
 \subsection{Limitations}
 
-First, primary cross-backbone estimates use a single training seed (2026) per model pair; question-level bootstrap intervals and McNemar tests condition on fixed checkpoints, with training-seed variability assessed on targeted Qwen controls (WN18RR independent S1 and NELL23K S2 seed 2027). Second, our evaluation covers one-hop relation prediction with prompts that provide a candidate relation set; open-ended multi-hop generation without candidate lists cannot apply closed-set scoring directly and would require constrained decoding or output-format regularization. Third, negative-mining ablations (Top-9 Hard, \texttt{teacher\_shuffled}) and weighting controls were run on Qwen2.5-7B rather than exhaustively across Llama-3.1-8B. Finally, closed-set scoring requires one forward pass over $|\mathcal{C}_x|$ short candidate continuations sharing the prompt prefix (amortizable via KV-cache reuse), and reported McNemar $p$-values in Table~\ref{tab:main} are unadjusted except where Holm correction is explicitly noted.
+First, primary cross-backbone estimates use a single training seed (2026) per model pair; question-level bootstrap intervals and McNemar tests condition on fixed checkpoints, with training-seed variability assessed on targeted Qwen controls (WN18RR independent S1 and NELL23K S2 seed 2027). Second, our evaluation covers one-hop relation prediction with prompts that provide a candidate relation set; open-ended multi-hop generation without candidate lists cannot apply closed-set scoring directly and would require constrained decoding or output-format regularization. Third, negative-mining ablations (Top-9 Hard, \texttt{teacher\_shuffled}) and weighting controls were run on Qwen2.5-7B rather than exhaustively across Llama-3.1-8B. Finally, closed-set scoring requires one forward pass over $|\mathcal{C}_x|$ short candidate continuations sharing the prompt prefix (amortizable via KV-cache reuse, though we do not separately benchmark per-query inference latency in ms), and reported McNemar $p$-values in Table~\ref{tab:main} are unadjusted except where Holm correction is explicitly noted.
 
 \section{Conclusion}
 
 Adding sequence-level candidate-contrastive supervision to Stage~2 of in-parameter KG reasoning consistently separates competing relations across two LLM families and four benchmarks, yielding $8/8$ gains under both free greedy generation and closed-set candidate scoring. Moreover, joint dual-protocol evaluation reveals that contrastive training induces a discrimination--generation trade-off: while in-list confusions drop sharply everywhere, unconstrained decoding suffers off-candidate probability displacement that masks true gains and creates apparent long-tail macro drops on FB15k-237. Scoring the exact same checkpoints over the given candidate list reverses those drops into $+17.84$ to $+24.44$~pp macro gains and ranks the gold relation first on over $70\%$ of FB15k-237 off-candidate errors without retraining. Together with controlled ablations on negative selection and adaptive weighting, these results establish both the practical value and the evaluation boundaries of candidate-contrastive tuning for parametric graph reasoning.
 
-\begin{thebibliography}{15}
+\begin{thebibliography}{16}
 \bibitem{grip} Jiarui Feng, Donghong Cai, Yixin Chen, and Muhan Zhang.
   GRIP: In-Parameter Graph Reasoning through Fine-Tuning Large Language Models.
   arXiv:2511.07457v2, 2026. \href{https://arxiv.org/html/2511.07457v2}{Version 2}.
@@ -369,6 +369,9 @@ Adding sequence-level candidate-contrastive supervision to Stage~2 of in-paramet
 \bibitem{convE} Tim Dettmers, Pasquale Minervini, Pontus Stenetorp, and Sebastian Riedel.
   Convolutional 2D Knowledge Graph Embeddings.
   AAAI, 2018. \href{https://ojs.aaai.org/index.php/AAAI/article/view/11573}{Proceedings}.
+\bibitem{nell23k} Xin Lv, Xu Han, Lei Hou, Juanzi Li, Zhiyuan Liu, Wei Zhang, Yichi Zhang, Hao Kong, and Suhui Wu.
+  Dynamic Anticipation and Completion for Multi-Hop Reasoning over Sparse Knowledge Graph.
+  EMNLP, 2020. \href{https://aclanthology.org/2020.emnlp-main.459/}{Proceedings}.
 \bibitem{codex} Tara Safavi and Danai Koutra.
   CoDEx: A Comprehensive Knowledge Graph Completion Benchmark.
   EMNLP, 2020. \href{https://aclanthology.org/2020.emnlp-main.669/}{Proceedings}.
@@ -406,7 +409,7 @@ For each eligible training query, count share is $\lvert N_x\rvert/\lvert P_x\rv
 \begin{table}[!htbp]
   \centering
   \small
-  \caption{Recorded stage wall times (hours). S2 times are reported in Table~\ref{tab:cost}. Dashes indicate unavailable stage wall times in archived logs.}
+  \caption{Recorded stage wall times (hours). S2 times are reported in Table~\ref{tab:cost}; Qwen NELL23K Teacher S2 reflects the 206-step teacher noted in Footnote~1. Dashes indicate unavailable stage wall times in archived logs.}
   \label{tab:cost_detail}
   \begin{tabular}{@{}llrrrrr@{}}
   \toprule
