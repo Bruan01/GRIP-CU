@@ -1,4 +1,6 @@
-# Hard-Negative Contrastive GRIP — 进展评估与 H2 验证报告
+# 历史报告 · 2026 年 9 月 H2 验证与进展评估
+
+> **历史记录** · 2026 年 9 月的结构负例与 H2 诊断。下文使用当时的训练和评测口径。 [最新正式报告](results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](PAPER_STORY_AND_REVISION_PLAN.md)
 
 日期: 2026-09-20（补实验 I / I2 负采样空间审计）；2026-09-19（补实验 H smoke）；2026-09-16（补 7B 全量评测）；2026-09-10（0.5B smoke）；2026-09-09（H2 用 MLP storage adapter 重测）；2026-09-03（初稿）
 范围: `GRIP-CU/08_experiments/Hard_Negative_Contrastive_GRIP`

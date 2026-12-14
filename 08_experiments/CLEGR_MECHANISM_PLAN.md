@@ -1,5 +1,7 @@
 # CLEGR Two-Hour Pilot Plan
 
+> **历史记录** · 2026 年 8 月的 CLEGR 机制试验设计。 [最新正式报告](Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)
+
 更新日期：2026-08-28
 
 ## 1. Pilot 问题

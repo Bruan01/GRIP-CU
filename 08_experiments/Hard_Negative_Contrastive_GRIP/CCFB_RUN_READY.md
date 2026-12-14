@@ -1,5 +1,7 @@
 # CCF B 冲刺：运行准备与续跑
 
+> **历史记录** · 2026 年 11 月的队列与续跑记录。下文的运行状态、可用空间与排队命令均为当时记录。 [最新正式报告](results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](PAPER_STORY_AND_REVISION_PLAN.md)
+
 更新于 2026-11-08，北京时间。服务器项目目录：
 
 ```text

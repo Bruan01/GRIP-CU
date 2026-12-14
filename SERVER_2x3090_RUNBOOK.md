@@ -1,8 +1,10 @@
 # RecurrentGRIP 涨点实验 — 2×3090 服务器 Runbook
 
+> **历史记录** · 2026 年 9 月的双卡 RecurrentGRIP 试验手册。当前正式结果可直接在本地复核。 [最新正式报告](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)
+
 更新：2026-09-01
 
-> **推荐：直接用一键脚本 [`run_recurrentgrip_server.sh`](../run_recurrentgrip_server.sh)**
+> **当时使用的一键脚本 [`run_recurrentgrip_server.sh`](run_recurrentgrip_server.sh)**
 > `bash run_recurrentgrip_server.sh` 会安全地跑完 env→data→smoke→pilot→analyze。
 > 它已内置：单卡固定、缓存隔离到项目内、超时兜底。下面各节是它的详细对照说明。
 

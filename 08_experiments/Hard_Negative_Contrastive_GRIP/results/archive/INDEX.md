@@ -1,5 +1,7 @@
 # Experiment result snapshots
 
+> **历史记录** · 早期采样和训练快照的索引。新一轮闭集结果单独归档。 [最新正式报告](ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](../../PAPER_STORY_AND_REVISION_PLAN.md)
+
 Each row is a new directory. Snapshots are never overwritten.
 
 | stamp | run | listed EM | B1 EM | delta | path |

@@ -1,5 +1,7 @@
 # GRIP-CU 磁盘清理清单（管理员用）
 
+> **历史记录** · 2026 年 10 月的磁盘快照。文件用途和占用均可能变化，请勿按旧清单直接删除文件。 [最新正式报告](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)
+
 生成日期：2026-10-10
 仓库根目录：`/home/ubuntu2/linkc/ltw-lkc/GRIP-CU`
 

@@ -1,8 +1,10 @@
-# Stage 1 闭集证据包
+# Stage 1 评测与复核方法
+
+**2026-12-14 已完成。** 复核[正式结果](../../results/archive/ccfb_stage1_seed2026/README.md)只需在实验目录执行 `python3 -B scripts/ccfb_stage1/verify_archive.py --final`。下方服务器命令用于重现评测流程。
 
 [统计表](../../results/archive/ccfb_stage1_seed2026/REPORT.md) · [逐模型 CSV](../../results/archive/ccfb_stage1_seed2026/models.csv) · [配对统计 CSV](../../results/archive/ccfb_stage1_seed2026/paired.csv) · [逐关系与转移计数](../../results/archive/ccfb_stage1_seed2026/results.json)
 
-本次只复用已训练的最终 LoRA 和已冻结的 Greedy 预测。清单基于分支上的[修订计划](../../PAPER_STORY_AND_REVISION_PLAN.md)，起点为 `0626e0c7d1696bbdc63d62c85cebdfcc90b438aa`。训练种子为 2026，未用测试集重新选择权重。所有命令均从 `08_experiments/Hard_Negative_Contrastive_GRIP` 执行。
+本次只复用已训练的最终 LoRA 和已冻结的 Greedy 预测。清单基于[12 月 13 日原计划](https://github.com/Bruan01/GRIP-CU/blob/0626e0c7d1696bbdc63d62c85cebdfcc90b438aa/08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)。训练种子为 2026，未用测试集重新选择权重。所有命令均从 `08_experiments/Hard_Negative_Contrastive_GRIP` 执行。
 
 ## 如何读表
 
@@ -22,7 +24,7 @@ Qwen / NELL23K B1 需与主表的 Greedy 权重配对。以下路径相对 `resu
 | 来源 | adapter | 权重 SHA-256 前缀 | 正式 Greedy EM |
 |---|---|---|---|
 | 主表复现包与 CCFB 测试记录 | `ccfb/nell23k/seed2026/b1/b1/adapter` | `22a6d88cf707` | 4,339 / 4,943（87.78%） |
-| 计划表中的旧教师 | `paper_v2_nell23k/b1_seed2026/b1/adapter` | `982ed8a3fb1e` | 84.60% |
+| 12 月 13 日原计划中的旧教师 | `paper_v2_nell23k/b1_seed2026/b1/adapter` | `982ed8a3fb1e` | 84.60% |
 
 使用第一行的权重。Soft-Mix 使用 `paper_v2_nell23k/hpo_budget60_seed2026/trial_001/listed/adapter` 和同次选择的 `selected_test` 预测。Llama / FB15k-237 复用主测 10,000 题的两份原始打分，单独归档的 10,458 题确认集不进入主表。Qwen / FB15k-237 另比较 Soft-Mix、Top-9 Hard 与 teacher_shuffled。
 
@@ -54,6 +56,6 @@ run=results/runs/ccfb_stage1_closed_set_seed2026
 "$py" -B -u "$code/run.py"
 ```
 
-队列持有共享 GPU 文件锁，使用原 Llama 的 `test` 入口和 Qwen 的 `eval_listed_decode.py`，只传入 `--decode closed_set --splits test` 等评测参数。每个模型独立保存命令、输入指纹、进度日志、逐题分数、摘要与完成校验值。已完成的模型按哈希跳过，中断的模型由原评测器续算。共需新增 113,556 条题目与模型的打分记录。
+队列持有共享 GPU 文件锁，使用原 Llama 的 `test` 入口和 Qwen 的 `eval_listed_decode.py`，只传入 `--decode closed_set --splits test` 等评测参数。每个模型独立保存命令、输入指纹、进度日志、逐题分数、摘要与完成校验值。已完成的模型按哈希跳过，中断的模型由原评测器续算。本轮共新增 113,556 条题目与模型的打分记录。
 
 `status.json` 表示队列状态。收齐全部模型后自动运行 `"$py" -B "$code/analyze.py"`。它会检查题目、候选及其顺序、每个分数、金标、正式计数、所有映射和 Llama / FB15k-237 原有配对结果。只有最终核验成功才写入队列的 `complete` 状态。输出分别放在 `$run/baseline`、`$run/available` 和 `$run/evidence`，发布时仅从相应目录取回汇总文件及 `history/`。

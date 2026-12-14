@@ -1,5 +1,7 @@
 # Results Analysis Plan
 
+> **历史记录** · 2026 年 8 月的递归推理分析计划。 [最新正式报告](../08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](../08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)
+
 更新日期：2026-08-28
 
 ## 1. 首先区分三类失败

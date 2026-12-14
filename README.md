@@ -1,131 +1,28 @@
-# GRIP-CU
+# GRIP-CU · 知识图谱关系预测
 
-AI-assisted research workflow for GRIP and RecurrentGRIP.
+**[最新实验报告 · 2026-12-14](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md)**　|　[研究进度与版本记录](RESEARCH_STATUS.md)　|　[论文修订计划](08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)
 
-最新实验记录（2026-10-30）：[NELL23K 涨点方法、完整结果与后续方向](08_experiments/Hard_Negative_Contrastive_GRIP/RESULTS_20261030.md)。验证集选中的 Soft-Mix 测试集 EM 为88.35%，单次运行高于87.74%的目标；记录包含完整对照、评测口径与复验计划。
+本分支研究候选对比微调如何影响关系预测。我们在同一批题上比较本地生成基线 B1 与 Soft-Mix，并分别用自由生成（Greedy）和闭集候选打分（Closed-Set）评估每组权重。
 
-这是一套适合计算机 / AI / 机器学习研究的科研项目模板。
+**Stage 1 已完成。** Qwen2.5-7B-Instruct 和 Llama-3.1-8B-Instruct 在 WN18RR、NELL23K、CoDEx-M、FB15k-237 上的 **8 组主比较**均已齐备。加上 Qwen / FB15k-237 的 Top-9 Hard 与教师置换对照，共 **18 组模型结果**。分支名中的 `20260904` 是历史命名，结果日期以报告版本为准。
 
-核心流程：
+## 从这里开始
 
-Problem
-→ Related Work
-→ Research Gap
-→ Benchmark
-→ Baseline
-→ Hypothesis
-→ Method
-→ Experiment
-→ Analysis
-→ Conclusion
-→ Paper
+| 想了解什么 | 入口 |
+| --- | --- |
+| 引用实验数字 | [正式主表与附表](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md) · [逐模型 CSV](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/models.csv) · [配对检验 CSV](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/paired.csv) |
+| 核对统计与复现 | [评测协议及权重来源](08_experiments/Hard_Negative_Contrastive_GRIP/scripts/ccfb_stage1/README.md) · [逐关系计数与错误转移](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/results.json) |
+| 了解下一步 | [Stage 2 中英文稿与图表修订](08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md) · [论文草稿入口](11_paper/README.md) |
+| 追溯早期实验 | [实验目录](08_experiments/Hard_Negative_Contrastive_GRIP/README.md) · [历史版本与断点](RESEARCH_STATUS.md) |
 
-真正的科研不是线性的，而是：
+## 如何解读
 
-Method v1
-→ Experiment v1
-→ Failure Analysis
-→ Method v2
-→ Experiment v2
-→ ...
-→ Final Method
+在固定训练种子 2026 下，两种解码方式的 Micro EM 都在 8 组比较中高于本地 B1。Greedy 下，Qwen / NELL23K 的差异未达到 0.05 显著性水平。两种骨干在 FB15k-237 上的 Greedy Relation-Macro EM 均下降，闭集下则均上升。报告给出的检验针对同一批题目，跨种子稳定性仍需单独评估。
 
----
+在仓库根目录用 Python 3.9+ 即可核对归档，无需 GPU 或权重。
 
-## 目录说明
+```bash
+python3 -B 08_experiments/Hard_Negative_Contrastive_GRIP/scripts/ccfb_stage1/verify_archive.py --final
+```
 
-### 01_problem
-定义研究问题。回答：到底要解决什么问题？为什么重要？
-
-### 02_related_work
-检索、阅读、分类已有工作。不要只做论文摘要，要关注任务、方法、数据集、指标、局限。
-
-### 03_gap_analysis
-从 Related Work 中提炼真正的 Research Gap，并明确“别人已经做了什么、还没做什么、你的机会在哪里”。
-
-### 04_benchmark
-确定数据集、benchmark、数据切分、评价协议和指标。必须与研究问题一致。
-
-### 05_baseline
-复现强 baseline 和官方结果，建立可信实验起点。
-
-### 06_hypothesis
-把“我觉得这样可能有效”写成可被实验验证或证伪的科研假设。
-
-### 07_method_versions
-记录算法从 v0 到 final 的所有版本，禁止只保留最终版本，以便复盘。
-
-### 08_experiments
-独立管理主实验、消融、超参数、效率、鲁棒性和错误分析。
-
-### 09_results_analysis
-分析为什么有效、在哪些场景有效、为什么失败，不只看一个最终数字。
-
-### 10_conclusion
-形成结论、贡献、局限和未来工作。
-
-### 11_paper
-最终论文写作材料，包括 Introduction、Related Work、Method、Experiments、Conclusion 等。
-
-### 12_ai_logs
-保存 AI 辅助科研的重要对话、提示词、检索结论、代码分析记录和决策记录。
-
----
-
-## AI 在科研中的正确角色
-
-AI 可以帮助：
-- 论文检索与横向比较
-- 研究问题拆解
-- Gap 分析
-- Benchmark 调研
-- Baseline 代码阅读
-- 实验设计
-- 方法 brainstorm
-- 实验结果分析
-- 论文结构与语言优化
-- LaTeX / 图表 / 代码辅助
-
-AI 不应该替代：
-- 对论文原文的核验
-- 对实验真实性的判断
-- 对创新性的最终判断
-- 对实验数据的真实性负责
-- 虚构结果、引用或结论
-
----
-
-## 最关键的五个问题
-
-每个 idea 在投入大量代码前，先回答：
-
-1. Problem：到底解决什么问题？
-2. Gap：别人为什么还没有解决？
-3. Method：你的方法为什么应该有效？
-4. Benchmark：在哪个公认任务上证明？
-5. Evidence：能不能稳定超过强 baseline？
-
-如果这五个问题都清楚，再进入正式开发。
-
----
-
-## 当前研究主线：RecurrentGRIP
-
-更新日期：2026-08-29
-
-本项目当前聚焦：
-
-> 将 GRIP 的图专属 LoRA 从静态事实存储提升为可被共享递归模块反复调用的可执行参数图程序，并区分 graph storage、retrieval 与 execution。
-
-当前执行入口：
-
-0. [`TODO_WSL3090.md`](TODO_WSL3090.md) — WSL2 RTX 3090 环境、测试与单图 smoke 交接
-1. [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md)
-2. [`01_problem/problem_statement.md`](01_problem/problem_statement.md)
-3. [`03_gap_analysis/gap_matrix.md`](03_gap_analysis/gap_matrix.md)
-4. [`07_method_versions/v1_first_core_idea/recurrentgrip_design.md`](07_method_versions/v1_first_core_idea/recurrentgrip_design.md)
-5. [`08_experiments/PILOT_PLAN.md`](08_experiments/PILOT_PLAN.md)
-6. [`11_paper/paper_outline.md`](11_paper/paper_outline.md)
-
-当前原则：先在 NELL23K 上完成 Original GRIP/RecurrentGRIP 的 WSL smoke 和固定深度 Pilot；只有出现可信的 recurrence 信号，才运行 CLEGR 严格 K↔hop 机制确认，并在通过决策门后进入动态停止、机制干预和多数据集实验。
-
+[正式结果固定版本 · 7cf67a6](https://github.com/Bruan01/GRIP-CU/blob/7cf67a6a72af1316b56189143e5e1d29d7fe5226/08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md) 可用于引用。早期 RecurrentGRIP 试验、首轮单数据集报告和中断快照保留在原路径，供追溯。

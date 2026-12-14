@@ -1,4 +1,6 @@
-# GRIP 论文复现配方（已确认，可直接执行）
+# GRIP 论文复现配方（2026 年 9 月版）
+
+> **历史记录** · 2026 年 9 月的原始 GRIP 复现配方。当前评测协议与实际选用权重见正式结果的复核说明。 [最新正式报告](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)
 
 更新日期：2026-09-03
 来源：`13_base_method/grip-exp/grip-exp/shells/qwen_grip_inf/nell23k_single3090.sh`

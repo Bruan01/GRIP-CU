@@ -1,4 +1,11 @@
-# 09 Results Analysis
+# 结果分析
+
+**[正式统计表 · 2026-12-14](../08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md)**　|　[逐模型 CSV](../08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/models.csv)　|　[配对 CSV](../08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/paired.csv)
+
+统一的 Greedy 与闭集分析已归入[实验结果目录](../08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/README.md)。其中列出主表筛选条件、附表范围与字段单位。本目录的[分析计划](analysis_plan.md)属于 8 月的递归推理实验。
+
+<details>
+<summary>分析模板</summary>
 
 ## 目标
 从数字中形成科研结论。
@@ -17,3 +24,5 @@
 - failure_cases.md
 - figures/
 - tables/
+
+</details>

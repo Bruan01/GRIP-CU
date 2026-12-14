@@ -1,5 +1,7 @@
 # 基线修复与方向决策计划（修正版）
 
+> **历史记录** · 2026 年 9 月的基线修复记录，阶段编号只适用于早期试验。 [最新正式报告](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)
+
 更新日期：2026-09-03
 
 > ✅ **Phase 1 决策门已通过（2026-09-03 quick01）**：0.5B 上按论文配方（MLP LoRA 全层 + 两阶段训练），

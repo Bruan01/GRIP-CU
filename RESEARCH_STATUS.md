@@ -1,72 +1,27 @@
-# RecurrentGRIP Research Status
+# 研究进度与版本记录
 
-更新日期：2026-08-29
+**[正式实验结果 · 2026-12-14](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md)**　|　[当前修订计划](08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)　|　[论文草稿与版本说明](11_paper/README.md)
 
-## 当前主线
+本分支 `recurrentgrip-nell23k-20260904` 的主线是候选对比微调与关系预测。**修订计划的 Stage 1 已完成，下一步为 Stage 2 稿件与图表更新。** 这里的 Stage 1 指补充评测阶段，训练文档里的 S1 指图谱内化阶段。
 
-**RecurrentGRIP: Compiling Graphs into Executable Parametric Programs for Closed-Book Graph Reasoning**
+## 哪个版本可以引用
 
-核心问题不是继续优化 GRIP 的训练配方，而是区分：
+| 版本 | 范围 | 使用方式 |
+| --- | --- | --- |
+| **2026-12-14 · [7cf67a6](https://github.com/Bruan01/GRIP-CU/blob/7cf67a6a72af1316b56189143e5e1d29d7fe5226/08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md)** | 正式结果，8/8 组主比较、18/18 个模型，含两个额外对照 | 对外引用和制表以这个版本为准。后续导航修改不影响统计值 |
+| 2026-12-14 · [中断记录](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/snapshots/20261214_033814/README.md) | 当时已完成 17/18 个模型，教师置换对照已保存 4,306 题 | 已续跑完成。断点中的空值和剩余量仅代表当时进度 |
+| 2026-12-13 · [原始计划](https://github.com/Bruan01/GRIP-CU/blob/0626e0c7d1696bbdc63d62c85cebdfcc90b438aa/08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md) | 设计阶段的待办与候选路径 | 查阅设计沿革。实际权重以[输入清单](08_experiments/Hard_Negative_Contrastive_GRIP/scripts/ccfb_stage1/inputs.json)为准 |
+| 2026-11 至 12 月 · [补充实验](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/history/README.md) | 独立确认集、强基线、生成审计及教师置换等 | 按各自协议引用，确认集不计入正式主表 |
+| 2026-10 至 11 月 · [首轮结果](08_experiments/Hard_Negative_Contrastive_GRIP/RESULTS_20261030.md) · [CCF B 冲刺计划](08_experiments/Hard_Negative_Contrastive_GRIP/CCFB_冲刺计划.md) | 验证集选模、四数据集迁移、旧排期与消融设计 | 追溯选模和实验设计 |
+| 2026-08 至 09 月 · [RecurrentGRIP 试验](https://github.com/Bruan01/GRIP-CU/blob/7cf67a6a72af1316b56189143e5e1d29d7fe5226/RESEARCH_STATUS.md) · [H2 诊断](08_experiments/Hard_Negative_Contrastive_GRIP/REPORT.md) | 递归深度试验、结构负例筛查 | 早期研究记录 |
 
-- 图是否成功写入参数（storage）；
-- 参数化图是否能被模型逐步调用（retrieval）；
-- 被调用的图知识是否能形成可重复执行的多步计算（execution）。
+## 引用与复核
 
-## 当前主张
+- 从[正式结果目录](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/README.md)选择数据。主表筛选 `scope=official`，NELL23K 使用对齐后的 4,943 题。全量 4,944 题仅用于附表。
+- 主比较固定为同骨干、同数据集的 B1 → Soft-Mix。表中的统计检验针对本地配对预测，原论文报告值仅供外部参照。
+- [复核说明](08_experiments/Hard_Negative_Contrastive_GRIP/scripts/ccfb_stage1/README.md)列出输入文件、解码细节、Qwen / NELL23K 基线的路径勘误和无 GPU 验证方法。
+- [稿件分支](https://github.com/Bruan01/GRIP-CU/tree/codex/grip-cu-manuscript/manuscript)单独维护中英文 LaTeX 草稿。引用本轮数据时请核对上方正式结果版本。
 
-RecurrentGRIP 将模型拆分为共享问题编码器、共享递归图执行器、图专属 LoRA
-参数记忆和答案解码器。图专属 LoRA 定义“执行哪张图”，共享递归模块学习“如何
-重复执行一步”；推理时不提供原图。
+## 早期项目资料
 
-## 当前实验决策
-
-首轮 WSL2 RTX 3090 验证改为 **NELL23K-first**：
-
-1. NELL23K 已随 GRIP 代码提供，不需要先下载 CLEGR；
-2. 先验证 recurrent executor、adapter scope、CUDA 重载和 K sweep；
-3. 先回答 RecurrentGRIP 是否在 Original GRIP 数据集上产生收益；
-4. NELL23K 出现可信 recurrence 信号后，再运行 CLEGR 的严格 K↔hop 机制实验。
-
-## 当前阶段
-
-- [x] 研究问题与 RecurrentGRIP 机制确定
-- [x] 初步 novelty check
-- [x] Fixed-Depth v1 实现
-- [x] CLEGR schema/hop split 实现并冻结在 v1
-- [x] NELL23K-first v1.1 独立快照
-- [x] NELL23K train/valid/test 数据适配与结构距离分析
-- [x] NELL23K WSL smoke/pilot 脚本
-- [ ] WSL2 RTX 3090 ML 集成测试
-- [ ] NELL23K Qwen2.5-0.5B smoke
-- [ ] Original GRIP 公平对照
-- [ ] NELL23K 两小时 Pilot
-- [ ] CLEGR 严格机制确认
-- [ ] 多数据集实验
-- [ ] 机制分析与论文写作
-
-## 当前代码版本
-
-- Original GRIP：`13_base_method/grip-exp/`，保持 clean；
-- CLEGR-first v1：`08_experiments/RecurrentGRIP/v1_fixed_depth_2026-08-28/`，冻结保留；
-- 当前 NELL23K-first v1.1：`08_experiments/RecurrentGRIP/v1_1_nell23k_first_2026-08-29/`；
-- macOS：代码、版本管理、静态检查和纯 Python 数据测试；
-- WSL2 + RTX 3090：Torch/Transformers/PEFT 集成、训练、推理和正式结果。
-
-## 立即执行顺序
-
-1. WSL 拉取最新仓库与 Original GRIP submodule；
-2. 进入 NELL23K-first v1.1；
-3. 安装环境并运行全部 unittest；
-4. 从仓库自带 NELL23K 文件生成 64/32/64 smoke 输入；
-5. 运行 Qwen2.5-0.5B、K=1/2、correct/none smoke；
-6. 分析输出并记录 CUDA、显存、延迟和准确率；
-7. Smoke 通过后才准备 512/128/512 两小时 Pilot；
-8. NELL23K 出现机制信号后再执行 CLEGR。
-
-## 核心入口
-
-- `TODO_WSL3090.md`
-- `08_experiments/PILOT_PLAN.md`
-- `08_experiments/RecurrentGRIP/v1_1_nell23k_first_2026-08-29/README.md`
-- `08_experiments/RecurrentGRIP/v1_1_nell23k_first_2026-08-29/design/NELL23K_FIRST_PLAN.md`
-- `08_experiments/CLEGR_MECHANISM_PLAN.md`
+[原仓库目录说明](https://github.com/Bruan01/GRIP-CU/blob/7cf67a6a72af1316b56189143e5e1d29d7fe5226/README.md) · [研究问题](01_problem/problem_statement.md) · [方法设计](07_method_versions/v1_first_core_idea/recurrentgrip_design.md) · [早期试验计划](08_experiments/PILOT_PLAN.md) · [原始基线](13_base_method/)

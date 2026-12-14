@@ -1,5 +1,7 @@
 # Stage 1 断点记录 · 2026-12-14 03:38 北京时间
 
+> **历史断点，已续跑完成。** 下文记录中断时的状态。完整的 18/18 个模型及教师置换检验见[最终报告](../../REPORT.md)。
+
 [当次统计报告](https://github.com/Bruan01/GRIP-CU/blob/76a6d969dedcb1667f6bdd80509e2fd3042a6a9b/08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md) · [模型与文件校验值](progress.json) · [配对检验](https://github.com/Bruan01/GRIP-CU/blob/76a6d969dedcb1667f6bdd80509e2fd3042a6a9b/08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/paired.csv)
 
 8 组 B1 与 Soft-Mix 主比较均已完成。Qwen / FB15k-237 的 Top-9 Hard 对照也已完成。唯一中断的任务是同一数据集的 `teacher_shuffled` 闭集打分，已保留 4,306 条连续预测。该对照的 Greedy 统计已完成，闭集指标与相关检验留空。

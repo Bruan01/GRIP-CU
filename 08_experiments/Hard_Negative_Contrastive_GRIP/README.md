@@ -1,5 +1,40 @@
 # Hard-Negative Contrastive GRIP
 
+**[最新正式报告 · 2026-12-14](results/archive/ccfb_stage1_seed2026/REPORT.md)**　|　[结果文件说明](results/archive/ccfb_stage1_seed2026/README.md)　|　[论文修订计划](PAPER_STORY_AND_REVISION_PLAN.md)
+
+本目录的主实验比较 B1 与 Soft-Mix 的关系预测表现。Stage 1 已完成全部 8 组主比较和 Qwen / FB15k-237 的两项额外对照。**本层的 [REPORT.md](REPORT.md) 仅记录 9 月的 H2 诊断**。引用主表请使用上方正式报告。
+
+## 当前实验
+
+| 内容 | 入口 |
+| --- | --- |
+| 模型、输入与解码协议 | [评测说明](scripts/ccfb_stage1/README.md) · [输入清单](scripts/ccfb_stage1/inputs.json) · [复用来源](scripts/ccfb_stage1/sources.json) |
+| 结果与检验 | [模型结果](results/archive/ccfb_stage1_seed2026/models.csv) · [配对统计](results/archive/ccfb_stage1_seed2026/paired.csv) · [逐关系结果和错误转移](results/archive/ccfb_stage1_seed2026/results.json) |
+| 实现 | [候选采样与训练](src/hard_negative_grip/) · [闭集推理与统计](scripts/ccfb_stage1/) · [测试](tests/) |
+| 论文 | [实验进度与版本记录](../../RESEARCH_STATUS.md) · [中英文草稿说明](../../11_paper/README.md) |
+
+在当前目录执行以下命令即可核对正式报告。脚本读取已发布的汇总数据，不会启动训练或推理。
+
+```bash
+python3 -B scripts/ccfb_stage1/verify_archive.py --final
+```
+
+## 历史记录
+
+| 阶段 | 当时解决的问题 |
+| --- | --- |
+| 9 月 · 结构负例 | [实验设计](EXPERIMENT_PLAN.md) · [进展汇报](汇报_进展与实验结果.md) · [H2 诊断](REPORT.md) |
+| 10 月 · 复现与选模 | [协议勘误](论文对齐与勘误.md) · [训练前固定的规程](实验规程_跑赢论文.md) · [验证集搜索](VALIDATION_HPO.md) |
+| 10 至 11 月 · 首轮迁移 | [NELL23K 与阶段汇总](RESULTS_20261030.md) · [FB15k-237](FB15K237_第二数据集实验.md) · [WN18RR](WN18RR_第三数据集实验.md) · [CoDEx-M](CODEXM_第四数据集实验.md) |
+| 11 月 · 扩展实验 | [CCF B 冲刺计划](CCFB_冲刺计划.md) · [旧队列说明](CCFB_RUN_READY.md) · [Qwen 与 Top-9 对照](CCFB_seed2026_分析与Top9对照.md) |
+| 11 至 12 月 · 补充对照 | [强基线、教师置换与独立确认集](results/archive/ccfb_stage1_seed2026/history/README.md) |
+| 12 月 14 日 · 已恢复的中断 | [断点说明](results/archive/ccfb_stage1_seed2026/snapshots/README.md) |
+
+<details>
+<summary>早期研究问题、训练命令与环境说明（历史版本）</summary>
+
+以下保留早期实验说明和原始命令，便于追溯当时的配置。复核 12 月主表只需上方验证命令。
+
 Research project for adding structure-aware contrastive supervision to GRIP (In-Parameter Graph Reasoning through Fine-Tuning Large Language Models).
 
 ## Research question
@@ -235,3 +270,5 @@ The implementation is designed to sit beside, rather than modify, the existing s
 `GRIP-CU/08_experiments/RecurrentGRIP/v1_1_nell23k_first_2026-08-29/grip-exp`
 
 Relevant interfaces are documented in `IMPLEMENTATION.md`.
+
+</details>

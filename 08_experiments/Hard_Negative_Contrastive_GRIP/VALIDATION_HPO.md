@@ -1,5 +1,7 @@
 # NELL23K 验证集自动搜索
 
+> **历史记录** · NELL23K 验证集选模的历史记录。下文的运行时限和队列状态仅适用于搜索阶段。 [最新正式报告](results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](PAPER_STORY_AND_REVISION_PLAN.md)
+
 > 2026-10-26：当前运行已按用户的 2～3 天限制改用 **60 小时方案**，入口为 `configs/run_validation_budget.sh`。下文原 8 次 Optuna 方案保留为历史说明，当前不要重新启动旧入口。
 
 ## 当前方案：27 个训练轮次，60 小时总上限

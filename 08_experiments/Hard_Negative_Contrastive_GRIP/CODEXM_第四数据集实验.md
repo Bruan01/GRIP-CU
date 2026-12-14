@@ -1,5 +1,7 @@
 # CoDEx-M：第四数据集首轮实验
 
+> **历史记录** · CoDEx-M 首轮实验记录，保留数据校验与选模过程。 [最新正式报告](results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](PAPER_STORY_AND_REVISION_PLAN.md)
+
 更新于 2026-11-07，北京时间。首轮四分支全部完成，验证集预选的 Soft-Mix 1.0 测试准确率为 96.2370%。
 
 ## 启动和完成时间

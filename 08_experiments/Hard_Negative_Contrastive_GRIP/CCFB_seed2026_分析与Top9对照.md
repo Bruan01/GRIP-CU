@@ -1,5 +1,7 @@
 # 四数据集单次结果与 Top-9 Hard 对照
 
+> **历史记录** · Qwen 单骨干的阶段性分析。两种骨干的主比较与新增闭集对照见正式报告。 [最新正式报告](results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](PAPER_STORY_AND_REVISION_PLAN.md)
+
 当前主表沿用各数据集按验证集选定的 Soft-Mix 1.0，并使用已完成的 seed2026 结果。NELL23K 和 WN18RR 的 seed2027 成绩仍可查阅各自的原始比较记录。原多种子队列已停止，以下统计描述固定模型的逐题表现。
 
 | 数据集 | 测试题数 | 论文 GRIP | 本地 B1 | Soft-Mix 1.0 | 比本地 B1 高（百分点） | 改对 / 改错 |

@@ -1,5 +1,7 @@
 # First Experiment Plan
 
+> **历史记录** · 2026 年 9 月的首轮设计。文中的假设编号仅适用于该轮实验。 [最新正式报告](results/archive/ccfb_stage1_seed2026/REPORT.md) · [当前修订计划](PAPER_STORY_AND_REVISION_PLAN.md)
+
 Updated: 2026-09-02
 
 ## 1. Falsifiable question
