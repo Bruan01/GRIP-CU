@@ -1,10 +1,12 @@
 # GRIP-CU · 知识图谱关系预测
 
-**[最新实验报告 · 2026-12-14](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md)**　|　[研究进度与版本记录](RESEARCH_STATUS.md)　|　[论文修订计划](08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)
+**[Stage 1 正式报告 · 2026-12-14](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_stage1_seed2026/REPORT.md)**　|　[研究进度与版本记录](RESEARCH_STATUS.md)　|　[论文修订计划](08_experiments/Hard_Negative_Contrastive_GRIP/PAPER_STORY_AND_REVISION_PLAN.md)
 
 本分支研究候选对比微调如何影响关系预测。我们在同一批题上比较本地生成基线 B1 与 Soft-Mix，并分别用自由生成（Greedy）和闭集候选打分（Closed-Set）评估每组权重。
 
 **Stage 1 已完成。** Qwen2.5-7B-Instruct 和 Llama-3.1-8B-Instruct 在 WN18RR、NELL23K、CoDEx-M、FB15k-237 上的 **8 组主比较**均已齐备。加上 Qwen / FB15k-237 的 Top-9 Hard 与教师置换对照，共 **18 组模型结果**。分支名中的 `20260904` 是历史命名，结果日期以报告版本为准。
+
+**[外部基线补实验 · 2026-12-16（进行中）](08_experiments/Hard_Negative_Contrastive_GRIP/results/archive/ccfb_external_seed2026/README.md)**　已核验四个数据集的简单对照，以及 NELL23K 的两组图嵌入复算。
 
 ## 从这里开始
 

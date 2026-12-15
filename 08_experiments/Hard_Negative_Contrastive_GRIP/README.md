@@ -8,6 +8,7 @@
 
 | 内容 | 入口 |
 | --- | --- |
+| 外部基线补实验 · 2026-12-16（进行中） | [已核验的补充结果](results/archive/ccfb_external_seed2026/README.md) · [运行协议与复核](scripts/ccfb_external/README.md) |
 | 模型、输入与解码协议 | [评测说明](scripts/ccfb_stage1/README.md) · [输入清单](scripts/ccfb_stage1/inputs.json) · [复用来源](scripts/ccfb_stage1/sources.json) |
 | 结果与检验 | [模型结果](results/archive/ccfb_stage1_seed2026/models.csv) · [配对统计](results/archive/ccfb_stage1_seed2026/paired.csv) · [逐关系结果和错误转移](results/archive/ccfb_stage1_seed2026/results.json) |
 | 实现 | [候选采样与训练](src/hard_negative_grip/) · [闭集推理与统计](scripts/ccfb_stage1/) · [测试](tests/) |

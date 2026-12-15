@@ -1,0 +1,380 @@
+{
+  "dataset": "codexm",
+  "sha256": "7df93874c979df2f9f87e20b750b906ca995d7934a11c189ae0ca116d22ccd5f",
+  "train_edges": 185584,
+  "train_labels": 51,
+  "n_validation": 10310,
+  "n_test": 10311,
+  "excluded": null,
+  "choices": 10,
+  "cold_test": 0,
+  "test_relations": 43,
+  "source_sha256": "7b4376f82cd1d2b7bee5b38abcfac8770fc7c4edaccc307a348aa463005b24d8",
+  "first_listed": {
+    "n": 10311,
+    "correct": 1095,
+    "micro_accuracy": 0.10619726505673553,
+    "relation_macro_accuracy": 0.11853908702313634,
+    "n_test_relations": 43,
+    "by_relation": {
+      "P101": {
+        "n": 126,
+        "correct": 10
+      },
+      "P102": {
+        "n": 133,
+        "correct": 13
+      },
+      "P1050": {
+        "n": 20,
+        "correct": 2
+      },
+      "P106": {
+        "n": 3635,
+        "correct": 366
+      },
+      "P108": {
+        "n": 259,
+        "correct": 37
+      },
+      "P112": {
+        "n": 3,
+        "correct": 1
+      },
+      "P119": {
+        "n": 91,
+        "correct": 6
+      },
+      "P1303": {
+        "n": 297,
+        "correct": 38
+      },
+      "P131": {
+        "n": 12,
+        "correct": 2
+      },
+      "P135": {
+        "n": 19,
+        "correct": 0
+      },
+      "P136": {
+        "n": 591,
+        "correct": 61
+      },
+      "P138": {
+        "n": 2,
+        "correct": 1
+      },
+      "P140": {
+        "n": 120,
+        "correct": 20
+      },
+      "P1412": {
+        "n": 598,
+        "correct": 65
+      },
+      "P159": {
+        "n": 8,
+        "correct": 1
+      },
+      "P161": {
+        "n": 448,
+        "correct": 44
+      },
+      "P17": {
+        "n": 79,
+        "correct": 8
+      },
+      "P172": {
+        "n": 132,
+        "correct": 21
+      },
+      "P19": {
+        "n": 339,
+        "correct": 37
+      },
+      "P20": {
+        "n": 260,
+        "correct": 41
+      },
+      "P2348": {
+        "n": 14,
+        "correct": 2
+      },
+      "P26": {
+        "n": 53,
+        "correct": 5
+      },
+      "P264": {
+        "n": 169,
+        "correct": 16
+      },
+      "P27": {
+        "n": 829,
+        "correct": 86
+      },
+      "P30": {
+        "n": 18,
+        "correct": 1
+      },
+      "P3373": {
+        "n": 43,
+        "correct": 6
+      },
+      "P361": {
+        "n": 12,
+        "correct": 3
+      },
+      "P37": {
+        "n": 13,
+        "correct": 0
+      },
+      "P40": {
+        "n": 15,
+        "correct": 3
+      },
+      "P407": {
+        "n": 1,
+        "correct": 0
+      },
+      "P451": {
+        "n": 20,
+        "correct": 3
+      },
+      "P463": {
+        "n": 583,
+        "correct": 63
+      },
+      "P495": {
+        "n": 115,
+        "correct": 9
+      },
+      "P509": {
+        "n": 148,
+        "correct": 19
+      },
+      "P530": {
+        "n": 297,
+        "correct": 25
+      },
+      "P551": {
+        "n": 104,
+        "correct": 9
+      },
+      "P57": {
+        "n": 31,
+        "correct": 1
+      },
+      "P641": {
+        "n": 11,
+        "correct": 1
+      },
+      "P69": {
+        "n": 498,
+        "correct": 54
+      },
+      "P737": {
+        "n": 71,
+        "correct": 7
+      },
+      "P740": {
+        "n": 8,
+        "correct": 1
+      },
+      "P749": {
+        "n": 1,
+        "correct": 0
+      },
+      "P840": {
+        "n": 85,
+        "correct": 7
+      }
+    }
+  },
+  "most_frequent": {
+    "n": 10311,
+    "correct": 5910,
+    "micro_accuracy": 0.5731742798952575,
+    "relation_macro_accuracy": 0.12189264754345831,
+    "n_test_relations": 43,
+    "by_relation": {
+      "P101": {
+        "n": 126,
+        "correct": 3
+      },
+      "P102": {
+        "n": 133,
+        "correct": 6
+      },
+      "P1050": {
+        "n": 20,
+        "correct": 0
+      },
+      "P106": {
+        "n": 3635,
+        "correct": 3635
+      },
+      "P108": {
+        "n": 259,
+        "correct": 16
+      },
+      "P112": {
+        "n": 3,
+        "correct": 0
+      },
+      "P119": {
+        "n": 91,
+        "correct": 0
+      },
+      "P1303": {
+        "n": 297,
+        "correct": 59
+      },
+      "P131": {
+        "n": 12,
+        "correct": 0
+      },
+      "P135": {
+        "n": 19,
+        "correct": 0
+      },
+      "P136": {
+        "n": 591,
+        "correct": 312
+      },
+      "P138": {
+        "n": 2,
+        "correct": 0
+      },
+      "P140": {
+        "n": 120,
+        "correct": 5
+      },
+      "P1412": {
+        "n": 598,
+        "correct": 413
+      },
+      "P159": {
+        "n": 8,
+        "correct": 0
+      },
+      "P161": {
+        "n": 448,
+        "correct": 134
+      },
+      "P17": {
+        "n": 79,
+        "correct": 0
+      },
+      "P172": {
+        "n": 132,
+        "correct": 1
+      },
+      "P19": {
+        "n": 339,
+        "correct": 83
+      },
+      "P20": {
+        "n": 260,
+        "correct": 32
+      },
+      "P2348": {
+        "n": 14,
+        "correct": 0
+      },
+      "P26": {
+        "n": 53,
+        "correct": 0
+      },
+      "P264": {
+        "n": 169,
+        "correct": 14
+      },
+      "P27": {
+        "n": 829,
+        "correct": 697
+      },
+      "P30": {
+        "n": 18,
+        "correct": 0
+      },
+      "P3373": {
+        "n": 43,
+        "correct": 0
+      },
+      "P361": {
+        "n": 12,
+        "correct": 0
+      },
+      "P37": {
+        "n": 13,
+        "correct": 0
+      },
+      "P40": {
+        "n": 15,
+        "correct": 0
+      },
+      "P407": {
+        "n": 1,
+        "correct": 0
+      },
+      "P451": {
+        "n": 20,
+        "correct": 0
+      },
+      "P463": {
+        "n": 583,
+        "correct": 251
+      },
+      "P495": {
+        "n": 115,
+        "correct": 1
+      },
+      "P509": {
+        "n": 148,
+        "correct": 7
+      },
+      "P530": {
+        "n": 297,
+        "correct": 54
+      },
+      "P551": {
+        "n": 104,
+        "correct": 0
+      },
+      "P57": {
+        "n": 31,
+        "correct": 0
+      },
+      "P641": {
+        "n": 11,
+        "correct": 0
+      },
+      "P69": {
+        "n": 498,
+        "correct": 186
+      },
+      "P737": {
+        "n": 71,
+        "correct": 0
+      },
+      "P740": {
+        "n": 8,
+        "correct": 0
+      },
+      "P749": {
+        "n": 1,
+        "correct": 0
+      },
+      "P840": {
+        "n": 85,
+        "correct": 1
+      }
+    }
+  },
+  "exact_label_rank": {
+    "mrr": 0.7275350873546975,
+    "hits_at_3": 0.858112695179905
+  },
+  "top_ties": 0
+}

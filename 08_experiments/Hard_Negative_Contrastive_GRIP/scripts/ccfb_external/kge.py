@@ -116,23 +116,23 @@ def check_scores():
     torch.testing.assert_close(test, torch.tensor([rot.cfg['gamma']]), atol=1e-4, rtol=0.)
 
 
-def run(name, dataset):
+def run(name, dataset, *, device='cuda', output_root=RUN):
     start = time.monotonic()
-    out = RUN / name / dataset
+    out = output_root / name / dataset
     out.mkdir(parents=True, exist_ok=True)
     space()
-    cfg = dict(SETTINGS[name], seed=SEED, validate_every=5, patience=6)
+    cfg = dict(SETTINGS[name], seed=SEED, device=device, torch_version=str(torch.__version__), validate_every=5, patience=6)
     data = Data(dataset)
     torch.manual_seed(SEED)
     check_scores()
     torch.manual_seed(SEED)
-    triples = Triples(data, 'cuda')
+    triples = Triples(data, device)
     query = triples.query('validation')
     norm = ref.normalize_answer
     valid_correct = torch.tensor([[norm(r) == norm(s['answer']) for r in s['candidate_relations']]
                                   for s in data.splits['validation']])
     train = triples.train
-    model = Embedding(len(triples.entities), len(data.labels), name, cfg).cuda()
+    model = Embedding(len(triples.entities), len(data.labels), name, cfg).to(device)
     if model.rotate:
         optimizer = torch.optim.Adam(model.parameters(), lr=cfg['lr'])
         known = model.key(*train.unbind(1)).sort().values
@@ -176,7 +176,7 @@ def run(name, dataset):
         save(out/'validation.json', history)
         if stale >= cfg['patience']:
             break
-    model.load_state_dict(torch.load(checkpoint, map_location='cuda', weights_only=True))
+    model.load_state_dict(torch.load(checkpoint, map_location=device, weights_only=True))
     test = triples.predict(model, triples.query('test'))
     finish_ranker(data, out, test.tolist(), dict(method=name, config=cfg,
                   best_epoch=chosen, validation_correct=best, checkpoint_sha256=digest(checkpoint),

@@ -1,0 +1,124 @@
+{
+  "dataset": "wn18rr",
+  "sha256": "8afcb11652ab6fa6b1dc35b7eec7d2bd079e423ac5e7dcd3a3b71d2558c09657",
+  "train_edges": 86835,
+  "train_labels": 11,
+  "n_validation": 3034,
+  "n_test": 3134,
+  "excluded": null,
+  "choices": 11,
+  "cold_test": 210,
+  "test_relations": 11,
+  "source_sha256": "7b4376f82cd1d2b7bee5b38abcfac8770fc7c4edaccc307a348aa463005b24d8",
+  "first_listed": {
+    "n": 3134,
+    "correct": 302,
+    "micro_accuracy": 0.09636247606892151,
+    "relation_macro_accuracy": 0.1182807931126313,
+    "n_test_relations": 11,
+    "by_relation": {
+      "_also_see": {
+        "n": 56,
+        "correct": 4
+      },
+      "_derivationally_related_form": {
+        "n": 1074,
+        "correct": 107
+      },
+      "_has_part": {
+        "n": 172,
+        "correct": 11
+      },
+      "_hypernym": {
+        "n": 1251,
+        "correct": 124
+      },
+      "_instance_hypernym": {
+        "n": 122,
+        "correct": 12
+      },
+      "_member_meronym": {
+        "n": 253,
+        "correct": 21
+      },
+      "_member_of_domain_region": {
+        "n": 26,
+        "correct": 2
+      },
+      "_member_of_domain_usage": {
+        "n": 24,
+        "correct": 3
+      },
+      "_similar_to": {
+        "n": 3,
+        "correct": 1
+      },
+      "_synset_domain_topic_of": {
+        "n": 114,
+        "correct": 11
+      },
+      "_verb_group": {
+        "n": 39,
+        "correct": 6
+      }
+    }
+  },
+  "most_frequent": {
+    "n": 3134,
+    "correct": 1251,
+    "micro_accuracy": 0.3991703892788768,
+    "relation_macro_accuracy": 0.09090909090909091,
+    "n_test_relations": 11,
+    "by_relation": {
+      "_also_see": {
+        "n": 56,
+        "correct": 0
+      },
+      "_derivationally_related_form": {
+        "n": 1074,
+        "correct": 0
+      },
+      "_has_part": {
+        "n": 172,
+        "correct": 0
+      },
+      "_hypernym": {
+        "n": 1251,
+        "correct": 1251
+      },
+      "_instance_hypernym": {
+        "n": 122,
+        "correct": 0
+      },
+      "_member_meronym": {
+        "n": 253,
+        "correct": 0
+      },
+      "_member_of_domain_region": {
+        "n": 26,
+        "correct": 0
+      },
+      "_member_of_domain_usage": {
+        "n": 24,
+        "correct": 0
+      },
+      "_similar_to": {
+        "n": 3,
+        "correct": 0
+      },
+      "_synset_domain_topic_of": {
+        "n": 114,
+        "correct": 0
+      },
+      "_verb_group": {
+        "n": 39,
+        "correct": 0
+      }
+    }
+  },
+  "exact_label_rank": {
+    "mrr": 0.630792368483817,
+    "hits_at_3": 0.822590938098277
+  },
+  "top_ties": 0
+}

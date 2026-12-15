@@ -1,0 +1,902 @@
+{
+  "job": {
+    "dataset": "nell23k",
+    "sha256": "5f383019fa87e4c3490174c551395121762ae2b47eebc86a92d6ba84e878bc53",
+    "train_edges": 24321,
+    "train_labels": 198,
+    "n_validation": 4951,
+    "n_test": 4943,
+    "excluded": "nell23k:test:4943",
+    "choices": 10,
+    "cold_test": 5,
+    "test_relations": 193,
+    "method": "complex",
+    "config": {
+      "dim": 256,
+      "epochs": 100,
+      "batch": 1024,
+      "lr": 0.1,
+      "n3": 0.005,
+      "objective": "bidirectional multiclass CE",
+      "optimizer": "Adagrad",
+      "seed": 2026,
+      "device": "cpu",
+      "torch_version": "2.14.0",
+      "validate_every": 5,
+      "patience": 6
+    },
+    "best_epoch": 5,
+    "validation_correct": 4178,
+    "checkpoint_sha256": "ce5443b07398d4178d5e5bbf213cfd26ce1c715bbae561c4d742ab552136e260",
+    "seconds": 129.43,
+    "source_sha256": "e298e404adf8fe5e8e86e90f5f0e580a11888aa7383ea8260acb29bf943c7fc7",
+    "data_code_sha256": "a4cc7d89b155348b9092c23ecd65c9e0e380b8b8efc2ed1807cc63f80fd1595d",
+    "prediction_sha256": "0909f0365027c603e7a5989584589bc9764cbbf68d076ed0ab520a4a6a43f2db",
+    "micro": 0.8310742464090634,
+    "macro": 0.7837875530717503,
+    "all_rows_top_ties": 0,
+    "all_rows_correct": 4108
+  },
+  "validation": [
+    {
+      "epoch": 1,
+      "loss": 8.624500174746105,
+      "validation_correct": 3772,
+      "n": 4951,
+      "best_epoch": 1,
+      "seconds": 5.82
+    },
+    {
+      "epoch": 5,
+      "loss": 2.296915474281485,
+      "validation_correct": 4178,
+      "n": 4951,
+      "best_epoch": 5,
+      "seconds": 19.17
+    },
+    {
+      "epoch": 10,
+      "loss": 1.9627912863369106,
+      "validation_correct": 4171,
+      "n": 4951,
+      "best_epoch": 5,
+      "seconds": 36.13
+    },
+    {
+      "epoch": 15,
+      "loss": 1.8730016626577854,
+      "validation_correct": 4171,
+      "n": 4951,
+      "best_epoch": 5,
+      "seconds": 53.77
+    },
+    {
+      "epoch": 20,
+      "loss": 1.8252816817256692,
+      "validation_correct": 4158,
+      "n": 4951,
+      "best_epoch": 5,
+      "seconds": 72.04
+    },
+    {
+      "epoch": 25,
+      "loss": 1.7940083929525925,
+      "validation_correct": 4166,
+      "n": 4951,
+      "best_epoch": 5,
+      "seconds": 91.98
+    },
+    {
+      "epoch": 30,
+      "loss": 1.7712684318592986,
+      "validation_correct": 4160,
+      "n": 4951,
+      "best_epoch": 5,
+      "seconds": 110.44
+    },
+    {
+      "epoch": 35,
+      "loss": 1.7541498987500515,
+      "validation_correct": 4161,
+      "n": 4951,
+      "best_epoch": 5,
+      "seconds": 129.34
+    }
+  ],
+  "candidate_top1": {
+    "n": 4943,
+    "correct": 4108,
+    "micro_accuracy": 0.8310742464090634,
+    "relation_macro_accuracy": 0.7837875530717503,
+    "n_test_relations": 193,
+    "by_relation": {
+      "concept:academicfieldconcernssubject": {
+        "n": 2,
+        "correct": 2
+      },
+      "concept:academicfieldsuchasacademicfield": {
+        "n": 15,
+        "correct": 14
+      },
+      "concept:academicprogramatuniversity": {
+        "n": 25,
+        "correct": 22
+      },
+      "concept:acquired": {
+        "n": 5,
+        "correct": 2
+      },
+      "concept:actorstarredinmovie": {
+        "n": 1,
+        "correct": 1
+      },
+      "concept:agentactsinlocation": {
+        "n": 56,
+        "correct": 37
+      },
+      "concept:agentbelongstoorganization": {
+        "n": 13,
+        "correct": 8
+      },
+      "concept:agentcollaborateswithagent": {
+        "n": 55,
+        "correct": 28
+      },
+      "concept:agentcompeteswithagent": {
+        "n": 54,
+        "correct": 33
+      },
+      "concept:agentcontributedtocreativework": {
+        "n": 8,
+        "correct": 6
+      },
+      "concept:agentcontrols": {
+        "n": 46,
+        "correct": 24
+      },
+      "concept:agentcreated": {
+        "n": 58,
+        "correct": 55
+      },
+      "concept:agentinvolvedwithitem": {
+        "n": 38,
+        "correct": 34
+      },
+      "concept:agentparticipatedinevent": {
+        "n": 52,
+        "correct": 45
+      },
+      "concept:agriculturalproductcamefromcountry": {
+        "n": 15,
+        "correct": 12
+      },
+      "concept:agriculturalproductcomingfromvertebrate": {
+        "n": 2,
+        "correct": 0
+      },
+      "concept:agriculturalproductcontainchemical": {
+        "n": 13,
+        "correct": 10
+      },
+      "concept:agriculturalproductcookedwithagriculturalproduct": {
+        "n": 66,
+        "correct": 59
+      },
+      "concept:agriculturalproductcutintogeometricshape": {
+        "n": 9,
+        "correct": 9
+      },
+      "concept:agriculturalproductgrowinginstateorprovince": {
+        "n": 5,
+        "correct": 4
+      },
+      "concept:agriculturalproductgrowninlandscapefeatures": {
+        "n": 1,
+        "correct": 0
+      },
+      "concept:agriculturalproductincludingagriculturalproduct": {
+        "n": 19,
+        "correct": 13
+      },
+      "concept:agriculturalproducttoattractinsect": {
+        "n": 9,
+        "correct": 4
+      },
+      "concept:airportincity": {
+        "n": 3,
+        "correct": 3
+      },
+      "concept:animaldevelopdisease": {
+        "n": 25,
+        "correct": 21
+      },
+      "concept:animaleatfood": {
+        "n": 6,
+        "correct": 5
+      },
+      "concept:animaleatvegetable": {
+        "n": 8,
+        "correct": 4
+      },
+      "concept:animalistypeofanimal": {
+        "n": 77,
+        "correct": 60
+      },
+      "concept:animalpreyson": {
+        "n": 85,
+        "correct": 64
+      },
+      "concept:animalsuchasfish": {
+        "n": 10,
+        "correct": 9
+      },
+      "concept:animalsuchasinsect": {
+        "n": 25,
+        "correct": 14
+      },
+      "concept:animalsuchasinvertebrate": {
+        "n": 16,
+        "correct": 8
+      },
+      "concept:animalthatfeedoninsect": {
+        "n": 33,
+        "correct": 16
+      },
+      "concept:arterycalledartery": {
+        "n": 5,
+        "correct": 4
+      },
+      "concept:arthropodandotherarthropod": {
+        "n": 20,
+        "correct": 13
+      },
+      "concept:arthropodcalledarthropod": {
+        "n": 22,
+        "correct": 5
+      },
+      "concept:atdate": {
+        "n": 866,
+        "correct": 832
+      },
+      "concept:athletebeatathlete": {
+        "n": 10,
+        "correct": 9
+      },
+      "concept:athleteflyouttosportsteamposition": {
+        "n": 30,
+        "correct": 30
+      },
+      "concept:athletehomestadium": {
+        "n": 11,
+        "correct": 11
+      },
+      "concept:athleteinjuredhisbodypart": {
+        "n": 11,
+        "correct": 11
+      },
+      "concept:athleteledsportsteam": {
+        "n": 13,
+        "correct": 5
+      },
+      "concept:athleteplaysforteam": {
+        "n": 24,
+        "correct": 13
+      },
+      "concept:athleteplaysinleague": {
+        "n": 27,
+        "correct": 26
+      },
+      "concept:athleteplayssport": {
+        "n": 23,
+        "correct": 21
+      },
+      "concept:athleteplayssportsteamposition": {
+        "n": 7,
+        "correct": 7
+      },
+      "concept:athletewinsawardtrophytournament": {
+        "n": 6,
+        "correct": 6
+      },
+      "concept:atlocation": {
+        "n": 125,
+        "correct": 101
+      },
+      "concept:attractionofcity": {
+        "n": 1,
+        "correct": 1
+      },
+      "concept:automakerproducesmodel": {
+        "n": 7,
+        "correct": 5
+      },
+      "concept:automobilemakercardealersinstateorprovince": {
+        "n": 6,
+        "correct": 5
+      },
+      "concept:automobilemakerdealersincity": {
+        "n": 15,
+        "correct": 12
+      },
+      "concept:automobilemakerdealersincountry": {
+        "n": 8,
+        "correct": 7
+      },
+      "concept:awardtrophytournamentisthechampionshipgameofthenationalsport": {
+        "n": 2,
+        "correct": 2
+      },
+      "concept:bacteriaisthecausativeagentofphysiologicalcondition": {
+        "n": 2,
+        "correct": 2
+      },
+      "concept:bakedgoodservedwithbeverage": {
+        "n": 18,
+        "correct": 18
+      },
+      "concept:bankbankincountry": {
+        "n": 25,
+        "correct": 25
+      },
+      "concept:bankboughtbank": {
+        "n": 3,
+        "correct": 3
+      },
+      "concept:beveragecontainsprotein": {
+        "n": 1,
+        "correct": 1
+      },
+      "concept:beveragemadefrombeverage": {
+        "n": 13,
+        "correct": 12
+      },
+      "concept:bodypartcontainsbodypart": {
+        "n": 35,
+        "correct": 35
+      },
+      "concept:bookwriter": {
+        "n": 25,
+        "correct": 21
+      },
+      "concept:buildingfeaturemadefrombuildingmaterial": {
+        "n": 3,
+        "correct": 3
+      },
+      "concept:buildinglocatedincity": {
+        "n": 7,
+        "correct": 6
+      },
+      "concept:ceoof": {
+        "n": 11,
+        "correct": 8
+      },
+      "concept:chemicalistypeofchemical": {
+        "n": 77,
+        "correct": 77
+      },
+      "concept:cityalsoknownas": {
+        "n": 6,
+        "correct": 4
+      },
+      "concept:citycapitalofcountry": {
+        "n": 5,
+        "correct": 4
+      },
+      "concept:cityliesonriver": {
+        "n": 29,
+        "correct": 22
+      },
+      "concept:citylocatedincountry": {
+        "n": 13,
+        "correct": 6
+      },
+      "concept:citylocatedingeopoliticallocation": {
+        "n": 4,
+        "correct": 2
+      },
+      "concept:citylocatedinstate": {
+        "n": 23,
+        "correct": 15
+      },
+      "concept:clothingmadefromplant": {
+        "n": 4,
+        "correct": 3
+      },
+      "concept:clothingtogowithclothing": {
+        "n": 135,
+        "correct": 134
+      },
+      "concept:coachesinleague": {
+        "n": 2,
+        "correct": 2
+      },
+      "concept:coachesteam": {
+        "n": 5,
+        "correct": 0
+      },
+      "concept:coachwontrophy": {
+        "n": 14,
+        "correct": 13
+      },
+      "concept:companyalsoknownas": {
+        "n": 3,
+        "correct": 1
+      },
+      "concept:companyeconomicsector": {
+        "n": 30,
+        "correct": 24
+      },
+      "concept:competeswith": {
+        "n": 43,
+        "correct": 36
+      },
+      "concept:conceptprerequisiteof": {
+        "n": 8,
+        "correct": 7
+      },
+      "concept:countryalsoknownas": {
+        "n": 26,
+        "correct": 18
+      },
+      "concept:countrycurrency": {
+        "n": 9,
+        "correct": 9
+      },
+      "concept:countrylocatedingeopoliticallocation": {
+        "n": 45,
+        "correct": 41
+      },
+      "concept:drughassideeffect": {
+        "n": 11,
+        "correct": 11
+      },
+      "concept:drugpossiblytreatsphysiologicalcondition": {
+        "n": 6,
+        "correct": 6
+      },
+      "concept:drugworkedonbyagent": {
+        "n": 6,
+        "correct": 6
+      },
+      "concept:emotionassociatedwithdisease": {
+        "n": 12,
+        "correct": 11
+      },
+      "concept:fatherofperson": {
+        "n": 3,
+        "correct": 3
+      },
+      "concept:fishservedwithfood": {
+        "n": 5,
+        "correct": 5
+      },
+      "concept:foodcancausedisease": {
+        "n": 10,
+        "correct": 6
+      },
+      "concept:fooddecreasestheriskofdisease": {
+        "n": 11,
+        "correct": 10
+      },
+      "concept:furniturefoundinroom": {
+        "n": 74,
+        "correct": 72
+      },
+      "concept:hashusband": {
+        "n": 1,
+        "correct": 1
+      },
+      "concept:hasofficeincity": {
+        "n": 62,
+        "correct": 49
+      },
+      "concept:hasofficeincountry": {
+        "n": 28,
+        "correct": 19
+      },
+      "concept:hassibling": {
+        "n": 2,
+        "correct": 2
+      },
+      "concept:hasspouse": {
+        "n": 5,
+        "correct": 4
+      },
+      "concept:haswife": {
+        "n": 1,
+        "correct": 1
+      },
+      "concept:headquarteredin": {
+        "n": 13,
+        "correct": 5
+      },
+      "concept:hobbiessuchashobbies": {
+        "n": 4,
+        "correct": 4
+      },
+      "concept:invertebratefeedonfood": {
+        "n": 9,
+        "correct": 6
+      },
+      "concept:ismultipleof": {
+        "n": 2,
+        "correct": 1
+      },
+      "concept:istallerthan": {
+        "n": 10,
+        "correct": 8
+      },
+      "concept:itemfoundinroom": {
+        "n": 86,
+        "correct": 82
+      },
+      "concept:journalistwritesforpublication": {
+        "n": 21,
+        "correct": 19
+      },
+      "concept:languageofcountry": {
+        "n": 18,
+        "correct": 15
+      },
+      "concept:languageofuniversity": {
+        "n": 8,
+        "correct": 8
+      },
+      "concept:leaguestadiums": {
+        "n": 9,
+        "correct": 9
+      },
+      "concept:locationlocatedwithinlocation": {
+        "n": 73,
+        "correct": 51
+      },
+      "concept:mammalsuchasmammal": {
+        "n": 17,
+        "correct": 17
+      },
+      "concept:motherofperson": {
+        "n": 3,
+        "correct": 1
+      },
+      "concept:museumincity": {
+        "n": 1,
+        "correct": 1
+      },
+      "concept:musicartistgenre": {
+        "n": 11,
+        "correct": 10
+      },
+      "concept:musicgenressuchasmusicgenres": {
+        "n": 5,
+        "correct": 4
+      },
+      "concept:musicianinmusicartist": {
+        "n": 4,
+        "correct": 4
+      },
+      "concept:musicianplaysinstrument": {
+        "n": 11,
+        "correct": 9
+      },
+      "concept:mutualproxyfor": {
+        "n": 99,
+        "correct": 60
+      },
+      "concept:newspaperincity": {
+        "n": 4,
+        "correct": 3
+      },
+      "concept:objectfoundinscene": {
+        "n": 2,
+        "correct": 2
+      },
+      "concept:objectpartofobject": {
+        "n": 1,
+        "correct": 1
+      },
+      "concept:organizationacronymhasname": {
+        "n": 3,
+        "correct": 2
+      },
+      "concept:organizationalsoknownas": {
+        "n": 11,
+        "correct": 5
+      },
+      "concept:organizationdissolvedatdate": {
+        "n": 11,
+        "correct": 11
+      },
+      "concept:organizationheadquarteredincity": {
+        "n": 14,
+        "correct": 7
+      },
+      "concept:organizationheadquarteredincountry": {
+        "n": 5,
+        "correct": 4
+      },
+      "concept:organizationheadquarteredinstateorprovince": {
+        "n": 8,
+        "correct": 8
+      },
+      "concept:organizationhiredperson": {
+        "n": 26,
+        "correct": 14
+      },
+      "concept:organizationterminatedperson": {
+        "n": 14,
+        "correct": 6
+      },
+      "concept:parentofperson": {
+        "n": 9,
+        "correct": 8
+      },
+      "concept:parkincity": {
+        "n": 1,
+        "correct": 0
+      },
+      "concept:personalsoknownas": {
+        "n": 14,
+        "correct": 14
+      },
+      "concept:personbelongstoorganization": {
+        "n": 25,
+        "correct": 16
+      },
+      "concept:personbornincity": {
+        "n": 16,
+        "correct": 15
+      },
+      "concept:personborninlocation": {
+        "n": 19,
+        "correct": 18
+      },
+      "concept:personchargedwithcrime": {
+        "n": 7,
+        "correct": 7
+      },
+      "concept:persondiedincountry": {
+        "n": 3,
+        "correct": 3
+      },
+      "concept:persongraduatedfromuniversity": {
+        "n": 45,
+        "correct": 34
+      },
+      "concept:persongraduatedschool": {
+        "n": 21,
+        "correct": 18
+      },
+      "concept:personhascitizenship": {
+        "n": 19,
+        "correct": 17
+      },
+      "concept:personhasjobposition": {
+        "n": 11,
+        "correct": 11
+      },
+      "concept:personhasresidenceingeopoliticallocation": {
+        "n": 11,
+        "correct": 7
+      },
+      "concept:personleadsgeopoliticalorganization": {
+        "n": 6,
+        "correct": 3
+      },
+      "concept:personleadsorganization": {
+        "n": 21,
+        "correct": 10
+      },
+      "concept:personmovedtostateorprovince": {
+        "n": 9,
+        "correct": 6
+      },
+      "concept:plantgrowinginplant": {
+        "n": 3,
+        "correct": 3
+      },
+      "concept:plantincludeplant": {
+        "n": 16,
+        "correct": 15
+      },
+      "concept:plantrepresentemotion": {
+        "n": 2,
+        "correct": 2
+      },
+      "concept:politicianholdsoffice": {
+        "n": 13,
+        "correct": 10
+      },
+      "concept:politicianrepresentslocation": {
+        "n": 20,
+        "correct": 10
+      },
+      "concept:politicianusendorsedbypoliticianus": {
+        "n": 48,
+        "correct": 46
+      },
+      "concept:politicianusholdsoffice": {
+        "n": 17,
+        "correct": 16
+      },
+      "concept:politicianusmemberofpoliticalgroup": {
+        "n": 5,
+        "correct": 4
+      },
+      "concept:producesproduct": {
+        "n": 11,
+        "correct": 9
+      },
+      "concept:professionistypeofprofession": {
+        "n": 132,
+        "correct": 128
+      },
+      "concept:professionusestool": {
+        "n": 14,
+        "correct": 14
+      },
+      "concept:proxyfor": {
+        "n": 162,
+        "correct": 121
+      },
+      "concept:riveremptiesintoriver": {
+        "n": 7,
+        "correct": 6
+      },
+      "concept:specializationof": {
+        "n": 12,
+        "correct": 7
+      },
+      "concept:sportfansincountry": {
+        "n": 10,
+        "correct": 9
+      },
+      "concept:sporthassportsteamposition": {
+        "n": 5,
+        "correct": 5
+      },
+      "concept:sportschoolincountry": {
+        "n": 14,
+        "correct": 12
+      },
+      "concept:sportsgamesport": {
+        "n": 3,
+        "correct": 3
+      },
+      "concept:sportsgameteam": {
+        "n": 47,
+        "correct": 42
+      },
+      "concept:sportsgamewinner": {
+        "n": 4,
+        "correct": 2
+      },
+      "concept:sportusesequipment": {
+        "n": 13,
+        "correct": 13
+      },
+      "concept:sportusesstadium": {
+        "n": 6,
+        "correct": 6
+      },
+      "concept:stadiumlocatedincity": {
+        "n": 2,
+        "correct": 2
+      },
+      "concept:statehascapital": {
+        "n": 3,
+        "correct": 0
+      },
+      "concept:statelocatedincountry": {
+        "n": 6,
+        "correct": 6
+      },
+      "concept:statelocatedingeopoliticallocation": {
+        "n": 47,
+        "correct": 44
+      },
+      "concept:stateorprovinceisborderedbystateorprovince": {
+        "n": 5,
+        "correct": 0
+      },
+      "concept:subpartof": {
+        "n": 117,
+        "correct": 81
+      },
+      "concept:subpartoforganization": {
+        "n": 44,
+        "correct": 30
+      },
+      "concept:synonymfor": {
+        "n": 25,
+        "correct": 14
+      },
+      "concept:teamalsoknownas": {
+        "n": 9,
+        "correct": 4
+      },
+      "concept:teamhomestadium": {
+        "n": 7,
+        "correct": 2
+      },
+      "concept:teamplaysagainstteam": {
+        "n": 252,
+        "correct": 236
+      },
+      "concept:teamplaysincity": {
+        "n": 16,
+        "correct": 7
+      },
+      "concept:teamplaysinleague": {
+        "n": 27,
+        "correct": 23
+      },
+      "concept:teamplayssport": {
+        "n": 14,
+        "correct": 11
+      },
+      "concept:teamwontrophy": {
+        "n": 20,
+        "correct": 20
+      },
+      "concept:televisionstationaffiliatedwith": {
+        "n": 8,
+        "correct": 8
+      },
+      "concept:televisionstationincity": {
+        "n": 5,
+        "correct": 2
+      },
+      "concept:thinghascolor": {
+        "n": 6,
+        "correct": 6
+      },
+      "concept:thinghasshape": {
+        "n": 6,
+        "correct": 6
+      },
+      "concept:topmemberoforganization": {
+        "n": 8,
+        "correct": 5
+      },
+      "concept:touristattractionsuchastouristattraction": {
+        "n": 2,
+        "correct": 2
+      },
+      "concept:transportationincity": {
+        "n": 1,
+        "correct": 0
+      },
+      "concept:visualartistartform": {
+        "n": 4,
+        "correct": 4
+      },
+      "concept:weaponmadeincountry": {
+        "n": 18,
+        "correct": 17
+      },
+      "concept:weaponssuchasweapons": {
+        "n": 2,
+        "correct": 2
+      },
+      "concept:worksfor": {
+        "n": 30,
+        "correct": 19
+      }
+    }
+  },
+  "top_ties": 0,
+  "exact_label_rank": {
+    "mrr": 0.885258293755158,
+    "hits_at_3": 0.922718996560793
+  },
+  "endpoint_coverage": {
+    "seen": {
+      "n": 4938,
+      "correct": 4107
+    },
+    "unseen": {
+      "n": 5,
+      "correct": 1
+    }
+  }
+}
