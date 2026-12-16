@@ -10,6 +10,7 @@ import torch
 import train_listed_contrastive as train
 import eval_listed_decode as decode
 from ccfb_llama_runtime import load_llama
+from hard_negative_grip.scoring import pack_decision_set_rows
 
 MODELS = {'qwen': 'qwen-7b', 'llama': 'llama3-8b'}
 GEN = 1000
@@ -40,8 +41,33 @@ def prepare(data, use_context, out):
         kwargs = dict(question=s['question'], title=data.record.get('title', 'nell23k'))
         a = train.GRIPEvalDataset.template.format(**kwargs) + train.GRIPEvalDataset.answer_format
         b = decode.QUESTION_TEMPLATE.format(**kwargs)
-        require(a == b and s['question'] in a and len(a.encode()) <= 2900, s['question_id'])
+        require(a == b, f"Decoder prompts differ for {s['question_id']}")
+        require(s['question'] in a, f"Question missing from prompt for {s['question_id']}")
     return meta
+
+
+def check_windows(data, tokenizer, model_limit):
+    """Measure the two actual decoder inputs without changing the frozen questions."""
+    rows = data.splits['test']
+    title = data.record.get('title', 'nell23k')
+    limit = min(model_limit, tokenizer.model_max_length or model_limit)
+    inputs = train.GRIPEvalDataset(
+        questions=[s['question'] for s in rows], answers=[s['answer'] for s in rows],
+        tokenizer=tokenizer, graph=data.record['graph'], title=title, no_graph_context=True)
+    max_prompt = max_closed = 0
+    for i, row in enumerate(rows):
+        ids, _, _ = inputs[i]
+        prompt = ids.shape[-1]
+        prefix = decode.format_answer_prefix(
+            tokenizer, title=title, question=row['question'], system_prompt=decode.SYSTEM_PROMPT,
+            question_template=decode.QUESTION_TEMPLATE)
+        packed, _ = pack_decision_set_rows(tokenizer, prefix, row['candidate_relations'])
+        closed = max(map(len, packed))
+        require(max(prompt + GEN, closed) <= limit,
+                f"{row['question_id']} exceeds {limit} tokens (greedy {prompt}+{GEN}, closed {closed})")
+        max_prompt = max(max_prompt, prompt)
+        max_closed = max(max_closed, closed)
+    return dict(limit=limit, longest_prompt=max_prompt, longest_closed=max_closed, reserved_for_generation=GEN)
 
 
 def resume(path, samples):
@@ -91,6 +117,8 @@ def run(method, name):
         train.get_hf_llm_tokenizer = load_llama
     model, tokenizer = train.load_base_model(SimpleNamespace(model_name=model_name, model_cache_dir=str(cache)))
     require(not hasattr(model, 'peft_config') or not model.peft_config, 'unexpected adapter')
+    windows = check_windows(data, tokenizer, model.config.max_position_embeddings)
+    print('Verified token budgets', windows, flush=True)
     samples = data.splits['test']
     full = {s['question_id']: s for s in samples}
     paths = {'closed': out/'predictions_closed_set.jsonl', 'greedy': out/'predictions_correct.jsonl'}
@@ -116,7 +144,7 @@ def run(method, name):
                     require(answer == r['official_response'] and r['official_correct'] ==
                             train.official_exact_match(answer, r['target']), k)
             print(time.strftime('%F %T %z'), kind, len(rows), round(time.monotonic()-start, 2), flush=True)
-    save(out/'complete.json', dict(**meta, prediction_sha256=digest(paths['closed']),
+    save(out/'complete.json', dict(**meta, token_budget=windows, prediction_sha256=digest(paths['closed']),
                                    greedy_sha256=digest(paths['greedy']), seconds=round(time.monotonic()-start, 2)))
 
 
