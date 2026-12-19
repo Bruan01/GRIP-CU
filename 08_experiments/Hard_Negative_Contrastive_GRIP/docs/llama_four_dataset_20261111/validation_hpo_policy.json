@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-11-17T14:02:10.629460+08:00",
+  "authorization": "user 2026-11-17: if results insufficient, use HPO; control external storage and retain paper artifacts",
+  "seed": 2026,
+  "trigger": "initial local SC-CL direct EM <= published GRIP-Llama EM; only after all four main datasets pass completion audit",
+  "adaptive_after_test_exposure": true,
+  "validation_screen_n": 1000,
+  "low_learning_rate": 0.0003,
+  "minimum_high_lambda": 0.25,
+  "rung_steps": [
+    16,
+    32,
+    64,
+    120
+  ],
+  "keep_after_rung": [
+    2,
+    1,
+    1,
+    1
+  ],
+  "models_trained_per_rung": [
+    4,
+    2,
+    1,
+    1
+  ],
+  "maximum_optimizer_steps_per_dataset": 184,
+  "full_validation_steps": [
+    64,
+    120
+  ],
+  "minimum_validation_gain": 0.002,
+  "dataset_hours": 72,
+  "total_hours": 144,
+  "storage_limit_gib": 6,
+  "e_launch_gib": 8,
+  "e_runtime_gib": 4,
+  "c_launch_gib": 20,
+  "c_runtime_gib": 1,
+  "resource_wait_seconds": 1200,
+  "final_test_limit_per_dataset": 1,
+  "selection_metric": "validation free-generation exact match only",
+  "fixed": [
+    "base Llama weights",
+    "Stage1 adapter",
+    "frozen B1 teacher",
+    "candidate bank",
+    "data",
+    "rank/alpha/modules",
+    "temperature",
+    "weight decay",
+    "seed",
+    "generation decoder",
+    "scheduler horizon"
+  ],
+  "retention": "retain all trial final adapters, finalist64/120 and winner; one active recovery point per surviving trial; prune only own completed intermediate checkpoint tensors after adapter identity audit; retain params/logs/metrics/validation and selected-test predictions/hashes/cleanup receipts; never remove parent artifacts",
+  "reporting": "adaptive_hpo exports remain separate; main table and failed original scores are preserved; do not reopen the same dataset after selected test"
+}

@@ -1,0 +1,12 @@
+﻿dataset,method,QA,candidate_slots,verified_pair_slots,unresolved_pair_slots,train_known_hits,heldout_known_hits,heldout_hit_percent_verified_slots,QA_with_heldout_overlap,normalized_alias_only_slots,identity_scope
+fb15k237_2,full,3109,27981,27981,0,0,0,0.0,0,0,exact mapped surface labels; unresolved entities are not assumed negative
+fb15k237_2,random9,3109,27981,27981,0,0,0,0.0,0,0,exact mapped surface labels; unresolved entities are not assumed negative
+fb15k237_2,frequency_matched,3109,27981,27981,0,0,0,0.0,0,0,exact mapped surface labels; unresolved entities are not assumed negative
+fb15k237_2,frequency_only,3109,27981,27981,0,0,0,0.0,0,0,exact mapped surface labels; unresolved entities are not assumed negative
+nell23k,full,2974,26766,26766,0,0,11,0.04109691399536726,11,0,exact mapped surface labels; unresolved entities are not assumed negative
+nell23k,random9,2974,26766,26766,0,0,1,0.0037360830904879325,1,0,exact mapped surface labels; unresolved entities are not assumed negative
+nell23k,frequency_matched,2974,26766,26766,0,0,6,0.022416498542927595,6,0,exact mapped surface labels; unresolved entities are not assumed negative
+wn18rr,full,2709,24381,23886,495,0,2,0.008373105584861425,2,0,exact mapped surface labels; unresolved entities are not assumed negative
+wn18rr,random9,2709,24381,23886,495,0,2,0.008373105584861425,2,0,exact mapped surface labels; unresolved entities are not assumed negative
+wn18rr,frequency_matched,2709,24381,23886,495,0,2,0.008373105584861425,2,0,exact mapped surface labels; unresolved entities are not assumed negative
+codexm,full,2715,24435,24435,0,0,2,0.008184980560671169,2,0,exact mapped surface labels; unresolved entities are not assumed negative

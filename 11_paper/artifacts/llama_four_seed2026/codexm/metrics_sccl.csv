@@ -1,0 +1,2 @@
+dataset,method,n,direct_em_percent,h1_percent,mrr_percent,h3_percent
+codexm,sccl,10311,94.87925516438754,95.96547376588109,97.80456378070576,99.67025506740374

@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-17T14:10:37.438753+08:00",
+  "session": "llama_followup_20261117",
+  "argv": [
+    "/home/kieran/miniconda3/envs/guardenv/bin/python",
+    "-u",
+    "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/controller.py",
+    "--campaign",
+    "/home/kieran/grip-cu-runs/llama_four_20261111",
+    "--paper-export",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/11_paper/artifacts/llama_four_seed2026",
+    "--out",
+    "/home/kieran/grip-cu-runs/llama_validation_followup_20261117",
+    "--storage",
+    "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117",
+    "--policy",
+    "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/policy.json"
+  ],
+  "controller_sha256": "639c8f5a505618e47798b780223d5314db38aa65b123b4c005cb12aace76ed4b",
+  "policy_sha256": "982176fb03d00ba33c90cb667a633b44f6c3dc8a0acc4af3b1edae1783e31fff",
+  "parent_campaign": "/home/kieran/grip-cu-runs/llama_four_20261111",
+  "storage_root": "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117",
+  "main_training_untouched": true,
+  "GPU_search_started": false,
+  "state": "standby_until_all_main_results_audited",
+  "pid": 2981821
+}

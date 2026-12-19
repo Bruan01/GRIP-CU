@@ -1,0 +1,13 @@
+{
+  "schema": "fb-inference-audit-completion-v1",
+  "status": "validated_and_written_back",
+  "completed_at_local": "2026-12-09T17:27:27+08:00",
+  "branch": "caiyang-method",
+  "campaign_jobs_completed": 25,
+  "campaign_jobs_expected": 25,
+  "results_md_sha256": "0e9d11599c09d24342b535fcba5c6c55cc0c19b2600387228ebd09845caf6de6",
+  "phase1_csv_sha256": "fc25dbb6008c1b18df3b192bb3bf40b93ea4e5700db564b2b7cb9afbedd027b5",
+  "multiseed_csv_sha256": "cb29f8c1a9132eb58d6a0b88be10d3e7996bcc876ecdfe83b07439836bbcb3ad",
+  "statistics_sha256": "fcd577be068da1e4d1d1f109a1ca6f563e23b7901f55e555a2eaf452b5facc11",
+  "phase2_training_started": false
+}

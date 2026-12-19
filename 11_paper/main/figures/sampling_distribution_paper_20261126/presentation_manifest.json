@@ -1,0 +1,19 @@
+{
+  "display_only": true,
+  "excluded_method": "quota_observed",
+  "surface": "appendix",
+  "source_builder": "11_paper/main/figures/sampling_distribution_seed2026/build_figures.py",
+  "wrapper": "11_paper/tools/build_manuscript_presentation_figures_20261126.py",
+  "claim": "Descriptive sampling diagnostics of the displayed, retained methods; no causal attribution.",
+  "render_inspection": "passed; embedded final PDF pages inspected",
+  "exports_sha256": {
+    "distribution_codexm.pdf": "2c11d0ae39b0b93eee3dfccd5dd02633147d687ea82165edd83ad50d0a7318b8",
+    "distribution_fb15k237_2.pdf": "ffdcff7ad526dcf10f425ed67e093793f9357e25bfaad3e26abfc34bb207684e",
+    "distribution_nell23k.pdf": "a7fc443a47031f558198358fb84efca4bbab589e36fdef5ca3611ef3e947ff76",
+    "distribution_wn18rr.pdf": "8596cfb11c2b9b621ce57cb4ffdd4d5b348835cb4fff7dfdfdcced94c72f12a0",
+    "fig01_cumulative_four_datasets.pdf": "407ca27152f414be11fe739ab928d3fdd312d1b10ebaa7bdfcc8ba76291238fa",
+    "fig02_distribution_distance.pdf": "2e3c8b1c1655e77da7e7ae912d30ade18be3b00f6a6fe509e9b629658dc87dc0",
+    "sampling_distributions_all.pdf": "789c6c54baca7689d69b2f7abeee5b965dbc7dc18af4acd568f255ec0ca60513"
+  },
+  "review_record": "11_paper/artifacts/manuscript_presentation_20261126/render_review.json"
+}

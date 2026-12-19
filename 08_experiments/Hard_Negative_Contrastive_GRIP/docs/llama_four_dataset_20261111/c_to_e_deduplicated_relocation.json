@@ -1,0 +1,102 @@
+{
+  "status": "completed",
+  "reason": "9.7GiB C reserve was insufficient at model load: observed transient free C 0.64GiB; preserve and deduplicate same-byte project weights",
+  "planned_files": [
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/codexm_taskfile_3090/stage1_checkpoints/checkpoint-450/mylora/adapter_model.safetensors",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/codexm_taskfile_3090/stage1_checkpoints/checkpoint-461/mylora/adapter_model.safetensors",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/codexm_taskfile_3090/stage2_adapter/adapter_model.safetensors",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/codexm_taskfile_3090/stage2_checkpoints/checkpoint-125/adapter_model.safetensors",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/codexm_taskfile_3090/stage2_checkpoints/checkpoint-125/mylora/adapter_model.safetensors",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/wn18rr_taskfile_3090/stage2_adapter/adapter_model.safetensors",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/b1/stage1_checkpoints/checkpoint-570/mylora/adapter_model.safetensors",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/b1/stage1_checkpoints/checkpoint-578/mylora/adapter_model.safetensors",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/b1/stage2_adapter/adapter_model.safetensors",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/b1/stage2_checkpoints/checkpoint-120/mylora/adapter_model.safetensors"
+  ],
+  "files": [
+    {
+      "original": "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/codexm_taskfile_3090/stage1_checkpoints/checkpoint-450/mylora/adapter_model.safetensors",
+      "destination": "/mnt/e/GRIP-CU/artifacts/storage_relocation_20261111/5b8535748c317d0f3be0aa02d2dae744caacc3124d58630efc70c956d52537cb.safetensors",
+      "sha256": "5b8535748c317d0f3be0aa02d2dae744caacc3124d58630efc70c956d52537cb",
+      "bytes": 2204583480,
+      "deduplicated_same_bytes": false,
+      "original_path_accessible": true
+    },
+    {
+      "original": "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/codexm_taskfile_3090/stage1_checkpoints/checkpoint-461/mylora/adapter_model.safetensors",
+      "destination": "/mnt/e/GRIP-CU/artifacts/storage_relocation_20261111/codexm_s1.safetensors",
+      "sha256": "b73f08325cc812c5230b5d7891d6adea3f1c5b0e211a164c2fefa9b444eb8785",
+      "bytes": 2204583480,
+      "deduplicated_same_bytes": true,
+      "original_path_accessible": true
+    },
+    {
+      "original": "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/codexm_taskfile_3090/stage2_adapter/adapter_model.safetensors",
+      "destination": "/mnt/e/GRIP-CU/artifacts/storage_relocation_20261111/d1c207d0633b4f676b7e040bbbc3dd9e9f775e8e65208e230859b486139e76ee.safetensors",
+      "sha256": "d1c207d0633b4f676b7e040bbbc3dd9e9f775e8e65208e230859b486139e76ee",
+      "bytes": 2204583480,
+      "deduplicated_same_bytes": false,
+      "original_path_accessible": true
+    },
+    {
+      "original": "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/codexm_taskfile_3090/stage2_checkpoints/checkpoint-125/adapter_model.safetensors",
+      "destination": "/mnt/e/GRIP-CU/artifacts/storage_relocation_20261111/849684150cabf412d2629379069297f241fe8d5dfc6c2e3c93ae5c6278ed10ac.safetensors",
+      "sha256": "849684150cabf412d2629379069297f241fe8d5dfc6c2e3c93ae5c6278ed10ac",
+      "bytes": 2204583480,
+      "deduplicated_same_bytes": false,
+      "original_path_accessible": true
+    },
+    {
+      "original": "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/codexm_taskfile_3090/stage2_checkpoints/checkpoint-125/mylora/adapter_model.safetensors",
+      "destination": "/mnt/e/GRIP-CU/artifacts/storage_relocation_20261111/d1c207d0633b4f676b7e040bbbc3dd9e9f775e8e65208e230859b486139e76ee.safetensors",
+      "sha256": "d1c207d0633b4f676b7e040bbbc3dd9e9f775e8e65208e230859b486139e76ee",
+      "bytes": 2204583480,
+      "deduplicated_same_bytes": true,
+      "original_path_accessible": true
+    },
+    {
+      "original": "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/outputs/paper_runs/wn18rr_taskfile_3090/stage2_adapter/adapter_model.safetensors",
+      "destination": "/mnt/e/GRIP-CU/artifacts/storage_relocation_20261111/329fd641e9ec681e942cb80358ee887a4868ccd02b39c18d87bb01f9eaff86b5.safetensors",
+      "sha256": "329fd641e9ec681e942cb80358ee887a4868ccd02b39c18d87bb01f9eaff86b5",
+      "bytes": 2355972056,
+      "deduplicated_same_bytes": false,
+      "original_path_accessible": true
+    },
+    {
+      "original": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/b1/stage1_checkpoints/checkpoint-570/mylora/adapter_model.safetensors",
+      "destination": "/mnt/e/GRIP-CU/artifacts/storage_relocation_20261111/1bf9dadcb71018fa0e4cb78172df580631f8b91ea0d4cb8c6ff42f5a38300b52.safetensors",
+      "sha256": "1bf9dadcb71018fa0e4cb78172df580631f8b91ea0d4cb8c6ff42f5a38300b52",
+      "bytes": 2355972056,
+      "deduplicated_same_bytes": false,
+      "original_path_accessible": true
+    },
+    {
+      "original": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/b1/stage1_checkpoints/checkpoint-578/mylora/adapter_model.safetensors",
+      "destination": "/mnt/e/GRIP-CU/artifacts/storage_relocation_20261111/fb_s1.safetensors",
+      "sha256": "abf0a81b197b10d15c567c0877345035092dd4c6123905149d61c37643407130",
+      "bytes": 2355972056,
+      "deduplicated_same_bytes": true,
+      "original_path_accessible": true
+    },
+    {
+      "original": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/b1/stage2_adapter/adapter_model.safetensors",
+      "destination": "/mnt/e/GRIP-CU/artifacts/storage_relocation_20261111/5311e4ce43437dcdd499cb660c16a0b12f13f7e81e6844702835091eb21280cf.safetensors",
+      "sha256": "5311e4ce43437dcdd499cb660c16a0b12f13f7e81e6844702835091eb21280cf",
+      "bytes": 2355972056,
+      "deduplicated_same_bytes": false,
+      "original_path_accessible": true
+    },
+    {
+      "original": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/b1/stage2_checkpoints/checkpoint-120/mylora/adapter_model.safetensors",
+      "destination": "/mnt/e/GRIP-CU/artifacts/storage_relocation_20261111/5311e4ce43437dcdd499cb660c16a0b12f13f7e81e6844702835091eb21280cf.safetensors",
+      "sha256": "5311e4ce43437dcdd499cb660c16a0b12f13f7e81e6844702835091eb21280cf",
+      "bytes": 2355972056,
+      "deduplicated_same_bytes": true,
+      "original_path_accessible": true
+    }
+  ],
+  "free_c_before": 10422472704,
+  "completed_at": "2026-11-11T10:16:42.286757+08:00",
+  "free_c_after": 33223774208,
+  "free_e_after": 22470115328
+}

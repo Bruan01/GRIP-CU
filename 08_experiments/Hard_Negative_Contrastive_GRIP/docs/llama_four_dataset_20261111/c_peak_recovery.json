@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-11T10:16:42.939210+08:00",
+  "observed_c_free_before_bytes": 10425008128,
+  "observed_c_free_min_bytes": 692277248,
+  "startup_c_reserve_gib": 20,
+  "save_steps": 1,
+  "save_total_limit": 1,
+  "relocation_receipt_sha256": "ca239b3f22530ef37057ea42759e1fd82b4efdad1d1795a8c1635bfae09801cd",
+  "recovery_mode": "fresh same-budget restart; no new optimizer update after last restart",
+  "failure_evidence": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/c_transient_9gib_attempt"
+}

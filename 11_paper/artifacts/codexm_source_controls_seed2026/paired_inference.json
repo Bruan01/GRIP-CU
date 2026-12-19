@@ -1,0 +1,262 @@
+{
+  "experiment_id": "SC_REVIEW_CODEXM_SOURCE_CONTROLS_20261127",
+  "dataset": "CoDEx-M",
+  "seed": 2026,
+  "n": 10311,
+  "input": "paired_all_methods.csv",
+  "bootstrap": {
+    "unit": "test question; paired arms are resampled together",
+    "replicates": 20000,
+    "seed": 20261129,
+    "interval": "nominal percentile 95% CI",
+    "familywise_adjustment": "not applied to bootstrap intervals"
+  },
+  "mcnemar": {
+    "test": "two-sided exact binomial test on discordant question outcomes",
+    "holm_family": "all 9 planned tests: 3 pairwise comparisons x direct EM/H@1/H@3"
+  },
+  "metrics": {
+    "direct_em": "per-question direct-generation correctness",
+    "h1": "1[generation-ranking gold rank == 1]",
+    "mrr": "1 / generation-ranking gold rank",
+    "h3": "1[generation-ranking gold rank <= 3]",
+    "h10": "1[generation-ranking gold rank <= 10]"
+  },
+  "limitations": [
+    "Intervals quantify test-question sampling uncertainty only; they do not include training-seed variance or hyperparameter-selection uncertainty.",
+    "The controls use one seed and the previously validation-selected Full configuration; this is not an equal-HPO or equal-FLOPs comparison.",
+    "The quota control matches Full-induced per-question log2 frequency bins; it is not an independent frequency-only sampler.",
+    "Ranking is on the fixed ten-choice candidate pool, not full-relation filtered MRR.",
+    "The original test split had prior project exposure; no test-based retuning was performed in this analysis."
+  ],
+  "comparisons": {
+    "full_minus_random9": {
+      "n": 10311,
+      "left": "full",
+      "right": "random9",
+      "metrics": {
+        "direct_em": {
+          "left_percent": 96.57647172922123,
+          "right_percent": 96.23702841625449,
+          "delta_pp": 0.3394433129667346,
+          "paired_bootstrap_ci95_pp": [
+            0.15517408592765009,
+            0.523712540005819
+          ],
+          "paired_counts": {
+            "both_correct": 9893,
+            "left_only_correct": 65,
+            "right_only_correct": 30,
+            "both_wrong": 323
+          },
+          "mcnemar_exact_two_sided_p": 0.00042479272889474573,
+          "mcnemar_holm_p_across_9_tests": 0.0038231345600527114
+        },
+        "h1": {
+          "left_percent": 96.72194743477839,
+          "right_percent": 96.54737658810978,
+          "delta_pp": 0.17457084666860634,
+          "paired_bootstrap_ci95_pp": [
+            0.00969838037047813,
+            0.3394433129667346
+          ],
+          "paired_counts": {
+            "both_correct": 9925,
+            "left_only_correct": 48,
+            "right_only_correct": 30,
+            "both_wrong": 308
+          },
+          "mcnemar_exact_two_sided_p": 0.053544392168502264,
+          "mcnemar_holm_p_across_9_tests": 0.3212663530110136
+        },
+        "mrr": {
+          "left_percent": 98.2202625336172,
+          "right_percent": 98.12807788877033,
+          "delta_pp": 0.09218464484685025,
+          "paired_bootstrap_ci95_pp": [
+            0.005221923573683821,
+            0.1805061015127933
+          ]
+        },
+        "h3": {
+          "left_percent": 99.73814372999709,
+          "right_percent": 99.6896518281447,
+          "delta_pp": 0.048491901852390655,
+          "paired_bootstrap_ci95_pp": [
+            -0.01939676074095626,
+            0.11638056444573756
+          ],
+          "paired_counts": {
+            "both_correct": 10275,
+            "left_only_correct": 9,
+            "right_only_correct": 4,
+            "both_wrong": 23
+          },
+          "mcnemar_exact_two_sided_p": 0.266845703125,
+          "mcnemar_holm_p_across_9_tests": 1.0
+        },
+        "h10": {
+          "left_percent": 100.0,
+          "right_percent": 100.0,
+          "delta_pp": 0.0,
+          "paired_bootstrap_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "full_minus_frequency_matched": {
+      "n": 10311,
+      "left": "full",
+      "right": "frequency_matched",
+      "metrics": {
+        "direct_em": {
+          "left_percent": 96.57647172922123,
+          "right_percent": 96.51828144699836,
+          "delta_pp": 0.05819028222286878,
+          "paired_bootstrap_ci95_pp": [
+            -0.10668218407525944,
+            0.223062748520997
+          ],
+          "paired_counts": {
+            "both_correct": 9916,
+            "left_only_correct": 42,
+            "right_only_correct": 36,
+            "both_wrong": 317
+          },
+          "mcnemar_exact_two_sided_p": 0.5715867180030725,
+          "mcnemar_holm_p_across_9_tests": 1.0
+        },
+        "h1": {
+          "left_percent": 96.72194743477839,
+          "right_percent": 96.56677334885075,
+          "delta_pp": 0.15517408592765009,
+          "paired_bootstrap_ci95_pp": [
+            0.0,
+            0.3200465522257783
+          ],
+          "paired_counts": {
+            "both_correct": 9930,
+            "left_only_correct": 43,
+            "right_only_correct": 27,
+            "both_wrong": 311
+          },
+          "mcnemar_exact_two_sided_p": 0.07223792719176259,
+          "mcnemar_holm_p_across_9_tests": 0.3611896359588129
+        },
+        "mrr": {
+          "left_percent": 98.2202625336172,
+          "right_percent": 98.14174798681636,
+          "delta_pp": 0.078514546800843,
+          "paired_bootstrap_ci95_pp": [
+            -0.0012823414045410049,
+            0.15970057405175236
+          ]
+        },
+        "h3": {
+          "left_percent": 99.73814372999709,
+          "right_percent": 99.67025506740374,
+          "delta_pp": 0.0678886625933469,
+          "paired_bootstrap_ci95_pp": [
+            0.01939676074095626,
+            0.1260789448162157
+          ],
+          "paired_counts": {
+            "both_correct": 10276,
+            "left_only_correct": 8,
+            "right_only_correct": 1,
+            "both_wrong": 26
+          },
+          "mcnemar_exact_two_sided_p": 0.0390625,
+          "mcnemar_holm_p_across_9_tests": 0.2734375
+        },
+        "h10": {
+          "left_percent": 100.0,
+          "right_percent": 100.0,
+          "delta_pp": 0.0,
+          "paired_bootstrap_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "frequency_matched_minus_random9": {
+      "n": 10311,
+      "left": "frequency_matched",
+      "right": "random9",
+      "metrics": {
+        "direct_em": {
+          "left_percent": 96.51828144699836,
+          "right_percent": 96.23702841625449,
+          "delta_pp": 0.28125303074386576,
+          "paired_bootstrap_ci95_pp": [
+            0.08728542333430317,
+            0.47522063815342835
+          ],
+          "paired_counts": {
+            "both_correct": 9886,
+            "left_only_correct": 66,
+            "right_only_correct": 37,
+            "both_wrong": 322
+          },
+          "mcnemar_exact_two_sided_p": 0.005535899104192398,
+          "mcnemar_holm_p_across_9_tests": 0.044287192833539185
+        },
+        "h1": {
+          "left_percent": 96.56677334885075,
+          "right_percent": 96.54737658810978,
+          "delta_pp": 0.01939676074095626,
+          "paired_bootstrap_ci95_pp": [
+            -0.1648724662981282,
+            0.20366598778004072
+          ],
+          "paired_counts": {
+            "both_correct": 9909,
+            "left_only_correct": 48,
+            "right_only_correct": 46,
+            "both_wrong": 308
+          },
+          "mcnemar_exact_two_sided_p": 0.9179230673157426,
+          "mcnemar_holm_p_across_9_tests": 1.0
+        },
+        "mrr": {
+          "left_percent": 98.14174798681636,
+          "right_percent": 98.12807788877033,
+          "delta_pp": 0.013670098046007266,
+          "paired_bootstrap_ci95_pp": [
+            -0.08218395980252251,
+            0.10959169818640288
+          ]
+        },
+        "h3": {
+          "left_percent": 99.67025506740374,
+          "right_percent": 99.6896518281447,
+          "delta_pp": -0.01939676074095626,
+          "paired_bootstrap_ci95_pp": [
+            -0.08728542333430317,
+            0.048491901852390655
+          ],
+          "paired_counts": {
+            "both_correct": 10272,
+            "left_only_correct": 5,
+            "right_only_correct": 7,
+            "both_wrong": 27
+          },
+          "mcnemar_exact_two_sided_p": 0.7744140625,
+          "mcnemar_holm_p_across_9_tests": 1.0
+        },
+        "h10": {
+          "left_percent": 100.0,
+          "right_percent": 100.0,
+          "delta_pp": 0.0,
+          "paired_bootstrap_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

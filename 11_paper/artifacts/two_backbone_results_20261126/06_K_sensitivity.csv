@@ -1,0 +1,4 @@
+﻿backbone,dataset,k,n,h1_percent,mrr_percent,h3_percent,direct_em_percent,source_file,note
+Qwen2.5-7B-Instruct,FB15K237-2,3,10000,95.28,97.41007539682536,99.63,,11_paper/artifacts/fb_k_sensitivity_seed2026/result.json,仅原10选项排序；同优化步数，非等计算量；K9复用主模型。
+Qwen2.5-7B-Instruct,FB15K237-2,9,10000,94.85,97.24994047619045,99.75,,11_paper/artifacts/fb_k_sensitivity_seed2026/result.json,仅原10选项排序；同优化步数，非等计算量；K9复用主模型。
+Qwen2.5-7B-Instruct,FB15K237-2,15,10000,95.03,97.318119047619,99.63,,11_paper/artifacts/fb_k_sensitivity_seed2026/result.json,仅原10选项排序；同优化步数，非等计算量；K9复用主模型。

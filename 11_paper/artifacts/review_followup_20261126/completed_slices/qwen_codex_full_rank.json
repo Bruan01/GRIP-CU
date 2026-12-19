@@ -1,0 +1,9 @@
+{
+  "dataset": "codexm",
+  "method": "qwen_codex_full",
+  "job": "qwen_codex_full_rank",
+  "n": 10311,
+  "h1_percent": 96.72194743477839,
+  "mrr_percent": 98.22026253361719,
+  "h3_percent": 99.73814372999709
+}

@@ -1,0 +1,7 @@
+{
+  "dataset": "fb15k237_2",
+  "method": "qwen_fb_generation_only",
+  "job": "qwen_fb_generation_only_test",
+  "n": 10000,
+  "direct_em_percent": 86.17
+}

@@ -1,0 +1,10 @@
+\section{相关工作}
+
+\paragraph{关系预测与生成式图推理。}
+关系预测方法从三元组打分逐步扩展到语言模型。TransE、ComplEx、RotatE 和 ConvE 使用不同打分函数建模实体与关系 \citep{bordes2013transe,trouillon2016complex,sun2019rotate,dettmers2018conve}；KG-BERT 将三元组判断转为文本建模 \citep{yao2019kgbert}，SimKGC 则在预训练语言模型上使用多种实体负例进行对比学习 \citep{wang2022simkgc}。GRIP 将图知识写入模型参数，并以生成式问答实现图推理；其比较涵盖图到嵌入方法 OFA/GOFA，以及有无边列表上下文的 Qwen/Llama，同时报告知识图谱准确率和输入 token 数 \citep{feng2026grip}。本文沿用 GRIP 的参数内化流程，在 Stage~2 生成式 QA 目标上增加关系候选级 InfoNCE，让竞争关系参与参数更新。结构画像与冻结基线反馈负责构造该目标的关系候选；后续来源对照检验候选替换与结果之间的关系。原文数值及本地比较边界见表~\ref{tab:grip-published-baselines}。
+
+\paragraph{困难候选与假阴性。}
+\scc{} 的核心改动是为 GRIP Stage~2 增加关系候选级对比目标；候选构造为这一目标提供关系判别输入。结构感知采样 SANS 与对抗式采样 KBGAN 分别利用图结构和模型反馈寻找困难负例 \citep{ahrabian2020sans,cai2018kbgan}，去偏对比学习与 ProGCL 则讨论候选难度和假阴性风险 \citep{chuang2020dcl,xia2022progcl}。本文沿用这些工作提出的问题视角，将关系画像和冻结 GRIP 基线的分数违例度用于固定实体对上的关系标签比较；训练已知关系过滤、均匀采样下限和固定候选库则界定这一新增目标使用的信号。困难候选采样本身并非本文的新颖性主张；本文研究的是这种训练目标在 GRIP 参数内化式关系问答中的扩展及其证据边界，也不将结果解释为对 SANS 或 KBGAN 的同协议比较。开放世界下候选的真值约定见问题定义节。
+
+\paragraph{关系候选评估。}
+传统 link prediction 通常在实体替换候选上报告 MRR/Hits；CoDEx 还提供经人工核验的实体替换困难负例 \citep{safavi2020codex}。实体替换与关系替换对应不同的候选空间。本文固定实体对并评价关系标签排序，同时分别报告直接解码和逐候选评分结果，以区分两种答案选择规则。实体替换负例仍用于三元组判断；本文关系候选则按其已知事实或真值未判定状态记录。

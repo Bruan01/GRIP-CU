@@ -1,0 +1,38 @@
+{
+  "at": "2026-11-17T01:23:41.971233+08:00",
+  "user_request": "run SC-CL with published GRIP Llama reference; cancel independent local baseline evaluation on remaining datasets",
+  "worker_pid": 2709708,
+  "completed_qa_before_stop": 2343,
+  "recovery_policy": "resume exact score command with --resume; preserve complete QA score blocks; drop only an incomplete terminal block",
+  "scope_change": "evaluation arms -> sccl only; B1 remains required frozen training teacher, not a reported baseline",
+  "preserved_completed_qa": 2343,
+  "preserved_qa_id_digest": "f48bc6a3080245b7a3b6b653bf39a403328d323d7e58e1fad99234a539a36cd3",
+  "estimated_removed_evaluation_hours": 13.82142817121177,
+  "unit_tests_passed": 17,
+  "published_reference_verified": true,
+  "validation": {
+    "at": "2026-11-17T01:34:07.490879+08:00",
+    "status": "pass",
+    "cpu_tests_passed": 17,
+    "actual_WN_sccl_artifact_audit": "pass",
+    "training_dataset_and_budget_contract_unchanged": true,
+    "score_argv_exact_match": true,
+    "score_teacher_and_protocol_identity_unchanged": true,
+    "preserved_completed_QA": 2343,
+    "observed_completed_QA": 2350,
+    "all_prior_complete_QA_preserved": true,
+    "main_table_provenance_rows": {
+      "paper_reported": 4,
+      "local_measured": 1
+    },
+    "legacy_WN_local_B1_preserved": true,
+    "worker_pid": 2828997,
+    "monitor_pid": 2832264,
+    "scope": "sccl_with_published_reference",
+    "future_local_evaluation_arms": [
+      "sccl"
+    ],
+    "B1_training_role": "required frozen method teacher only",
+    "alerts": []
+  }
+}

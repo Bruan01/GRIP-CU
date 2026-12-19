@@ -1,0 +1,114 @@
+{
+  "fig01_cumulative_four_datasets": {
+    "svg_editable_text_nodes": 64,
+    "png_pixels": [
+      2161,
+      1724
+    ],
+    "width_mm": 183.0,
+    "height_mm": 146.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "c52a3eadddc71eb1e4dc511bfc954d3cad20a3f2e0e6b53eb9bed9c836cfe932",
+      "pdf": "3f6932af865595270cc8dd406e84494ab875278b619be529f94925cf2bb1c46a",
+      "png": "d2a977e827b441c91bcaf65959d0049e3149366fc1db728f9a0b5e8e51c66d5d"
+    }
+  },
+  "fig02_distribution_distance": {
+    "svg_editable_text_nodes": 68,
+    "png_pixels": [
+      2161,
+      1570
+    ],
+    "width_mm": 183.0,
+    "height_mm": 133.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "b2f7bc908a70b7b784a250e013938e297acfad8989e7ec58ee4e1a3ba003a16e",
+      "pdf": "a6889efb9d545305c27732f600c276647aa8233ce54a207ef4d70af2649ae82a",
+      "png": "8340390cf0f3a835c30cfbc82917595c0aa1282f2a90c119a45d1ba680549b27"
+    }
+  },
+  "distribution_nell23k": {
+    "svg_editable_text_nodes": 101,
+    "png_pixels": [
+      2161,
+      1818
+    ],
+    "width_mm": 183.0,
+    "height_mm": 154.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "fafc315d00549b687e220cd3a7fa7ab4230ae4e68376a9f17e31ae179f504b0a",
+      "pdf": "d13d98a6de6ad80f676dfda2fc4d3e8d0e9f4fb4ce2508b6812b12ca2a61706b",
+      "png": "f1a37c6bf5db80ef3e9725149e33fad679a1aa160313a60258622c0ae562e9e9"
+    }
+  },
+  "distribution_codexm": {
+    "svg_editable_text_nodes": 100,
+    "png_pixels": [
+      2161,
+      1818
+    ],
+    "width_mm": 183.0,
+    "height_mm": 154.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "0aa870ee26fbfd75a27be58d910601c8606ce264792674f9be7ca4bcea6a9774",
+      "pdf": "2d6f1afddc1bb7ac4b93087e4e295160c64727a9f1c3bcbd6735cc80e7a7172e",
+      "png": "27011ef5fd1819f9eca38c9d38d476df4ea57f89787ecdae9ca05942852f1395"
+    }
+  },
+  "distribution_fb15k237_2": {
+    "svg_editable_text_nodes": 103,
+    "png_pixels": [
+      2161,
+      1818
+    ],
+    "width_mm": 183.0,
+    "height_mm": 154.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "a0ce90d16e95b10c8054e10e4ccabb05546d127b0cfff905bf71a03f8f928347",
+      "pdf": "33401ba378a46be17875e4d2fc8ea4b7b5aa4ea017649c06cbe300f63c847fe0",
+      "png": "b38484f1f841caa7fe65940e7ed2d048a8a57d998365aadc3957e8c523082a96"
+    }
+  },
+  "distribution_wn18rr": {
+    "svg_editable_text_nodes": 108,
+    "png_pixels": [
+      2161,
+      1818
+    ],
+    "width_mm": 183.0,
+    "height_mm": 154.0,
+    "text_outside_canvas": [],
+    "sha256": {
+      "svg": "cd4191faa786682df34455c2bd8439bb7dcf6584916090b3f7559b16cdde0b88",
+      "pdf": "0a06cdc42842b81dc42007f78626fcb858f2ffd808d8f27c7aa8d8fbb0dccea4",
+      "png": "f10e73ce60c7308c710cfc1fb3d0ac14a2c34bbf1824698e77c516350c7b1614"
+    }
+  },
+  "scope": "Python-only generation/export from frozen-bank aggregates and the completed frequency-only bank; no new sampling or training",
+  "frequency_only_distribution": {
+    "source": "artifacts/fb_frequency_only_control_seed2026/selected_candidates.csv",
+    "source_sha256": "a14b4c5f65d9338c9d7cbf3cd4759fc13fe460fd60bea2e25f5c222c7ae4ce52",
+    "candidate_slots": 27981,
+    "top_train_frequency_relations": 24,
+    "top_frequency_mass_percent": 53.10031807297809,
+    "full_top_frequency_mass_percent": 11.164718916407562,
+    "js_divergence_bits_to_train_edges": 0.0032153260733597485
+  },
+  "additional_source_sha256": {
+    "artifacts/fb_frequency_only_control_seed2026/selected_candidates.csv": "a14b4c5f65d9338c9d7cbf3cd4759fc13fe460fd60bea2e25f5c222c7ae4ce52"
+  },
+  "combined_pdf_pages": 6,
+  "source_data_sha256": {
+    "conditional_frequency_distribution.csv": "658562e6d03882d66c6201e4c0c9e567dbd4a34a211581e81fa7673160e8d896",
+    "distribution_metrics.csv": "f6c79f21fb9e1ba74b079dfbe44a177916358e54c84172d3bc49a757b2b3eab3",
+    "eligible_question_summary.csv": "5b80678a1c77035bf19745526cc0da51379ef7cd6f83f47ac3d2a5c48757a54f",
+    "frequency_bin_distribution.csv": "93e07331891c61a74dd1024dce1fe0a866cf4fe16dac3d4ae90196ec1948c4b5",
+    "relation_distribution.csv": "db51cd33d0ea46d52a0e04d842610b8c1f97ff0488ba8aa2ea73711ef6be004e"
+  },
+  "render_inspection": "Inspected the FB appendix panel at full preview size and the four-dataset grayscale contact sheet. Added diagonal hatching to the frequency-only histogram bars for monochrome separation; line styles distinguish the nearly overlapping train-edge and PPS CDFs. Labels and legend fit; no clipping observed."
+}

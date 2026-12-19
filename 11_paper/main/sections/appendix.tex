@@ -1,0 +1,167 @@
+\section{补充设置、结果与候选审计}
+
+\subsection{各数据集采样信号细图}
+\label{sec:sampling-diagnostics-appendix}
+
+以下图补充显示原始结构画像分数、缓存B1困难度、联合选择富集及逐题配对差异。百分位均在每题合法池内单独计算；配对曲线描述同一冻结库内的问题差异，不代表跨种子变异。
+
+\input{figures/sampling_diagnostics_seed2026/appendix_figures.tex}
+\input{figures/sampling_distribution_seed2026/appendix_figures.tex}
+
+\subsection{历史NELL排序模型的运行设置}
+
+表~\ref{tab:hyper} 根据 附录~\ref{sec:historical-nell}的历史NELL23K排序运行配置和候选库元数据列出实际设置。Stage~2 从 Stage~1 adapter 初始化，优化候选级 InfoNCE 与生成损失。采样温度 $\tau_s$ 控制候选分布，候选温度 $\tau_c$ 控制对比目标。
+
+\begin{table}[htbp]
+\caption{历史NELL23K排序运行设置；不是正文验证选定的直接解码配置。数值对应训练种子 2026 的已完成运行。}
+\label{tab:hyper}
+\centering\small
+\begin{tabular}{ll}
+\toprule
+字段 & 设置 \\
+\midrule
+基座模型 & Qwen2.5-7B-Instruct \\
+候选数 $K$ & 9 \\
+均匀混合系数 $\rho$ & $1/3$ \\
+结构权重 $\alpha$ / 违例权重 $\beta$ & 1.0 / 1.0 \\
+采样温度 $\tau_s$ & 0.25 \\
+候选损失温度 $\tau_c$ & 1.0 \\
+候选损失权重 $\lambda_{\mathrm{cand}}$ & 1.0 \\
+LoRA rank / alpha & 4 / 8 \\
+LoRA 目标模块 & \texttt{down\_proj}, \texttt{up\_proj}, \texttt{gate\_proj} \\
+Stage~2 轮数 / 优化步数 & 10 / 240 \\
+学习率 / 权重衰减 & $10^{-3}$ / $10^{-4}$ \\
+单设备批大小 / 梯度累积步数 & 1 / 512 \\
+计算精度 & bfloat16 \\
+候选库随机种子 / 训练种子 & 2026 / 2026 \\
+候选来源与过滤 & train-only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{WN18RR三来源对照与历史候选池核验范围}
+\label{sec:wn-exploratory}
+
+WN18RR共12,334条训练QA，其中2,709条关系问题具备候选损失资格，每题包含九个互异候选。历史Full在完整验证集上选定$\lambda_{\mathrm{cand}}=0.25$，训练5个epoch、125个优化步，候选损失温度为1.0。LoRA rank/alpha为24/48，学习率为$10^{-3}$，权重衰减为$10^{-4}$，微批大小为4，梯度累积为128，精度为bfloat16。新增Uniform与Full配额匹配随机保持这些设置及相同Stage~1初始化、QA和资格门，各训练125步，不重新验证选模；Full直接结果与权重复用历史获选模型。因此，这不是三种候选策略分别独立调参后的最优比较，也不是三个模型均以本次同版本代码重新训练。
+
+完整3,134题测试保留原十一选项及其顺序；训练负例数$K=9$不改变评测选项数。三模型重排采用与FB相同的标签续接平均对数概率、$[-20,20]$裁剪及原顺序破平局规则。Full的直接EM/H@1/MRR/H@3为86.89/88.42/93.15/97.83\%，完整三个来源均列于正文表~\ref{tab:cross-dataset-sources}。同一测试文件上的本地B1直接EM为32.67\%，与原始GRIP报告的五次运行均值64.30\%存在尚未解释的复现差异\citep{feng2026grip}；新增来源控制没有修复B1，也不据此宣称相对修复基线的增益。
+
+候选来自训练关系词表，但训练实体对核验并非全部完成：2,654条合格QA可与训练事实精确对应，另外55条历史评分记录的实体对为空，现有QA亦无法与训练实体对精确匹配。为保持与已训练Full一致，两个控制保留这些QA的原始文本与历史排除mask，单独标记核验缺口；不能将这55条计为训练已知关系独立核验通过。因此，WN结论限定为历史候选池条件下的单种子比较。
+
+合法池中2,703题有10个负关系、6题有9个负关系，$K=9$接近穷举。Full与Uniform平均共享8.107个候选，与配额组共享8.644个；配额匹配在2,709题全部成功，无跨桶回退，24,381个槽位中22,391个因桶内池大小受限而被强制确定。较小候选自由度与较大结果差异同时存在，不能将WN表现单独归因于候选池规模或已证实的桶内身份机制；历史Full选模、代码版本与训练随机性等比较边界仍需保留。
+
+\subsection{跨图来源对照的完整配对变化与产物保留}
+\label{sec:cross-source-pairs}
+
+表~\ref{tab:cross-source-pairs}保留NELL与WN全部三对比较在两种答案规则下的纠错和退化。WN的Full相对配额组在直接解码上纠错388题、退化122题，净增266；重排纠错365题、退化112题，净增253。NELL对应的两种净差分别为$+13$与$-15$题，不将反向差异隐藏于总体解释中。所有结果仅对应训练种子2026，未估计跨种子方差。
+
+\input{tables/cross_source_pairs}
+
+两图均保留三个模型的逐题响应、候选分数与排名、来源及频率诊断、冻结输入和配置。NELL均匀随机组完成32步后，保存上限导致早期8/16/24步检查点不可恢复，最终32步模型及优化器、调度器、随机状态和训练日志保留；评测复用该最终模型，没有重训或替换。NELL配额组的8/16/24/32步状态均保留。WN两个新控制的25/50/75/100/125步模型与完整训练状态均保留。
+
+\subsection{FB15K237-2 候选 InfoNCE 参考实验}
+
+该参考实验展示独立配置下的候选 InfoNCE 表现。B1 与 InfoNCE-i0 均在同一本地测试文件的 10,000 条问题上评分；i0 使用单独的配对候选文件、LoRA rank 24、Stage~2 训练 5 个 epoch 和候选损失权重 0.1。表~\ref{tab:historical-fb} 单独标记该配置，当前SC-CL直接解码结果见正文表~\ref{tab:latest-direct}，该历史i0不与当前FB控制混合。
+
+\begin{table}[htbp]
+\caption{FB15K237-2 候选 InfoNCE 参考结果（\%，10,000 条测试问题）。InfoNCE-i0 为独立候选及训练配置，方法身份与 SC-CL 分别记录。}
+\label{tab:historical-fb}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+方法 & 直接解码 EM & 重排 H@1 & MRR & H@3 \\
+\midrule
+\bone & 73.23 & 79.91 & 88.01 & 95.80 \\
+InfoNCE-i0 & 88.69 & 91.62 & 95.41 & 99.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{候选来源与真值状态审计}
+\label{sec:audit-protocol}
+
+候选库的来源检查核对训练划分、问题标识、目标关系、每题九个互异候选和训练已知关系过滤结果。文件哈希、脚本版本、候选评分及模型配置共同标识运行产物。来源合规与事实真值分别记录：训练已知关系冲突表示候选命中该实体对的训练关系，持出正例重叠表示候选命中持出划分中的已知正例，其余候选保留开放世界未判定状态。
+
+实体替换与关系替换使用各自的候选空间。CoDEx 的人工核验实体替换负例用于其三元组判断设定 \citep{safavi2020codex}；固定实体对后的关系替换，按训练已知关系和持出正例分别核对真值状态。
+
+\begin{table}[htbp]
+\caption{候选来源与真值状态的审计规则。该表定义状态分类，实测来源检查结果见正文。}
+\label{tab:audit-states}
+\centering\small
+\begin{tabular}{p{0.24\linewidth}p{0.65\linewidth}}
+\toprule
+状态 & 判定规则 \\
+\midrule
+训练已知关系冲突 & 候选属于当前实体对的训练已知关系集合 $T_{\mathrm{tr}}(h,t)$。 \\
+持出正例重叠 & 候选对应的三元组出现在持出划分的已知正例中；该记录用于审计。 \\
+开放世界未判定 & 候选未被已知正例或其他核验证据确认，真值维持未判定。 \\
+候选不足 & 训练已知关系过滤后 $|P_q|<K$，记录该问题及原因。 \\
+问题对齐异常 & 候选库与训练任务的问题标识、目标关系或候选文本不一致。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{已知正例重叠的只读诊断。}
+我们使用已有冻结候选及训练、验证、测试正例作事后审计，不将持出关系反馈给采样或训练。表~\ref{tab:train-positive-overlap}按实际候选来源报告训练正例冲突与持出正例命中。NELL的Full、Uniform与配额随机分别命中11、1、6个持出正例；CoDEx-M的Full命中2个。WN的三个来源各命中2个，但55道历史问题的495个负槽位仍未完成实体对核验，不能将其记为无冲突。这里的命中按已映射关系文本定义，不构成对所有原始关系ID及实体别名的全面消歧。
+
+\input{tables/train_positive_overlap}
+
+表~\ref{tab:test-positive-overlap}核对原测试选项是否包含目标之外的其他已知正例。FB、NELL、WN及CoDEx-M分别有8、11、8、6道题出现这种情况。FB另有13题未完成实体对匹配，其余三图的目标关系均能与已知正例对应。我们保存按已核验目标且未发现其他已知正例定义的清洁子集及其既有预测指标，仅作为事后诊断，不用它替换主测试集或选择模型。未知候选仍可能为真；未命中已知正例不等于确认其为假。
+
+\input{tables/test_positive_overlap}
+
+\subsection{候选库记录与构造伪代码}
+
+
+每条候选库记录包含问题标识、数据划分、实体对、目标关系、候选关系和采样来源。逐候选记录包括结构相似度、违例度、utility、B1 候选分数及其与目标分数的差值；来源清单包含过滤划分、采样参数、随机种子、脚本版本和文件哈希。这些字段将候选采样结果关联到原始任务及其离线评分。
+
+{\small
+\begin{verbatim}
+for q in train_questions:
+    assert q.split == "train"
+    P = train_relations - {q.gold} - known_train_relations(q.head, q.tail)
+    if len(P) < K:
+        record_insufficient_pool(q)
+        continue
+    for r in P:
+        s = profile_similarity(phi[q.gold], phi[r])
+        v = b1_score_violation(q, r)
+        u[r] = alpha * s + beta * v
+    candidates = sample_without_replacement(
+        P, mixture_softmax(u, rho, tau_s), K=9)
+    write_frozen_bank(q, candidates, manifest=provenance)
+\end{verbatim}
+}
+
+候选库按训练来源限定、已知关系过滤和候选采样的顺序构建。来源检查核对问题标识与关系文本的一致性，固定候选库供整个 Stage~2 使用。
+
+\subsection{数据、模型与产物记录}
+
+完整直接解码比较使用NELL23K、CoDEx-M和FB15K237-2，另有独立历史NELL排序运行及WN18RR补充结果；基座模型为 Qwen2.5-7B-Instruct \citep{qwen2024qwen25}，LoRA 用于参数高效训练 \citep{hu2022lora}。实验处理既有知识图谱关系问题，未新增个人敏感数据采集。预测、候选分数、训练配置、adapter 与来源清单保存在本地实验归档中，当前未提供公开下载地址。
+
+\subsection{FB候选来源对照的复现设置}
+\label{sec:fb-repro}
+
+FB六种候选来源固定Stage~1、12,136条QA、3,109条候选资格和每题九候选。LoRA rank为24，alpha为48，目标模块为\texttt{down\_proj}、\texttt{up\_proj}和\texttt{gate\_proj}；微批大小为1，梯度累积为512，精度为bfloat16。获选学习率为$9.4762275\times10^{-4}$，权重衰减为$8.8899022\times10^{-5}$，Adam epsilon为$10^{-8}$\citep{kingma2015adam,loshchilov2019decoupled}；候选损失权重为0.11229874，候选温度为0.88639612。训练实际停止于32步，同时保留五轮、120步线性调度。候选采样参数与损失温度分别记录，不将采样温度0.25当作候选损失温度。
+
+Full采用结构/违例权重1/1，Profile-only为1/0，Violation-only为0/1；三组均保留均匀下限$1/3$和采样温度0.25。均匀随机从完整合法池无放回抽样。Full由验证集选定；Random复用其配置并曾完整评估验证集，单信号和配额匹配组则预先固定32步，不执行新完整验证或重新选模。
+
+独立频次比例组在每道合格训练题$q$的合法池$P_q$中按训练边数$f(r)$逐次无放回抽样，固定指数为1：第$j$次抽取的条件概率为$f(r)/\sum_{u\in P_q\setminus S_{j-1}}f(u)$，其中$S_{j-1}$为此前已抽取关系集合。该采样器不使用Full候选、Full逐题配额、B1分数或结构画像，也不加均匀混合下限。其与Full、配额匹配、均匀、Profile-only及Violation-only组共用相同训练QA、合法池、Stage~1与优化设置，固定seed=2026，实际训练32步并保持120步调度。一次完整测试和同题原十选项重排均在训练配置冻结后执行，不做新完整验证或选模，无新HPO或重复种子。
+
+对Full频率配额匹配组，记Full候选的桶序列为$(b_1,\ldots,b_9)$，其中$b_i=\lfloor\log_2 f(r_i)\rfloor$。对桶$b$，合法池为$P_{q,b}=\{r\in P_q:b(r)=b\}$，配额为$m_{q,b}=\sum_i\mathbf{1}[b_i=b]$。在$P_{q,b}$中均匀无放回抽取$m_{q,b}$个关系，依次放回原桶槽位；对同桶第$j$次抽取，其条件概率为$1/(|P_{q,b}|-j+1)$。配额不足时拒绝继续，不跨桶补齐。Full候选允许被重新抽到，避免通过排除原候选引入额外干预。所有统计仅来自训练图和已冻结Full训练候选，不使用验证/测试关系频次。前者继承Full逐题桶序列，独立频次比例组则只按全局训练边数设置抽样概率，两者控制的分布信息不同。
+
+分层分析在完整测试结果已观察后进行。分组边界取训练词表关系频次排序的第$\lceil R/3\rceil$和第$\lceil2R/3\rceil$个值（$R$为训练关系数），分别为215和689；同频次保持同组。按测试中出现的关系等权平均其EM，得到表~\ref{tab:fb-macro}；未在测试中出现的训练关系不补零。各组的测试关系数分别为低频67、中频72、高频76，完整测试共215个关系。该统计与按测试题等权的总体EM具有不同权重。
+
+\input{tables/fb_macro}
+
+
+\subsection{FB匹配重排与K敏感性的补充设置}
+\label{sec:fb-rank-repro}
+
+三来源重排复用正文固定模型，全部使用同10,000题和原十选项，不将重排输出重新计作直接解码。评分对包含答案标签的续接token取平均对数概率，沿用原评分实现中区间$[-20,20]$的裁剪规则；同分时按原选项次序破平局。测试中12题含非目标选项的归一化同名干扰项；保留原选项与顺序，目标关系仍唯一，不合并或删除这些题。
+
+K敏感性仅新增K3和K15两次训练，各保持正文FB优化器、损失和32步训练、120步调度；K9模型及重排复用。两个新候选库在相同训练问题上构造，候选来自同一合法池，采用嵌套抽样；测试始终保持原十选项。K3减K9的纠错/退化为199/156，K15减K9为148/130，净差分别为43与18。单个种子无法刻画训练随机性，三个K点也不用于重新选择主结果模型。
+
+过程记录的K3、K15训练耗时分别约为9,944秒和14,280.6秒。前者不包含首次保存中断造成的额外开销；K9含恢复过程的总训练成本未重测。因此，这些记录仅说明本轮完整执行的训练阶段耗时，不构成三组完整成本比较。更大的K会改变候选计算量，固定优化步数不等同于等FLOPs预算。
+
+\input{sections/appendix_historical_nell}

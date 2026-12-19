@@ -1,0 +1,73 @@
+{
+  "verified_at": "2026-11-17T01:25:09.089768+08:00",
+  "source_url": "https://arxiv.org/html/2511.07457v2",
+  "version_date": "2026-07-20",
+  "local_pdf": "/mnt/c/users/administrator/desktop/实验/grip-cu/13_base_method/grip-exp/grip-paper.pdf",
+  "local_pdf_sha256": "665713911967c3bb13d7568dbe10360c7a0c5541d2fac014c4c81fc64463f434",
+  "source_check": "arXiv HTML Tables 2 and 3, Sections 5.1 and 5.2; same numbers in repository PDF",
+  "datasets": [
+    {
+      "dataset": "wn18rr",
+      "paper_dataset": "WN18RR",
+      "reported_method": "GRIP-llama-8b",
+      "backbone": "Llama3.1-8B",
+      "direct_em_percent": 63.26,
+      "table": 2,
+      "reported_runs": 5,
+      "metric": "knowledge-graph answer accuracy computed by exact match",
+      "provenance": "paper_reported",
+      "source_url": "https://arxiv.org/html/2511.07457v2",
+      "paper_version": "arXiv:2511.07457v2",
+      "protocol_equivalence_verified": false
+    },
+    {
+      "dataset": "fb15k237_2",
+      "paper_dataset": "FB15K237",
+      "reported_method": "GRIP-llama-8b",
+      "backbone": "Llama3.1-8B",
+      "direct_em_percent": 77.79,
+      "table": 2,
+      "reported_runs": 1,
+      "metric": "knowledge-graph answer accuracy computed by exact match",
+      "provenance": "paper_reported",
+      "source_url": "https://arxiv.org/html/2511.07457v2",
+      "paper_version": "arXiv:2511.07457v2",
+      "protocol_equivalence_verified": false
+    },
+    {
+      "dataset": "codexm",
+      "paper_dataset": "CoDEx-Medium",
+      "reported_method": "GRIP-llama-8b",
+      "backbone": "Llama3.1-8B",
+      "direct_em_percent": 91.58,
+      "table": 3,
+      "reported_runs": 1,
+      "metric": "knowledge-graph answer accuracy computed by exact match",
+      "provenance": "paper_reported",
+      "source_url": "https://arxiv.org/html/2511.07457v2",
+      "paper_version": "arXiv:2511.07457v2",
+      "protocol_equivalence_verified": false
+    },
+    {
+      "dataset": "nell23k",
+      "paper_dataset": "NELL23K",
+      "reported_method": "GRIP-llama-8b",
+      "backbone": "Llama3.1-8B",
+      "direct_em_percent": 77.4,
+      "table": 3,
+      "reported_runs": 1,
+      "metric": "knowledge-graph answer accuracy computed by exact match",
+      "provenance": "paper_reported",
+      "source_url": "https://arxiv.org/html/2511.07457v2",
+      "paper_version": "arXiv:2511.07457v2",
+      "protocol_equivalence_verified": false
+    }
+  ],
+  "limitations": [
+    "external literature reference; do not label as local reproduction or compute paired significance",
+    "WN is reported as five-run mean; current local runs use one seed",
+    "local processed FB15K237-2 cohort and historical WN task restrictions remain disclosed",
+    "paper does not report matching H@1/MRR/H@3 values; leave those cells empty",
+    "keep B1 as train-only frozen teacher required by SC-CL; omit independent B1 test/ranking"
+  ]
+}

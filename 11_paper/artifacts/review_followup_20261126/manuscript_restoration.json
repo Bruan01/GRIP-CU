@@ -1,0 +1,30 @@
+{
+  "source_commit": "b980687",
+  "restored_files": [
+    "11_paper/main/main.tex",
+    "11_paper/main/sections/introduction.tex",
+    "11_paper/main/sections/method.tex",
+    "11_paper/main/sections/experiments.tex",
+    "11_paper/main/sections/analysis.tex",
+    "11_paper/main/sections/discussion.tex",
+    "11_paper/main/sections/conclusion.tex",
+    "11_paper/main/sections/appendix.tex",
+    "11_paper/main/tables/build_result_tables.py",
+    "11_paper/main/tables/fb_controls.tex",
+    "11_paper/main/tables/fb_paired.tex",
+    "11_paper/main/tables/fb_rerank.tex",
+    "11_paper/main/tables/fb_frequency_slices.tex",
+    "11_paper/main/tables/fb_macro.tex",
+    "11_paper/main/tables/cross_dataset_sources.tex",
+    "11_paper/main/tables/cross_source_pairs.tex",
+    "11_paper/main/figures/sampling_diagnostics_seed2026/paper_figures.tex",
+    "11_paper/main/figures/sampling_diagnostics_seed2026/appendix_figures.tex",
+    "11_paper/main/figures/sampling_distribution_seed2026/paper_figures.tex",
+    "11_paper/main/figures/sampling_distribution_seed2026/appendix_figures.tex",
+    "11_paper/paper_outline.md",
+    "11_paper/section_plan.md"
+  ],
+  "restored_frequency_quota_comparators": true,
+  "new_training_results_inserted": false,
+  "old_manifests_overwritten": false
+}

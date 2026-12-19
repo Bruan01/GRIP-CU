@@ -1,0 +1,106 @@
+{
+  "experiment_id": "SC_REVIEW_CODEXM_SOURCE_CONTROLS_20261127",
+  "stage": "candidate_banks_and_cli_preflight_passed_training_not_started",
+  "prepared_at": "2026-11-28T15:34:18.071058+00:00",
+  "run_dir": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_attempt05_seed2026",
+  "config": {
+    "path": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/configs/codexm_source_controls.json",
+    "bytes": 3259,
+    "sha256": "e520ae65f708c90e9aafe5d68e3b76e8d6adf002cd8a208e0e341467288f8343"
+  },
+  "run_contract": {
+    "path": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_attempt05_seed2026/contract.json",
+    "bytes": 65441,
+    "sha256": "ec9cb7712ddedeb818ad4f1e59358c28092f49537e26b4ca9af312e9f33915e3"
+  },
+  "frozen_relation_mapping": {
+    "path": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_attempt05_seed2026/inputs/raw/rel2text.json",
+    "bytes": 1416,
+    "sha256": "7fcf1441b5ee1cb97f03b496a4b81dec136d83c594e5faffa7c503a2dbcdc501"
+  },
+  "candidate_banks": {
+    "random9": {
+      "path": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_attempt05_seed2026/bank/random9.jsonl",
+      "bytes": 9011322,
+      "sha256": "504ce3f8710293761a80947f73b98cecd5d5b4d4032b157ec825113a6bdb6dfd"
+    },
+    "frequency_matched": {
+      "path": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_attempt05_seed2026/bank/frequency_matched.jsonl",
+      "bytes": 13316761,
+      "sha256": "8d4f27f3d6de023386bd972192667bcbadbd53c05a33cde3fdeb5baf11c78832"
+    }
+  },
+  "design": {
+    "dataset": "CoDEx-M",
+    "base_model": "Qwen2.5-7B",
+    "seed": 2026,
+    "K": 9,
+    "choices": 10,
+    "optimizer_steps": 32,
+    "scheduler_max_steps": 125,
+    "training_QA": 12300,
+    "candidate_loss_QA": 2715,
+    "test_questions": 10311,
+    "relation_count": 51,
+    "arms": [
+      "random9",
+      "frequency_matched"
+    ],
+    "new_training_runs_max": 2
+  },
+  "candidate_audit": {
+    "status": "pass",
+    "training_inputs_train_only": true,
+    "all_train_pairs_verified": true,
+    "unverified_parent_pair_rows": 0,
+    "comparison_scope": "verified_train_pair_source_control",
+    "qa_count": 12300,
+    "listed_qa_count": 2715,
+    "exact_eligibility_and_noncandidate_metadata": true,
+    "pool_size_counts": {
+      "50": 2624,
+      "49": 89,
+      "48": 2
+    },
+    "mean_full_random_overlap": 1.8832412523020259,
+    "mean_full_frequency_overlap": 3.4209944751381216,
+    "forced_frequency_slots": 966,
+    "exact_bin_match_rows": 2715,
+    "fallback_count": 0,
+    "model_loaded": false
+  },
+  "cli_preflight": {
+    "status": "pass",
+    "arms": [
+      "random9",
+      "frequency_matched"
+    ],
+    "model_loaded": false,
+    "at": "2026-11-28T15:34:18.070192+00:00"
+  },
+  "resource_policy": {
+    "training_output": "/home/kieran/grip-cu-runs",
+    "minimum_free_C_GiB": 15,
+    "minimum_free_E_GiB": 3,
+    "checkpoint_save_steps": 16,
+    "serial_gpu_only": true
+  },
+  "estimated_gpu_hours": {
+    "low": 14,
+    "high": 22,
+    "basis": "two 32-step Qwen-CoDEx controls, Full candidate rerank, direct decoding and matched-candidate reranking; planning estimate"
+  },
+  "not_started": {
+    "training": true,
+    "test_evaluation": true,
+    "candidate_ranking": true
+  },
+  "failed_attempt_preserved": "/home/kieran/grip-cu-runs/codexm_source_controls_20261128_seed2026",
+  "failure_correction": "Historical CoDEx run config omitted official rel2text.json; attempt04 failed before model training because gold QA labels could not map to train graph relations. attempt05 explicitly freezes the mapping and passed preparation plus both CPU CLI checks.",
+  "interpretation_limits": [
+    "Preflight demonstrates candidate-pool feasibility only, not model performance.",
+    "The frequency control matches per-question floor(log2(train edge count)) bins induced by Full; it does not establish that frequency explains all effects.",
+    "Single seed and previously selected Full configuration; controls are not independently tuned or equal-HPO.",
+    "Ranking remains on the original 10-choice candidate list, not full-relation filtered MRR."
+  ]
+}

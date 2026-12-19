@@ -1,0 +1,94 @@
+\documentclass{article}
+
+% Keep the official ICLR files in ../template/iclr2026/ while making this
+% manuscript directly compilable from the main/ directory.
+\makeatletter
+\def\input@path{{../template/iclr2026/}}
+\makeatother
+\usepackage{iclr2026_conference,times}
+\input{math_commands.tex}
+
+% Follow the user-designated 2026-11-09 manuscript PDF (A4, single column),
+% rather than the letter-sized draft produced by the untouched ICLR defaults.
+\usepackage[a4paper,left=19mm,right=19mm,top=20mm,bottom=19mm,
+            headheight=14pt,headsep=8mm]{geometry}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{TeX Gyre Termes}
+\setCJKmainfont[AutoFakeBold=1.6]{AR PL UMing CN}
+\setCJKsansfont{Droid Sans Fallback}
+\setCJKmonofont{Droid Sans Fallback}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,threeparttable,multirow,array}
+\usepackage{graphicx,xcolor,enumitem,float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{fancyhdr}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+% Use the designated manuscript's clean, unnumbered review layout rather than
+% the ICLR ruler overlay, while retaining anonymous author information below.
+\makeatletter
+\iclrfinaltrue
+\renewcommand{\@maketitle}{%
+  \vspace*{10mm}%
+  \begin{center}
+    {\LARGE\bfseries\@title\par}
+    \vskip 0.8em
+    {\large Anonymous Authors\par}
+    {\normalsize Paper under double-blind review\par}
+  \end{center}
+  \vskip 18mm
+}
+\renewenvironment{abstract}
+  {\par\begin{center}\bfseries 摘要\end{center}\begin{quote}}
+  {\end{quote}\par\vskip 1.5em}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{nosep,leftmargin=*}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\scc}{\textsc{SC-CL}}
+\newcommand{\bone}{\textsc{B1}}
+
+\title{面向 GRIP 参数内化图推理的\\结构反事实对比学习}
+\author{}
+
+% \iclrfinalcopy % Keep commented for the anonymous review template.
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+知识内化图推理通过将图知识编码到语言模型参数中，支持模型依托内化知识回答图查询。在关系预测中，生成式问答监督提高目标关系文本的生成概率，却未显式约束目标关系与竞争关系之间的相对分数；如何将图结构信息转化为关系判别监督，是本文关注的问题。为此，我们提出结构反事实对比学习（Structure-Counterfactual Contrastive Learning, \scc），一种融合图结构与模型混淆信息的知识内化图推理训练方法。\scc{} 在固定实体对上替换关系以构造反事实候选，利用训练图关系画像衡量结构接近度，并以冻结模型的分数违例度识别易混淆关系。在过滤训练已知关系后，方法将候选关系对比目标与生成目标联合优化，使关系生成与候选判别共同参与知识内化训练。在基于 GRIP 的单种子实验中，经验证集选定的配置在 NELL23K、CoDEx-M 和 FB15K237-2 上的直接解码 EM 分别为 87.80\%、96.58\% 和 89.90\%，相对仅生成监督的本地基线分别高 3.22、2.24 和 8.03 个百分点；这些结果对应包含配置选择的整体方法比较。候选来源对照进一步表明，效果需结合候选分布解释：在 FB15K237-2 上，\scc{} 相对均匀随机候选高 3.42 个百分点，而相对逐题频率桶配额匹配的随机候选仅高 0.07 个百分点。本文为结合生成监督与关系判别监督的知识内化图推理提供了具体方法，并以对照实验明确了候选分布对效果解释的重要性。
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/formulation}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/analysis}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\clearpage
+\appendix
+\input{sections/appendix}
+
+\bibliographystyle{iclr2026_conference}
+\bibliography{references}
+
+\end{document}

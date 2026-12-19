@@ -1,0 +1,2 @@
+dataset,method,n,direct_em_percent,h1_percent,mrr_percent,h3_percent
+fb15k237_2,sccl,10000,74.42,95.22,97.40200000000002,99.57000000000001

@@ -1,0 +1,9 @@
+{
+  "dataset": "codexm",
+  "method": "llama_codexm_b1",
+  "job": "llama_codexm_b1_rank",
+  "n": 10311,
+  "h1_percent": 87.02356706430027,
+  "mrr_percent": 92.47110883276143,
+  "h3_percent": 97.91484822034721
+}

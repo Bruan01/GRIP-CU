@@ -1,180 +1,68 @@
-# RecurrentGRIP Paper Outline
+# Paper Outline
 
-更新日期：2026-08-28
+更新日期：2026-11-11；主线：将结构反事实对比学习（SC-CL）作为 GRIP Stage 2 的关系判别扩展。
 
-## Abstract
+## paper_view
 
-1. 背景：GRIP 类方法可以把图写入模型参数；
-2. 问题：存储成功不等于图知识可以被组合执行；
-3. 方法：共享递归执行器 + 图专属 LoRA；
-4. 机制：hop alignment、frontier probing、activation patching；
-5. 实验：六数据集、长度/规模/关系组合 OOD；
-6. 结论：明确参数图记忆从 storage 到 execution 的能力边界。
+- 论文类型：针对 GRIP 参数内化图推理的训练目标扩展与实证诊断。
+- 投稿目标：二区期刊；具体期刊和分区体系待确定，当前 ICLR 模板仅作工作稿排版。
+- 工作题目：面向 GRIP 参数内化图推理的结构反事实对比学习。
+- 核心论点：本文扩展 GRIP Stage 2 的关系训练目标，在原生成式 QA 损失之外加入关系候选级 InfoNCE，使目标关系与反事实关系共同参与参数更新；训练图结构画像和冻结 generation-only GRIP 基线 B1 的反馈为该目标提供可审计候选。
+- 核心洞见：参数内化图推理可通过显式关系竞争补充生成式 QA 监督；开放世界条件下，候选的学习角色不等于其事实真值，方法收益还须与候选身份、频率组成和答案选择规则共同评估。
+- 研究缺口：GRIP 的参数内化与生成式 QA 提供图推理框架；本文针对关系预测任务，研究如何在保持 GRIP Stage 1 与生成目标的同时，增加候选级关系判别训练，并控制反事实候选来源与开放世界风险。
+- 方法：在 GRIP Stage 2 新增候选级 InfoNCE；用关系结构画像与冻结 B1 score violation 加权构造候选，保留均匀探索下限；过滤 train-known 关系并冻结 K=9 bank，沿用原生成损失、Stage 1 与提示。
+- 核心结果：当前NELL/CoDEx/FB完整直接解码EM为87.80%/96.58%/89.90%；FB均匀随机86.48%、Full配额匹配89.83%、独立按训练边频次比例抽样70.57%。独立频次控制低于Uniform，Full相对配额仍仅净7题，低频组净少17题；NELL Full−配额直接+0.26pp、H@1−0.30pp。WN历史池条件对照Full EM86.89%、H@1为88.42%，较配额分别+8.49/+8.07pp，单列探索性限制。不宣称跨图统一机制；历史NELL长周期模型身份独立。
+- 范围：固定实体对上的 GRIP 关系预测训练扩展及其条件性评估。CLEGR-Facts/Reasoning 的图级 QA 不纳入本文；不把不适配的 CLEGR 结果写成 SC-CL 正面或负面证据，用户报告的 +0.415 仅留内部状态。
+- 读者 takeaway：SC-CL 为 GRIP 增加了显式的关系竞争训练；候选来源和分布分析用于界定该扩展在哪些配置与评估规则下表现不同。
 
-## 1. Introduction
+### 方法主张、待验证假设与证据门
 
-### 1.1 Parametric Graph Memory
+| ID | 主张或假设 | 当前证据 | 投稿前证据门 / 证伪条件 |
+|---|---|---|---|
+| C1 | SC-CL 将候选级关系对比目标接入 GRIP Stage 2，并提供可复现、train-only 的候选构造与审计协议 | 新增候选 InfoNCE 与生成目标联合优化；NELL seed=2026 的 bank、wiring、manifest 和 hash | 任一 split 泄漏、known-pair 冲突或 question-ID 不对齐即否定该 run 的协议有效性 |
+| C2 | 收窄：Full在当前配置的来源收益依赖数据集与答案规则；FB配额近零、独立全局频次规则低于Uniform、NELL方向反转、WN历史条件正差不合并为统一机制 | FB Full89.90%、均匀86.48%、配额89.83%、指数1独立频次70.57%；NELL Full−配额直接+0.26pp/排序−0.30pp；WN为+8.49/+8.07pp，历史池探索性 | 保留Full−均匀+3.42pp；独立频次负结果只适用于这一采样规则与固定配置；频率替代解释未排除，撤去一般性的独有联合信号收益主张；不宣称统计等效或频率因果解释全部收益 |
+| C8 | 描述性分布结论：Full比均匀参考接近原始训练图，但未复刻高频集中程度；FB指数1频次PPS的边缘更接近训练边分布 | 四图Full到原图JS为0.1743/0.3533/0.2715/0.3516；FB频次PPS JS=0.003215、EM=70.57%；11,507题、103,563原Full负槽位 | CoDEx均匀为解析参考；单冻结库，无训练重复；分布贴近不意味着更高准确率或因果机制，WN核验限制保留 |
+| C3 | 待验证假设：该方法在多种关系 KG 上稳定有效 | 当前尚未建立 | 五种子、跨图迁移和风险审计完成前不得声称稳定或泛化 |
+| C4 | 已获局部支持：在冻结B1违例采样基础上加入结构项有增量 | FB固定配置seed2026，Full89.90%/Violation87.09%，+2.81pp；同10,000题净增281，纠错582、退化301 | 条件性组件差异；不是结构单独有效或普适必要性的证明；频率对照近零后仍不能排除频率分布中介；见六来源表及完成审计 |
+| C7 | 已获局部支持：训练负例K增加未使排名单调改善 | FB seed2026，K3/9/15 H@1=95.28/94.85/95.03%，MRR=97.4101/97.2499/97.3181%，同十测试选项 | 固定Full-K9获选配置、32步/120调度；非等FLOPs，不认定最优K，不外推生成鲁棒或跨K优于频率控制 |
+| C6 | 描述性边界：当前Full未显示低频补偿性优势 | train边界215/689，低/中/高频净−17/+1/+23；总体macro75.21%/76.15% | 所有组并列；分组仅由train确定；不推断普遍长尾劣势或因果机制 |
+| C5 | 已获局部支持：在结构画像基础上加入B1反馈有增量；保留结构单独使用负结果 | Full89.90%/Profile84.89%，+5.01pp；Profile低于Random86.48%共1.59pp | 四行单seed观测不升级为统计协同或跨seed稳定性，不隐去Profile负结果；结合频率对照不能单独归因于B1机制 |
 
-介绍推理时不提供图的价值，以及与 KG-RAG 的不同。
+### 叙事顺序
 
-### 1.2 Storage Is Not Execution
+1. 问题：GRIP 参数内化图推理在关系预测中使用生成式 QA 监督，本文研究如何补充显式的关系候选判别训练。
+2. 缺口：需要在保留 GRIP Stage 1 和生成目标的同时，让竞争关系参与 Stage 2 参数更新，并控制开放世界候选的来源与过滤。
+3. 方法：SC-CL 在 GRIP Stage 2 新增候选级 InfoNCE；结构画像与冻结 B1 violation 为训练问题构造并冻结反事实候选库。
+4. 结果：先报告 GRIP 扩展相对本地 generation-only 配置的表现和限制，再用 FB/NELL/WN 来源对照、候选重排、频率分层、分布诊断与 K 敏感性解释候选信号的条件作用。
+5. 解释：把对 GRIP 的训练目标扩展作为方法贡献；将负候选构造和分布诊断作为新增对比监督的实现与证据边界，不把来源差异升级为普适采样机制收益。
 
-说明一跳事实回忆、路径模板记忆和真正图执行的区别。
+### 评估与分析计划
 
-### 1.3 Key Question
+- 数据：主矩阵为 NELL23K、FB15K237-2、WN18RR、CoDEx-M；CoDEx-M 的官方 verified triple negatives 单独作风险审计，不映射成关系候选负例。canonical FB15K-237、YAGO3-10、CoDEx-S/L 暂缓。
+- 基线：主要同协议比较为 B1、Random-9、frequency-matched Random-9、Profile-only、Violation-only、ErrorMemory-9 和 SC-CL-9；GRIP论文报告的 OFA/GOFA、Qwen/Llama 上下文变体作为独立文献参照表，不与本地结果直接排名；外部 link-prediction 结果另表呈现。
+- 指标：本地比较报告自由生成 EM/OOV/NLL、闭集 EM/MRR/Hits/margin、候选覆盖和 false-negative audit、资源成本；GRIP文献参照保留原文准确率与平均输入token数，不为未测外部方法推算MRR/Hits。
+- 分析：候选信号消融；关系频率捷径；K/rho/tau 敏感性；arity/degree/sparsity 切片；多种子 paired CI；开放世界正例冲突；leakage/wiring；资源—收益。
+- 失败解释：若排序增益不超过频率匹配随机，撤回组合信号优势；若闭集改善伴随自由生成退化，只保留候选排序结论；若审计门失败，该 run 不进入主结果。
 
-Can an internalized graph be executed as a recurrent parametric program?
+## evidence_view
 
-### 1.4 Method Overview
+- 成熟度：当前为单种子实测与未完成对照并存的研究中期稿，具体投稿证据门维持不变。
 
-- shared executor；
-- graph-specific LoRA；
-- recurrent hidden trajectory；
-- optional adaptive halting。
+- 已观察：NELL23K seed=2026 的 SC-CL 训练、冻结 bank、wiring、manifest、full test rerank；B1 与 SC-CL 仅在前 200 个相同候选问题上严格配对。FB15K237-2 的 InfoNCE-i0 是历史不同契约结果。WN18RR三来源完整直接解码与11选项重排已完成，作为历史池条件下的探索性结果写入正文及附录；NELL当前模型三来源10选项重排也已完成。FB三来源完整匹配重排与K3/9/15敏感性已完成并进入正文。
+- 尚缺：NELL组件控制、多种子、完整false-negative审计；FB多种子；WN18RR多种子、55条历史实体对核验和B1复现解释；CoDEx-M的Random等控制及论文协议对齐。FB当前SC-CL主运行及固定配置Random/Profile/Violation及频率桶匹配五行对照已完成。
+- 排除：CLEGR-Facts/Reasoning 是不同任务定义；本地低预算 EM 和异机 +0.415 均不作为本文 SC-CL 证据。
+- 投稿门：在上述核心公平对照、统计与风险审计达到预设门槛前，稿件定位为研究中期稿，不声称达到任何期刊分区的投稿成熟度。
 
-### 1.5 Contributions
+## 历史进展（以下保留各记录时点，不替代上方当前状态）
 
-1. executable parametric graph memory 问题定义；
-2. RecurrentGRIP 方法；
-3. 表征和因果机制证据；
-4. 六数据集的边界分析。
+2026-11-06频率对照完成：Full89.90%、频率桶匹配随机89.83%，仅+0.07pp；C2已收窄为针对均匀随机的局部差异。配额来自Full的train频率log2桶逐题逐槽分布，不等同独立通用频率方法、精确频次或B1困难度匹配；本组不证明结构机制、统计等效或频率决定全部收益。结果写回后转入写作，不追加训练。
 
-## 2. Related Work
+2026-11-06 23:49启动`SC_FB_MATCHED_RERANK`，针对原排序目标补齐三模型同候选全量H@1/MRR/H@3。未产生完整结果前不增强C2，不以新答案选择规则改写旧直接EM。后续P1 NELL来源控制、P2 FB训练K敏感性仅列计划，见`EXPERIMENT_ROADMAP.md`。
 
-### 2.1 In-Parameter Knowledge and Graph Memory
+2026-11-07按用户要求把K敏感性提升为下一执行阶段：P0重排后自动K3→K15；NELL暂缓。两组CPU准备完成，主指标为同十选项H@1/MRR/H@3，无新生成/验证/HPO，当前不增强任何性能主张。
 
-GRIP、参数知识内化、knowledge editing。
+2026-11-07完成FB匹配重排：Full H@1/MRR=94.85/97.249940，Full配额匹配94.72/97.151651，Uniform93.68/96.572242。Full相对配额匹配仅H@1+0.13pp、MRR+0.098290pp，C2保持收窄。K3首次保存中断且检查点不完整，已保留现场并按原配置重启；C7仍无新完成性能。
 
-### 2.2 Recurrent and Adaptive Computation
+2026-11-07新增授权：FB K完成后接NELL与WN候选来源对照；各图复用Full、仅新增Uniform与Full配额匹配各一组，seed2026。NELL固定32/240且原十选项；WN固定125/125且原11选项，WN55道历史QA实体对未核实，保留原mask，仅作历史池条件下的探索边界。C2不因排队增强；所有正/零/负差归档，正文依研究问题安排，相关矛盾证据保留总表/附录。
 
-Depth recurrence、test-time compute、recurrent reasoning。
-
-### 2.3 Neural Algorithmic Graph Reasoning
-
-reachability、BFS、长度外推、中间状态对齐。
-
-### 2.4 KG-RAG and Explicit Graph Reasoning
-
-作为强对照，不将弱文本 RAG 当作唯一检索基线。
-
-## 3. Problem Formulation
-
-### 3.1 Graph Internalization
-
-定义图 \(G\)、图专属参数 \(\Delta W_G\) 和闭卷查询。
-
-### 3.2 Storage, Retrieval, and Execution
-
-分别定义三个成功条件和对应指标。
-
-### 3.3 Executable Parametric Graph Memory
-
-定义递归状态、执行深度和无图输入约束。
-
-## 4. RecurrentGRIP
-
-### 4.1 Architecture Overview
-
-Encoder、recurrent executor、decoder。
-
-### 4.2 Graph-Specific LoRA Memory
-
-解释 \(\Delta W_G\) 如何沿用 GRIP 写入。
-
-### 4.3 Shared Recurrent Execution
-
-给出核心递推公式与参数共享。
-
-### 4.4 Adaptive Halting
-
-停止头、成本正则和过度思考控制。
-
-### 4.5 Training Objective
-
-答案、深度、稳定性和停止损失。
-
-## 5. Experimental Setup
-
-### 5.1 Datasets
-
-CLEGR、Scene Graph、FB15K237、WN18RR、CoDEx-Medium、NELL23K。
-
-### 5.2 Evaluation Splits
-
-ID、Length OOD、Relation Composition OOD、Size OOD、Label OOD、Paraphrase OOD。
-
-### 5.3 Baselines
-
-Original GRIP、More-QA、Deep、ComputeMatch、Self-Refine、Graph Context、KG-RAG、Oracle Path。
-
-### 5.4 Metrics
-
-答案、泛化、机制、停止和效率指标。
-
-### 5.5 Implementation Details
-
-模型、LoRA、executor 层位置、recurrence sweep、训练预算和随机种子。
-
-## 6. Main Results
-
-### 6.1 ID Performance
-
-证明方法没有以损害基础回忆为代价。
-
-### 6.2 Length Extrapolation
-
-全文主结果。
-
-### 6.3 Relation and Graph-Size Generalization
-
-证明不是固定路径模板。
-
-### 6.4 Comparison with Explicit Graph Access
-
-分析参数记忆与 KG-RAG 边界。
-
-## 7. Mechanistic Analysis
-
-### 7.1 Hop–Recurrence Alignment
-
-热力图和相关系数。
-
-### 7.2 Frontier Decoding
-
-线性 probe 与控制实验。
-
-### 7.3 Causal Activation Patching
-
-正确/错误轨迹双向 patch。
-
-### 7.4 Storage–Execution Factorization
-
-adapter swap、executor ablation。
-
-### 7.5 Fixed-Point and Overthinking Behavior
-
-分析状态收敛和递归过度。
-
-## 8. Ablations and Efficiency
-
-- shared/unshared；
-- layer position；
-- gate；
-- halt；
-- loss；
-- rank；
-- 参数和 FLOPs 匹配。
-
-## 9. Failure Analysis and Limitations
-
-- 高分支；
-- 多答案；
-- 环；
-- 真实 KG 噪声；
-- per-graph adapter 成本；
-- 不能快速更新动态图；
-- recurrence 不保证严格符号正确性。
-
-## 10. Conclusion
-
-总结经过实验证明的 storage–execution 边界，不宣称参数记忆全面替代检索。
+2026-11-08：K3/9/15完整排序完成，H@1=95.28/94.85/95.03，H@3=99.63/99.75/99.63，C7仅支持本单seed配置下有限范围敏感性，不能认定最优K。NELL Random32已完成训练，保存上限错误使8/16/24早期模型不可恢复；32、日志和曲线保留，按原权重恢复测试，不以重训补齐历史。后继三组保存数量修正，所有带符号结果仍完整保留。

@@ -1,0 +1,9 @@
+{
+  "dataset": "fb15k237_2",
+  "method": "qwen_fb_violation",
+  "job": "qwen_fb_violation_rank",
+  "n": 10000,
+  "h1_percent": 95.50999999999999,
+  "mrr_percent": 97.55182539682535,
+  "h3_percent": 99.63
+}

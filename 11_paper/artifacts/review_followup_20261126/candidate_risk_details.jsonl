@@ -1,0 +1,191 @@
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:990", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:furniturefoundinroom"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:1782", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:citylocatedingeopoliticallocation"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:3227", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:airportincity"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:3981", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:animalsuchasinsect"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:4375", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:mutualproxyfor"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:4809", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:subpartof"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:6140", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:atlocation"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:6167", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:subpartof"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:7799", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:agentcreated"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:9842", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:agentcontributedtocreativework"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "full", "question_id": "task_qa:10696", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:agentcontributedtocreativework"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "random9", "question_id": "task_qa:5776", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:agentcreated"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "frequency_matched", "question_id": "task_qa:990", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:furniturefoundinroom"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "frequency_matched", "question_id": "task_qa:4310", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:worksfor"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "frequency_matched", "question_id": "task_qa:4375", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:mutualproxyfor"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "frequency_matched", "question_id": "task_qa:4809", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:subpartof"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "frequency_matched", "question_id": "task_qa:5415", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:agentactsinlocation"], "normalized_alias_only": []}
+{"dataset": "nell23k", "method": "frequency_matched", "question_id": "task_qa:6140", "status": "known_or_alias_overlap", "train": [], "heldout": ["concept:atlocation"], "normalized_alias_only": []}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:2742", "status": "known_or_alias_overlap", "train": [], "heldout": ["also see"], "normalized_alias_only": []}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:7181", "status": "known_or_alias_overlap", "train": [], "heldout": ["derivationally related form"], "normalized_alias_only": []}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8102", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8103", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8125", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8408", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8508", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8509", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8532", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8606", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8622", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8623", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8679", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8702", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8772", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8773", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8827", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:8828", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9039", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9146", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9181", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9248", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9315", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9332", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9387", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9388", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9395", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9396", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9719", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9736", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9974", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:9999", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10063", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10064", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10141", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10142", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10193", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10324", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10431", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10601", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10609", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10698", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:10771", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:11129", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:11154", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:11234", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:11572", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:11678", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:11679", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:11695", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:11858", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:11866", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:11907", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:12059", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:12060", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:12242", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "full", "question_id": "task_qa:12243", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:2742", "status": "known_or_alias_overlap", "train": [], "heldout": ["also see"], "normalized_alias_only": []}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:7181", "status": "known_or_alias_overlap", "train": [], "heldout": ["derivationally related form"], "normalized_alias_only": []}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8102", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8103", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8125", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8408", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8508", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8509", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8532", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8606", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8622", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8623", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8679", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8702", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8772", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8773", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8827", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:8828", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9039", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9146", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9181", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9248", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9315", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9332", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9387", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9388", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9395", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9396", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9719", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9736", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9974", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:9999", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10063", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10064", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10141", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10142", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10193", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10324", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10431", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10601", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10609", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10698", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:10771", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:11129", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:11154", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:11234", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:11572", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:11678", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:11679", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:11695", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:11858", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:11866", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:11907", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:12059", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:12060", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:12242", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "random9", "question_id": "task_qa:12243", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:2742", "status": "known_or_alias_overlap", "train": [], "heldout": ["also see"], "normalized_alias_only": []}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:7181", "status": "known_or_alias_overlap", "train": [], "heldout": ["derivationally related form"], "normalized_alias_only": []}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8102", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8103", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8125", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8408", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8508", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8509", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8532", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8606", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8622", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8623", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8679", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8702", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8772", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8773", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8827", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:8828", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9039", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9146", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9181", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9248", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9315", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9332", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9387", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9388", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9395", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9396", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9719", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9736", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9974", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:9999", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10063", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10064", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10141", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10142", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10193", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10324", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10431", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10601", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10609", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10698", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:10771", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:11129", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:11154", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:11234", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:11572", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:11678", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:11679", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:11695", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:11858", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:11866", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:11907", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:12059", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:12060", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:12242", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "wn18rr", "method": "frequency_matched", "question_id": "task_qa:12243", "status": "unverified_entity_pair", "slots": 9}
+{"dataset": "codexm", "method": "full", "question_id": "task_qa:1950", "status": "known_or_alias_overlap", "train": [], "heldout": ["director"], "normalized_alias_only": []}
+{"dataset": "codexm", "method": "full", "question_id": "task_qa:4084", "status": "known_or_alias_overlap", "train": [], "heldout": ["place of death"], "normalized_alias_only": []}

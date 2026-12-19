@@ -1,0 +1,30 @@
+{
+  "at": "2026-11-17T01:33:11.450358+08:00",
+  "session": "llama_completion_20261111",
+  "argv": [
+    "/home/kieran/miniconda3/envs/guardenv/bin/python",
+    "-u",
+    "/home/kieran/grip-cu-runs/llama_four_20261111/monitoring_code/monitor_llama_completion.py",
+    "--run-dir",
+    "/home/kieran/grip-cu-runs/llama_four_20261111",
+    "--storage",
+    "/mnt/e/GRIP-CU/artifacts/llama_four_20261111",
+    "--export",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/11_paper/artifacts/llama_four_seed2026",
+    "--plan",
+    "/home/kieran/grip-cu-runs/llama_four_20261111/eta_workload.json",
+    "--interval",
+    "60"
+  ],
+  "monitor_code_sha256": "c071ffe7eb62eba9c728ee314b4524ed3e46951d1edc9e42ee0898265a0a36ee",
+  "workload_sha256": "597adcced8175d6d218bb58976269b346b3e05bb87815a529f731fc67097027b",
+  "training_contract_sha256": "0a7271144db52a8f05d49a575a501977c3b8cc61e8c7c00cf1ebc3ec51fedeeb",
+  "policy": "observe until four datasets pass completion validation; no automatic restart or training changes; no assistant wakeup mechanism",
+  "interval_seconds": 60,
+  "history_interval_seconds": 900,
+  "output_dir": "/home/kieran/grip-cu-runs/llama_four_20261111",
+  "pid": 2832264,
+  "restart_reason": "account for preserved QA score blocks in resumed ETA; no worker restart",
+  "policy_code_sha256": "d97e9feb04bc8efd7f32e2b088b90327cc99d937ca7dc0f0ba7b3401a82d1dcf",
+  "comparison_scope": "sccl_with_published_reference"
+}

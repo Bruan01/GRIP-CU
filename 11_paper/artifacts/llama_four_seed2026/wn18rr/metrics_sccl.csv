@@ -1,0 +1,2 @@
+dataset,method,n,direct_em_percent,h1_percent,mrr_percent,h3_percent
+wn18rr,sccl,3134,84.20548819400128,85.22654754307594,91.60067375367309,98.02169751116784

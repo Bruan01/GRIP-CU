@@ -1,0 +1,42 @@
+{
+  "run_dir": "/home/kieran/grip-cu-runs/fb_frequency_difficulty_matched_control_20261128_attempt04_seed2026",
+  "experiment_id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
+  "contract_sha256": "fd72f393c6040ece43523d2c2ef16eb2ef09898958f76c8518ab3e66e6f1ab3e",
+  "archive_sha256": "cb314f239cb2ca8b152ee98ecf4cd9f7a6744c214db0f49bdd20432c99584aa3",
+  "borrowed_source_run": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026",
+  "borrowed_inputs_must_be_retained": true,
+  "raw_selected_candidates": "/home/kieran/grip-cu-runs/fb_frequency_difficulty_matched_control_20261128_attempt04_seed2026/bank/selected_candidates.csv",
+  "status": "completed",
+  "metrics": {
+    "n": 10000,
+    "direct_em_frequency_difficulty_matched": 89.06,
+    "direct_em_full": 89.9,
+    "direct_em_full_minus_matched_pp": 0.84,
+    "direct_em_full_minus_matched_ci95_pp": [0.32, 1.36],
+    "direct_em_matched_minus_random9_pp": 2.58,
+    "direct_em_matched_minus_random9_ci95_pp": [2.01, 3.15],
+    "rank_h1_matched": 94.57,
+    "rank_mrr_matched": 97.0557857,
+    "rank_h3_matched": 99.59,
+    "rank_h10_matched": 100.0,
+    "rank_h1_full_minus_matched_pp": 0.28,
+    "rank_h1_full_minus_matched_ci95_pp": [-0.08, 0.63],
+    "rank_mrr_full_minus_matched_pp": 0.1941548,
+    "rank_mrr_full_minus_matched_ci95_pp": [0.0052494, 0.3841351],
+    "rank_h3_full_minus_matched_pp": 0.16,
+    "rank_h3_full_minus_matched_ci95_pp": [0.05, 0.28]
+  },
+  "paired_uncertainty": {
+    "method": "paired question bootstrap percentile interval",
+    "resamples": 20000,
+    "seed": 20261128,
+    "artifact_json": "paired_uncertainty.json",
+    "artifact_markdown": "paired_uncertainty.md"
+  },
+  "limits": [
+    "one seed at previously selected Full configuration",
+    "confidence intervals quantify test-question resampling only, not seed or HPO variability",
+    "historical FB test split exposure remains",
+    "not evidence of an isolated structural causal effect"
+  ]
+}

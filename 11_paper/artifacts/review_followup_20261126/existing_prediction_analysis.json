@@ -1,0 +1,114 @@
+{
+  "status": "completed",
+  "paired_rows": 48,
+  "McNemar_family_size": 24,
+  "bootstrap_seed": 2026,
+  "bootstrap_replicates": 10000,
+  "scores": [
+    {
+      "model": "llama_FB_fixed",
+      "policy": "original_mean_clip20",
+      "n": 10000,
+      "h1_percent": 95.22,
+      "mrr_percent": 97.40200000000002,
+      "h3_percent": 99.57000000000001,
+      "clipping_rows": 0,
+      "top_tie_rows": 7,
+      "scope": "CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference"
+    },
+    {
+      "model": "llama_FB_fixed",
+      "policy": "mean_unclipped",
+      "n": 10000,
+      "h1_percent": 95.22,
+      "mrr_percent": 97.40200000000002,
+      "h3_percent": 99.57000000000001,
+      "clipping_rows": 0,
+      "top_tie_rows": 7,
+      "scope": "CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference"
+    },
+    {
+      "model": "llama_FB_fixed",
+      "policy": "sum_unclipped",
+      "n": 10000,
+      "h1_percent": 95.3,
+      "mrr_percent": 97.42208333333332,
+      "h3_percent": 99.58,
+      "clipping_rows": 0,
+      "top_tie_rows": 7,
+      "scope": "CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference"
+    },
+    {
+      "model": "llama_FB_fixed",
+      "policy": "mean_reverse_ties",
+      "n": 10000,
+      "h1_percent": 95.26,
+      "mrr_percent": 97.41866666666667,
+      "h3_percent": 99.57000000000001,
+      "clipping_rows": 0,
+      "top_tie_rows": 7,
+      "scope": "CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference"
+    },
+    {
+      "model": "llama_FB_adaptive",
+      "policy": "original_mean_clip20",
+      "n": 10000,
+      "h1_percent": 88.92,
+      "mrr_percent": 93.93646031746032,
+      "h3_percent": 99.11,
+      "clipping_rows": 0,
+      "top_tie_rows": 5,
+      "scope": "CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference"
+    },
+    {
+      "model": "llama_FB_adaptive",
+      "policy": "mean_unclipped",
+      "n": 10000,
+      "h1_percent": 88.92,
+      "mrr_percent": 93.93646031746032,
+      "h3_percent": 99.11,
+      "clipping_rows": 0,
+      "top_tie_rows": 5,
+      "scope": "CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference"
+    },
+    {
+      "model": "llama_FB_adaptive",
+      "policy": "sum_unclipped",
+      "n": 10000,
+      "h1_percent": 89.21,
+      "mrr_percent": 94.1194126984127,
+      "h3_percent": 99.2,
+      "clipping_rows": 0,
+      "top_tie_rows": 5,
+      "scope": "CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference"
+    },
+    {
+      "model": "llama_FB_adaptive",
+      "policy": "mean_reverse_ties",
+      "n": 10000,
+      "h1_percent": 88.96,
+      "mrr_percent": 93.96396031746032,
+      "h3_percent": 99.11,
+      "clipping_rows": 0,
+      "top_tie_rows": 5,
+      "scope": "CPU transformations of existing tagged-answer scores; no changed-prompt or untagged-token inference"
+    }
+  ],
+  "source_sha256": {
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/11_paper/artifacts/fb_matched_rerank_seed2026/paired_ranks_and_direct.csv": "a680b59b8fd59c349147ef9e1f8e631ff0939c1d46e19a2f0f8b791e680d3a92",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/11_paper/artifacts/nell23k_source_controls_seed2026/paired_all_methods.csv": "55b5f79023c0c6b6ff68a030737e7e0c0d82597e9cd1a231f9d8a9cff57e993b",
+    "/mnt/c/users/administrator/desktop/实验/grip-cu/11_paper/artifacts/wn18rr_source_controls_seed2026/paired_all_methods.csv": "81a54f4cd2e9a307e2315ba09a7ada8ba3af4c7d7f16ebf3bca2c6b625f4d941",
+    "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/ranking/sccl/models/sccl/predictions.jsonl": "659af3e312927d7be1373297ed4ee3b646d5d4461dcf609e5ed82669a5161edc",
+    "/mnt/e/GRIP-CU/artifacts/llama_validation_followup_20261117/fb15k237_2/selected/ranking/sccl/models/sccl/predictions.jsonl": "11d53caca399954d2d44ef5b96072bef3a32e595540d260cec11adda15eb2858"
+  },
+  "training_runs": 0,
+  "model_inference_runs": 0,
+  "limitations": [
+    "question resampling is conditional on fixed models and assumes resampled questions as units",
+    "does not cover graph/query dependence or training-seed variance",
+    "non-significance does not establish equivalence",
+    "existing test exposure; descriptive follow-up, not untouched confirmation",
+    "Holm correction applies jointly to all EM/H@1 tests in this report; bootstrap intervals are pointwise",
+    "score-only tie reversal is not an option-order/prompt robustness experiment"
+  ]
+}

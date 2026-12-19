@@ -1,0 +1,1123 @@
+{
+  "mainline": "structure-counterfactual-contrastive-learning",
+  "status_note": "Current single-seed direct configuration results complete for NELL/CoDEx/FB. FB source controls, full reranking, frequency slices, K3/9/15, and an independent train-edge-frequency-proportional control are complete. The latter reaches direct EM 70.57%, H@1 87.01%, MRR 92.1324% under the historical Full-selected fixed configuration; one exponent-1 rule only, no equal HPO or additional seed. NELL three-source direct/ranking and exploratory WN historical-pool three-source direct/ranking are written; WN retains 55 unverified training entity pairs and unresolved B1 reproduction. All signed differences retained; no new runs or independent HPO.",
+  "excluded_datasets": [
+    {
+      "dataset": [
+        "CLEGR-Facts",
+        "CLEGR-Reasoning"
+      ],
+      "reason": "Graph-level QA has typed answer spaces and requires graph-edit counterfactuals; SC-CL is defined over relation candidates for a fixed entity pair.",
+      "paper_status": "excluded-from-current-paper"
+    }
+  ],
+  "fixed_protocol": {
+    "candidate_count": 9,
+    "uniform_mix": 0.3333333333,
+    "structure_weight": 1.0,
+    "violation_weight": 1.0,
+    "sampling_temperature": 0.25,
+    "candidate_loss_weight": null,
+    "bank_seed": 2026,
+    "training_seeds": [
+      2026
+    ],
+    "current_search_scope": "2026-10-30 user instruction: NELL23K, FB15K237-2 and CoDEx-M, single seed 2026, fixed Stage-1 adapters, Stage-2 hyperparameters only; full-test improvement is required. Multi-seed work is deferred for this phase.",
+    "filter_splits": [
+      "train"
+    ],
+    "candidate_loss_weight_note": "Loss weights/temperatures are per-run; see actual selected configurations and manuscript appendix. 1.0 was the historical method default, not a shared runtime setting."
+  },
+  "experiments": [
+    {
+      "id": "SC_MAIN_CORE_NELL",
+      "review_questions": [
+        "R1",
+        "R6"
+      ],
+      "dataset": "NELL23K",
+      "comparison": [
+        "B1",
+        "Random-9",
+        "Frequency-matched-Random-9",
+        "SC-CL-9"
+      ],
+      "hypothesis": "SC-CL-9 improves closed-set ranking over Random-9 while keeping EM near B1.",
+      "metrics": [
+        "EM",
+        "OOV",
+        "NLL",
+        "MRR",
+        "Hits@1",
+        "Hits@3",
+        "Hits@10"
+      ],
+      "status": "observed-single-seed",
+      "evidence_status": "current direct decoding and three-source full original-list ranking complete; independent historical long-run model kept separate",
+      "evidence_refs": [
+        "11_paper/artifacts/nell23k_single_seed_test_20261102.json",
+        "11_paper/artifacts/nell23k_source_controls_seed2026/result.json"
+      ],
+      "known_gaps": [
+        "single seed",
+        "component ablations deferred",
+        "independent per-method tuning absent"
+      ],
+      "falsifier": "SC-CL-9 is not better than frequency-matched random or EM drops beyond the preregistered threshold.",
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_MAIN_CORE_FB",
+      "review_questions": [
+        "R1",
+        "R2",
+        "R6"
+      ],
+      "dataset": "FB15K237-2",
+      "comparison": [
+        "B1",
+        "Random-9",
+        "Frequency-matched-Random-9",
+        "SC-CL-9"
+      ],
+      "hypothesis": "The candidate-boundary effect transfers to a second local task format.",
+      "metrics": [
+        "EM",
+        "OOV",
+        "MRR",
+        "Hits@1",
+        "Hits@3",
+        "Hits@10"
+      ],
+      "status": "observed-single-seed",
+      "evidence_status": "current SC-CL direct decoding, six-source fixed-configuration controls, and four-model original-list reranking observed",
+      "evidence_refs": [
+        "11_paper/artifacts/fb15k237_2_single_seed_test_20261104.json",
+        "11_paper/artifacts/fb_frequency_matched_control_seed2026/result.json",
+        "11_paper/artifacts/fb_frequency_only_control_seed2026/result.json"
+      ],
+      "known_gaps": [
+        "single Full-selected configuration",
+        "frequency alternative not excluded"
+      ],
+      "falsifier": "The effect disappears after adapter and task-format parity checks.",
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_MAIN_WN18RR",
+      "review_questions": [
+        "R2",
+        "R7"
+      ],
+      "dataset": "WN18RR",
+      "comparison": [
+        "B1 reference with unresolved replication gap",
+        "Uniform Random-9",
+        "Full-quota-matched Random-9",
+        "SC-CL-9"
+      ],
+      "hypothesis": "The relation-candidate protocol remains useful on a small relation vocabulary.",
+      "metrics": [
+        "MRR",
+        "Hits@1",
+        "Hits@10",
+        "EM",
+        "wall_clock"
+      ],
+      "status": "exploratory-single-seed-source-controls-completed",
+      "evidence_status": "three-source direct decoding and original eleven-option ranking complete; historical pool conditional",
+      "falsifier": "No transfer benefit after matched task, adapter, and candidate checks.",
+      "evidence_refs": [
+        "11_paper/artifacts/wn18rr_source_controls_seed2026/result.json"
+      ],
+      "known_gaps": [
+        "single seed",
+        "55 unverified historical training entity pairs",
+        "B1 reproduction discrepancy",
+        "Full-selected rather than independently tuned controls"
+      ],
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_MAIN_CODEX_M",
+      "review_questions": [
+        "R2",
+        "R3",
+        "R7"
+      ],
+      "dataset": "CoDEx-M",
+      "comparison": [
+        "B1",
+        "Random-9",
+        "SC-CL-9"
+      ],
+      "hypothesis": "The relation-candidate protocol is reproducible on a medium-sized public KG benchmark.",
+      "metrics": [
+        "EM",
+        "MRR",
+        "Hits@1",
+        "Hits@3",
+        "Hits@10",
+        "candidate_audit",
+        "wall_clock"
+      ],
+      "status": "observed-single-seed",
+      "evidence_status": "Full candidate ranking revalidated on 10311 questions (H@1 96.7219, MRR 98.2203, H@3 99.7381); Uniform Random-9 training running; frequency-matched control queued",
+      "known_gaps": [
+        "single seed",
+        "paper protocol alignment open",
+        "source-control training/evaluation pending"
+      ],
+      "falsifier": "No transfer benefit after matched task, adapter, and candidate checks.",
+      "evidence_refs": [
+        "11_paper/artifacts/codexm_single_seed_test_20261103.json",
+        "11_paper/artifacts/review_followup_20261126/codexm_source_controls_seed2026/preflight_summary.json",
+        "11_paper/artifacts/review_followup_20261126/codexm_source_controls_seed2026/full_rank_evidence.json"
+      ],
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_CTRL_ATTRIBUTION",
+      "review_questions": [
+        "R1",
+        "R4"
+      ],
+      "dataset": [
+        "NELL23K",
+        "FB15K237-2"
+      ],
+      "comparison": [
+        "Profile-only",
+        "Violation-only",
+        "SC-CL-9"
+      ],
+      "hypothesis": "The two signals make complementary contributions.",
+      "metrics": [
+        "MRR",
+        "margin",
+        "candidate_entropy",
+        "EM"
+      ],
+      "status": "FB observed; NELL deferred",
+      "evidence_status": "Full89.90/Profile84.89/Violation87.09 at fixed selected configuration",
+      "falsifier": "Either single signal matches the full method on all primary metrics.",
+      "evidence_refs": [
+        "11_paper/artifacts/fb_component_ablation_seed2026/result.json"
+      ],
+      "known_gaps": [
+        "frequency mediation not excluded",
+        "no cross-seed interaction claim"
+      ],
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_CTRL_FREQMATCH",
+      "review_questions": [
+        "R4"
+      ],
+      "dataset": [
+        "NELL23K",
+        "FB15K237-2"
+      ],
+      "comparison": [
+        "Random-9",
+        "Frequency-matched-Random-9",
+        "SC-CL-9"
+      ],
+      "hypothesis": "The effect is not explained by relation-frequency strata.",
+      "metrics": [
+        "direct_decode_EM",
+        "paired_rescue_regression"
+      ],
+      "status": "FB and NELL observed; dataset-dependent conditional differences",
+      "evidence_status": "Full89.90 vs quota-matched89.83; C2 narrowed",
+      "falsifier": "Frequency-matched random is as strong as SC-CL.",
+      "evidence_refs": [
+        "11_paper/artifacts/fb_frequency_matched_control_seed2026/result.json",
+        "11_paper/artifacts/nell23k_source_controls_seed2026/result.json"
+      ],
+      "claim_links": [
+        "C2"
+      ],
+      "section_id": "experiments",
+      "item_id": "SC_CTRL_FREQMATCH",
+      "paper_role": "claim-carrying",
+      "takeaway": "Full-induced train-frequency quotas preserve near-Full overall EM; not independent generic frequency algorithm or causal explanation",
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_ABL_FILTER",
+      "review_questions": [
+        "R3",
+        "R8"
+      ],
+      "dataset": [
+        "NELL23K",
+        "FB15K237-2"
+      ],
+      "comparison": [
+        "SC-CL-9",
+        "SC-CL-no-known-filter"
+      ],
+      "hypothesis": "Known-pair filtering is a safety contract, not an optional regularizer.",
+      "metrics": [
+        "train_known_collision",
+        "valid_test_overlap",
+        "MRR"
+      ],
+      "status": "planned-risk",
+      "evidence_status": "planned/preset",
+      "falsifier": "The unfiltered variant has no collision or quality penalty."
+    },
+    {
+      "id": "SC_SENSITIVITY",
+      "review_questions": [
+        "R5"
+      ],
+      "dataset": "NELL23K",
+      "comparison": [
+        "K=3/9/15",
+        "rho=0/1/3/2/3",
+        "tau=0.10/0.25/0.50"
+      ],
+      "hypothesis": "The default is not a single brittle point.",
+      "metrics": [
+        "MRR",
+        "EM",
+        "audit_pass_rate",
+        "candidate_entropy",
+        "cost"
+      ],
+      "status": "planned",
+      "evidence_status": "planned/preset",
+      "falsifier": "Small perturbations reverse the ranking or fail audit gates."
+    },
+    {
+      "id": "SC_AUDIT_LEAK",
+      "review_questions": [
+        "R3",
+        "R8"
+      ],
+      "dataset": [
+        "NELL23K",
+        "FB15K237-2",
+        "WN18RR",
+        "CoDEx-M"
+      ],
+      "comparison": [
+        "all direct methods"
+      ],
+      "hypothesis": "Every bank row satisfies train-only provenance and wiring constraints; CoDEx triple-classification negatives are not mapped to relation labels.",
+      "metrics": [
+        "split_pass_rate",
+        "known_pair_pass_rate",
+        "id_alignment_rate",
+        "duplicate_rate",
+        "K_mismatch"
+      ],
+      "status": "partial-observed",
+      "evidence_status": "NELL wiring/artifact manifest observed; FB/WN/CoDEx-M pending",
+      "evidence_refs": [
+        "08_experiments/Hard_Negative_Contrastive_GRIP/results/runs/nell23k_structure_counterfactual_3090_20261021_06_train/artifact_manifest.json",
+        "08_experiments/Hard_Negative_Contrastive_GRIP/results/runs/nell23k_structure_counterfactual_3090_20261021_02_artifacts/structure_counterfactual_bank/wiring.json"
+      ],
+      "falsifier": "Any nonzero hard-gate violation."
+    },
+    {
+      "id": "SC_SLICE_FAILURE",
+      "review_questions": [
+        "R4",
+        "R6"
+      ],
+      "dataset": [
+        "NELL23K",
+        "FB15K237-2"
+      ],
+      "comparison": [
+        "Random-9",
+        "SC-CL-9"
+      ],
+      "hypothesis": "Benefits, if present, are concentrated in structurally comparable and model-confused slices.",
+      "metrics": [
+        "slice_n",
+        "MRR",
+        "Hits@10",
+        "EM",
+        "margin"
+      ],
+      "slices": [
+        "one_to_many",
+        "many_to_one",
+        "low_degree",
+        "profile_sparse",
+        "B1_high_confusion"
+      ],
+      "status": "planned",
+      "evidence_status": "planned/preset",
+      "falsifier": "The aggregate gain is caused by one unreported slice or vanishes in all target slices."
+    },
+    {
+      "id": "SC_STAT_SEEDS",
+      "review_questions": [
+        "R5"
+      ],
+      "dataset": [
+        "NELL23K",
+        "FB15K237-2",
+        "WN18RR",
+        "CoDEx-M"
+      ],
+      "comparison": [
+        "B1",
+        "Random-9",
+        "SC-CL-9"
+      ],
+      "hypothesis": "The direction is stable over multiple training seeds; target five for NELL/FB and at least three for WN18RR/CoDEx-M.",
+      "metrics": [
+        "mean",
+        "std",
+        "paired_bootstrap_95ci",
+        "corrected_p"
+      ],
+      "status": "deferred_by_user_20261030",
+      "evidence_status": "Current acceptance is a single seed on NELL/FB/CoDEx-M. Multi-seed statistics are not required for this phase and cannot be claimed from these runs.",
+      "falsifier": "The sign of the paired effect is unstable or its interval spans a practically harmful effect."
+    },
+    {
+      "id": "SC_COST",
+      "review_questions": [
+        "R7"
+      ],
+      "dataset": [
+        "NELL23K",
+        "FB15K237-2",
+        "WN18RR",
+        "CoDEx-M"
+      ],
+      "comparison": [
+        "B1",
+        "SC-CL-9"
+      ],
+      "hypothesis": "Offline bank construction has a reportable, bounded cost relative to Stage 2 training.",
+      "metrics": [
+        "bank_rows",
+        "bank_wall_clock",
+        "scoring_gpu_time",
+        "stage2_tokens",
+        "peak_cpu_memory",
+        "peak_gpu_memory"
+      ],
+      "status": "partial-observed",
+      "evidence_status": "NELL cost observed; FB/WN/CoDEx-M pending",
+      "evidence_refs": [
+        "08_experiments/Hard_Negative_Contrastive_GRIP/results/runs/nell23k_structure_counterfactual_3090_20261021_06_train/budget.json",
+        "08_experiments/Hard_Negative_Contrastive_GRIP/results/runs/nell23k_structure_counterfactual_3090_20261021_02_artifacts/structure_counterfactual_bank/run_stats.json"
+      ],
+      "falsifier": "The added cost is not recoverable under the measured ranking gain."
+    },
+    {
+      "id": "SC_SLICE_FREQUENCY",
+      "dataset": "FB15K237-2",
+      "status": "observed-descriptive-single-seed",
+      "section_id": "experiments",
+      "item_id": "SC_SLICE_FREQUENCY",
+      "paper_role": "supporting",
+      "claim_links": [
+        "C2",
+        "C6"
+      ],
+      "comparison": [
+        "Full",
+        "Full-quota-matched Random",
+        "Uniform",
+        "Profile",
+        "Violation"
+      ],
+      "metrics": [
+        "micro_EM",
+        "macro_relation_EM",
+        "paired_rescue_regression"
+      ],
+      "evidence_refs": [
+        "11_paper/artifacts/fb_frequency_slices_seed2026/result.json"
+      ],
+      "takeaway": "Full minus quota-matched net: low -17, middle +1, high +23; macro Full75.21 vs quota76.15. No low-frequency advantage in this run.",
+      "known_gaps": [
+        "descriptive after overall inspection",
+        "single seed and one selected configuration"
+      ],
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_FB_MATCHED_RERANK",
+      "dataset": "FB15K237-2",
+      "status": "observed-single-seed-completed",
+      "comparison": [
+        "Full",
+        "Full-quota-matched Random",
+        "Uniform Random"
+      ],
+      "metrics": [
+        "same-list H@1",
+        "same-list MRR",
+        "H@3",
+        "paired rank changes"
+      ],
+      "section_id": "experiments",
+      "item_id": "SC_FB_MATCHED_RERANK",
+      "paper_role": "claim-carrying",
+      "claim_links": [
+        "C2"
+      ],
+      "evidence_refs": [
+        "11_paper/artifacts/fb_matched_rerank_seed2026/result.json",
+        "11_paper/artifacts/fb_matched_rerank_seed2026/completion_audit_20261107.json"
+      ],
+      "known_gaps": [
+        "one Full-selected configuration and seed",
+        "near-null Full-minus-quota comparison; no unique mechanism claim"
+      ],
+      "scope": "frozen existing weights; same original ten options; no training; retain prior direct-EM and low-frequency evidence",
+      "manuscript_display": "tab:fb-rerank",
+      "manuscript_section": "experiments",
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_SENS_K",
+      "dataset": "FB15K237-2",
+      "status": "observed-single-seed-completed",
+      "comparison": [
+        "Full K3",
+        "reused Full K9",
+        "Full K15"
+      ],
+      "metrics": [
+        "same-list H@1",
+        "same-list MRR",
+        "H@3",
+        "training cost",
+        "paired ranks"
+      ],
+      "section_id": "experiments",
+      "item_id": "SC_SENS_K",
+      "paper_role": "supporting",
+      "claim_links": [
+        "C7"
+      ],
+      "evidence_refs": [
+        "11_paper/artifacts/fb_k_sensitivity_seed2026/result.json",
+        "11_paper/artifacts/fb_k_sensitivity_seed2026/completion_audit_20261108.json"
+      ],
+      "new_training_runs": 2,
+      "ranking_only": true,
+      "evaluation_options": 10,
+      "seed": 2026,
+      "known_gaps": [
+        "one Full-K9-selected configuration/seed",
+        "ranking only; fixed updates not equal FLOPs",
+        "K9 cost missing, K3 failed-attempt overhead retained separately"
+      ],
+      "recovery_ref": "08_experiments/Hard_Negative_Contrastive_GRIP/docs/fb_rerank_to_k_chain/recovery_20261107.json",
+      "manuscript_display": "tab:fb-k-sensitivity",
+      "manuscript_section": "analysis",
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_CTRL_SOURCES_NELL23K",
+      "dataset": "nell23k",
+      "status": "observed-single-seed-completed",
+      "comparison": [
+        "reused Full K9",
+        "new Uniform Random K9",
+        "new Full-quota-matched Random K9"
+      ],
+      "section_id": "experiments",
+      "item_id": "SC_CTRL_SOURCES_NELL23K",
+      "claim_links": [
+        "C2"
+      ],
+      "paper_role": "claim-carrying",
+      "main_or_appendix": "main results table; appendix protocol and complete paired counts",
+      "research_question": "Does the Full-minus-quota observation persist across datasets?",
+      "experimental_design": "one seed2026; dataset-specific Full settings; two new controls; Full reused; no new HPO/validation; keep all signed outcomes",
+      "optimizer_steps": 32,
+      "scheduler_max_steps": 240,
+      "k": 9,
+      "evaluation_options": 10,
+      "evidence_refs": [
+        "11_paper/artifacts/nell23k_source_controls_seed2026/result.json",
+        "11_paper/artifacts/nell23k_source_controls_seed2026/paired_all_methods.csv",
+        "11_paper/artifacts/nell23k_source_controls_seed2026/checkpoint_retention.json"
+      ],
+      "known_gaps": [
+        "single seed and historical Full-selected settings; no independent per-method tuning",
+        "historical Full reused rather than retrained with current control code",
+        "Random early8/16/24 checkpoints irrecoverably lost; final32/state/curve retained; no retraining"
+      ],
+      "reporting_policy": "research-question-based placement; preserve relevant positive/null/negative evidence and all three rows",
+      "manuscript_display": "tab:cross-dataset-sources; tab:cross-source-pairs",
+      "manuscript_section": "experiments; appendix",
+      "takeaway": "Full minus quota direct +0.262998pp but H@1 -0.303459pp; answer-selection rule changes the direction.",
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_CTRL_SOURCES_WN18RR",
+      "dataset": "wn18rr",
+      "status": "observed-exploratory-single-seed-completed",
+      "comparison": [
+        "reused Full K9",
+        "new Uniform Random K9",
+        "new Full-quota-matched Random K9"
+      ],
+      "section_id": "experiments",
+      "item_id": "SC_CTRL_SOURCES_WN18RR",
+      "claim_links": [
+        "C2"
+      ],
+      "paper_role": "supporting",
+      "main_or_appendix": "main results table; appendix protocol and complete paired counts",
+      "research_question": "What happens under small relation vocabularies and near-exhaustive K9 historical pools?",
+      "experimental_design": "one seed2026; dataset-specific Full settings; two new controls; Full reused; no new HPO/validation; keep all signed outcomes",
+      "optimizer_steps": 125,
+      "scheduler_max_steps": 125,
+      "k": 9,
+      "evaluation_options": 11,
+      "evidence_refs": [
+        "11_paper/artifacts/wn18rr_source_controls_seed2026/result.json",
+        "11_paper/artifacts/wn18rr_source_controls_seed2026/paired_all_methods.csv",
+        "11_paper/artifacts/wn18rr_source_controls_seed2026/checkpoint_retention.json"
+      ],
+      "known_gaps": [
+        "single seed and historical Full-selected settings; no independent per-method tuning",
+        "historical Full reused rather than retrained with current control code",
+        "55 historical QA entity pairs unverified; original parent mask retained",
+        "B1 reproduction discrepancy unresolved"
+      ],
+      "reporting_policy": "research-question-based placement; preserve relevant positive/null/negative evidence and all three rows",
+      "manuscript_display": "tab:cross-dataset-sources; tab:cross-source-pairs",
+      "manuscript_section": "experiments; appendix",
+      "takeaway": "Full minus quota direct +8.487556pp and H@1 +8.072750pp; exploratory historical-pool conditional evidence, not repaired-B1 main comparison.",
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_CTRL_FREQONLY_FB",
+      "review_questions": [
+        "R1",
+        "R4"
+      ],
+      "dataset": "FB15K237-2",
+      "comparison": [
+        "Full SC-CL-9",
+        "Full-quota-matched Random-9",
+        "Uniform Random-9",
+        "Independent frequency-proportional Random-9"
+      ],
+      "hypothesis": "A standalone train-edge-frequency sampler may reproduce Full without inherited per-question quotas; no performance assumption.",
+      "status": "completed-observed-single-seed-fixed-configuration",
+      "seed": 2026,
+      "optimizer_steps": 32,
+      "scheduler_max_steps": 120,
+      "frequency_exponent": 1,
+      "selection_rule": "sequential PPS without replacement; weight=train edge count",
+      "paper_role": "claim-carrying",
+      "section_id": "experiments",
+      "item_id": "SC_CTRL_FREQONLY_FB",
+      "claim_links": [
+        "C2"
+      ],
+      "target_display": "tab:fb-controls; tab:fb-paired; tab:fb-rerank",
+      "evidence_path": "11_paper/artifacts/fb_frequency_only_control_seed2026",
+      "plan": "08_experiments/Hard_Negative_Contrastive_GRIP/docs/fb_frequency_only_control/PLAN.md",
+      "limitations": [
+        "single seed; Full-selected configuration; no new HPO",
+        "negative result only tests this frequency rule, not structural causality",
+        "shared QA repairs and test history retained"
+      ],
+      "evidence_status": "completed 10,000-question direct test and original-ten-option reranking; independent train-edge-frequency sampler underperforms Full and Uniform",
+      "n": 10000,
+      "metrics": [
+        "direct_decode_EM",
+        "paired_rescue_regression",
+        "original-list_H@1",
+        "MRR",
+        "H@3"
+      ],
+      "evidence_refs": [
+        "11_paper/artifacts/fb_frequency_only_control_seed2026/result.json",
+        "11_paper/artifacts/fb_frequency_only_control_seed2026/metrics.csv",
+        "11_paper/artifacts/fb_frequency_only_control_seed2026/paired_all_methods.csv",
+        "11_paper/artifacts/fb_frequency_only_control_seed2026/selected_candidates.csv",
+        "11_paper/artifacts/fb_frequency_only_control_seed2026/preparation_audit.json"
+      ],
+      "takeaway": "Exponent-1 global train-edge-frequency sampling reaches 70.57% direct EM and 87.01% original-list H@1, below Uniform and Full in this seed/config; this tests one rule and does not establish structural causality or invalidate other frequency methods.",
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_DIST_SAMPLING_FOUR_DATASETS",
+      "dataset": [
+        "NELL23K",
+        "CoDEx-M",
+        "FB15K237-2",
+        "WN18RR"
+      ],
+      "status": "observed-descriptive-single-seed-figures-integrated",
+      "comparison": [
+        "raw train-edge relation marginals",
+        "eligible QA gold",
+        "Full K9 actual banks",
+        "existing controls where available",
+        "FB independent train-frequency PPS bank",
+        "per-query legal-uniform analytic expectation"
+      ],
+      "metrics": [
+        "base2 Jensen-Shannon divergence",
+        "total variation",
+        "log2 frequency Wasserstein",
+        "frequency-bin mass",
+        "conditional gold-bin to negative-bin shifts"
+      ],
+      "section_id": "analysis",
+      "item_id": "SC_DIST_SAMPLING_FOUR_DATASETS",
+      "paper_role": "supporting",
+      "claim_links": [
+        "C2",
+        "C8"
+      ],
+      "manuscript_display": "fig:sampling-marginals; fig:sampling-divergence; four appendix figures inserted; FB panel fig:sampling-fb includes independent frequency PPS",
+      "evidence_refs": [
+        "11_paper/artifacts/sampling_distribution_seed2026/summary.json",
+        "11_paper/artifacts/sampling_distribution_seed2026/source_data/distribution_metrics.csv",
+        "11_paper/artifacts/sampling_distribution_seed2026/independent_validation.json",
+        "11_paper/artifacts/fb_frequency_only_control_seed2026/selected_candidates.csv",
+        "11_paper/main/figures/sampling_distribution_seed2026/distribution_fb15k237_2.pdf"
+      ],
+      "known_gaps": [
+        "one frozen bank realization, no independent seed uncertainty",
+        "CoDEx trained Uniform/quota controls absent; analytic reference only",
+        "WN55 unverified historical training pairs; conditional comparison",
+        "marginal closeness does not establish performance or mechanism"
+      ],
+      "takeaway": "Full has lower marginal JSD than corresponding Uniform reference in all four datasets; in FB, exponent-1 frequency-only sampling matches train-edge marginals closely (JS 0.0032 vs Full 0.2715) but has lower direct EM (70.57% vs 89.90%). Descriptive, not causal.",
+      "evidence_status": "completed descriptive seed2026; four dataset panels integrated; the FB panel overlays the independent frequency-proportional bank in marginal CDF, frequency-bin mass, and JS distance",
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_SAMPLER_SIGNALS_FOUR_DATASETS",
+      "dataset": [
+        "NELL23K",
+        "CoDEx-M",
+        "FB15K237-2",
+        "WN18RR"
+      ],
+      "status": "observed-descriptive-single-seed-figures-ready",
+      "comparison": [
+        "Full actual K9 bank",
+        "completed aligned Uniform/quota controls where available",
+        "exact legal-pool Uniform expectation",
+        "completed FB Profile-only/Violation-only banks"
+      ],
+      "metrics": [
+        "within-query structure and frozen-B1 hardness percentiles",
+        "joint log2 selection lift",
+        "paired question-level hardness differences",
+        "raw-edge vs negative relation marginals"
+      ],
+      "section_id": "analysis",
+      "item_id": "SC_SAMPLER_SIGNALS_FOUR_DATASETS",
+      "paper_role": "supporting",
+      "claim_links": [
+        "C2",
+        "C8"
+      ],
+      "manuscript_display": "eight figure sets prepared; not yet inserted",
+      "evidence_refs": [
+        "11_paper/review/sampling_plot_literature_20261110.md",
+        "11_paper/artifacts/sampling_diagnostics_seed2026/source_data/method_summary.csv",
+        "11_paper/artifacts/sampling_diagnostics_seed2026/independent_validation.json"
+      ],
+      "known_gaps": [
+        "single frozen bank, no independent-seed uncertainty",
+        "CoDEx has analytic Uniform reference only",
+        "WN historical masks and 55 unverified entity pairs retained",
+        "generation-time B1 difficulty is not final-model score or false-negative truth",
+        "selection enrichment does not prove a causal performance mechanism"
+      ],
+      "takeaway": "Full shifts structure/hardness ranks upward most clearly on NELL/CoDEx/FB; WN shifts weakly and remains close to quota. FB single-signal selection attributes follow their design directions.",
+      "paper_display": {
+        "full_induced_quota_random9": "included_where_relevant",
+        "measured_evidence": "retained_unchanged",
+        "other_methods": "retain_existing_display_where_applicable"
+      }
+    },
+    {
+      "id": "SC_REVIEW_FIXED_MODEL_UNCERTAINTY_20261127",
+      "status": "observed-fixed-model-conditional",
+      "dataset": [
+        "FB15K237-2",
+        "NELL23K",
+        "WN18RR"
+      ],
+      "paper_role": "claim-carrying",
+      "section_id": "experiments",
+      "claim_links": [
+        "C2"
+      ],
+      "comparison": [
+        "Full",
+        "Uniform",
+        "Full-quota-matched Random-9"
+      ],
+      "evidence_refs": [
+        "11_paper/artifacts/review_followup_20261126/paired_uncertainty.csv"
+      ],
+      "limits": [
+        "question bootstrap not seed variance",
+        "not equivalence",
+        "existing test exposure"
+      ]
+    },
+    {
+      "id": "SC_REVIEW_POSITIVE_OVERLAP_20261127",
+      "status": "partial-observed-with-identity-limits",
+      "dataset": [
+        "FB15K237-2",
+        "NELL23K",
+        "WN18RR",
+        "CoDEx-M"
+      ],
+      "paper_role": "supporting",
+      "section_id": "appendix",
+      "claim_links": [
+        "C1"
+      ],
+      "evidence_refs": [
+        "11_paper/artifacts/review_followup_20261126/candidate_risk_audit.json"
+      ],
+      "limits": [
+        "mapped-label audit",
+        "WN55 training pairs unresolved",
+        "FB13 test pairs unresolved",
+        "no heldout feedback to training"
+      ]
+    },
+    {
+      "id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
+      "status": "candidate_support_preflight_passed; training_not_started",
+      "dataset": "FB15K237-2",
+      "paper_role": "claim-carrying",
+      "section_id": "experiments",
+      "item_id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
+      "claim_links": [
+        "C2"
+      ],
+      "comparison_baselines": [
+        "Full SC-CL-9"
+      ],
+      "control": "Preserve each listed training QA exact joint quota floor(log2(train_edge_count)) × per-query frozen Qwen-B1 score_gap quintile; randomize eligible relation identities without replacement; filter train-known positives; keep unavoidable Full identities explicit.",
+      "preflight_result": {
+        "full_candidate_slots": 27981,
+        "maximum_distinct_identity_replacements": 27267,
+        "maximum_replacement_fraction": 0.9744826846788892,
+        "minimum_threshold": 0.95,
+        "strict_log2_passed": true,
+        "preset_log4_coarsening_used": false,
+        "fully_disjoint_query_fraction": 0.7963975554840785
+      },
+      "metrics": [
+        "direct EM",
+        "original-option H@1",
+        "MRR",
+        "H@3"
+      ],
+      "evidence_refs": [
+        "11_paper/artifacts/review_followup_20261126/frequency_difficulty_support_preflight.json",
+        "实验补充11.27/07_FB频率与冻结B1难度联合匹配预检.md"
+      ],
+      "evaluation_summary": "Training-side feasibility only: strict frequency × frozen-B1 difficulty bins support replacement of 97.4483% of Full candidate slots. No model performance evidence yet.",
+      "takeaway": "The joint-matched Random-9 control is feasible without re-scoring B1 or coarsening the planned frequency bins.",
+      "comparability": "No training run; train-only Qwen-B1 score cache and existing Full K=9 train bank were audited. Validation/test labels and outcomes were not read.",
+      "next_action": "Freeze the joint-bin randomization bank and identical Qwen-FB optimizer/seed/step contract; train and evaluate once."
+    }
+  ],
+  "execution_roadmap": "11_paper/EXPERIMENT_ROADMAP.md",
+  "updated_at": "2026-11-28",
+  "current_writing_scope": "First reviewer-follow-up GPU stage completed with matched-config B1/loss controls and missing rankings. Strong Full-induced frequency control remains near-null on FB/NELL; phase 2 still targets FB frequency×B1-difficulty matching and CoDEx-M source controls.",
+  "manuscript_presentation": {
+    "updated_at": "2026-11-27",
+    "scope": "main text and appendix",
+    "full_induced_quota_random9": "restored_in_main_tables_and_appendix",
+    "datasets": [
+      "FB15K237-2",
+      "NELL23K",
+      "WN18RR"
+    ],
+    "all_original_evidence_retained": true,
+    "reason": "Strong comparator restored following reviewer follow-up; fixed full configurations unchanged."
+  },
+  "review_followup_20261127": {
+    "plan": "11_paper/artifacts/review_followup_20261126/RUN_PLAN.md",
+    "CPU_results_status": "completed_with_identity_limits",
+    "GPU_status": "first_stage_complete_12_of_12; CoDEx-M Full reference rank completed; Random-9 training running; frequency-matched arm queued",
+    "completed_notes_folder": "实验补充11.27",
+    "candidate_audit_unresolved": [
+      "WN55 training QA / 495 slots",
+      "FB13 test query pairs"
+    ],
+    "same_configuration_generation_only": "queued; preflight passed; only candidate-loss weight differs",
+    "new_HPO": false,
+    "direction_update": {
+      "status": "planning_updated_stage2_not_launched",
+      "basis": "author-provided reviewer triage; existing CPU evidence already complete",
+      "do_not_repeat": [
+        "paired question bootstrap and McNemar/Holm",
+        "mapped known-positive overlap and post-hoc clean subset audit",
+        "Llama-FB clipping/mean-sum/tie CPU score sensitivity"
+      ],
+      "current_stage1": "first-stage queue completed 12/12; actual cumulative GPU time 23.0664 hours",
+      "priorities_after_stage1": [
+        {
+          "id": "SC_REVIEW_FB_FREQ_DIFFICULTY_MATCH_20261127",
+          "status": "candidate_support_preflight_passed_97.4483_percent; strict_log2_bins_ready; training_not_started",
+          "question": "Does Full retain an identity-selection advantage after matching each training QA jointly on relation-frequency bin and frozen-B1 difficulty/score-gap bin?",
+          "control": "per-query exact floor_log2(train_edge_count) × five-bin frozen B1 score_gap quotas from Full; randomize eligible relation identities within bins without replacement; train-only known-positive filtering; retain/report the unavoidable 2.5517% of slots; do not enable preset coarsening unless support changes before training.",
+          "metrics": [
+            "direct EM",
+            "original-option H@1",
+            "MRR",
+            "H@3"
+          ],
+          "training": "one fixed Qwen-FB configuration, same QA/Stage1/seed/steps",
+          "preflight_evidence": "11_paper/artifacts/review_followup_20261126/frequency_difficulty_support_preflight.json"
+        },
+        {
+          "id": "SC_REVIEW_CODEXM_SOURCE_CONTROLS_20261127",
+          "status": "full_reference_rank_completed; random9_training_running; frequency_matched_queued",
+          "question": "Do Full, Uniform Random-9, and Full-induced per-query frequency-quota Random-9 differ on CoDEx-M?",
+          "training": "reuse existing Full; add Random-9 and quota-matched groups under one fixed Qwen-CoDEx configuration; evaluate direct and original-option ranking",
+          "preflight_evidence": "11_paper/artifacts/review_followup_20261126/codexm_source_controls_seed2026/preflight_summary.json",
+          "audit_summary": {
+            "train_qa": 12300,
+            "candidate_qa": 2715,
+            "relations": 51,
+            "train_pairs_verified": true,
+            "exact_frequency_bin_rows": 2715,
+            "frequency_fallbacks": 0,
+            "mean_full_random_overlap": 1.8832412523,
+            "mean_full_frequency_overlap": 3.4209944751,
+            "forced_frequency_slots": 966
+          },
+          "completed_full_metrics": {
+            "n": 10311,
+            "h1": 0.9672194743477839,
+            "mrr": 0.9822026253361719,
+            "h3": 0.9973814372999709,
+            "h10": 1.0
+          },
+          "completed_evidence": "11_paper/artifacts/review_followup_20261126/codexm_source_controls_seed2026/full_rank_evidence.json"
+        },
+        {
+          "id": "SC_REVIEW_EQUAL_COMPUTE_TUNING_20261127",
+          "status": "planned_after_fixed_controls",
+          "question": "Separate fixed-optimizer comparison from equal-FLOPs and equal-validation-search-budget system comparisons.",
+          "guardrail": "profile operator coverage first; do not label equal-FLOPs unless measured; equal tuning uses identical trial counts/ranges/stopping and validation-only selection"
+        }
+      ],
+      "preliminary_gpu_budget": {
+        "stage1_remaining_gpu_hours": [
+          0,
+          0
+        ],
+        "stage2_core_gpu_hours": [
+          18,
+          28
+        ],
+        "stage2_cpu_preflight_hours": [
+          0,
+          0.1
+        ],
+        "stage1_plus_stage2_core_gpu_hours": [
+          41,
+          51
+        ],
+        "all_relation_FB_difficulty_rescore_extra_gpu_hours": [
+          0,
+          0
+        ],
+        "equal_flops_and_equal_hpo_extra_gpu_hours": [
+          40,
+          80
+        ],
+        "assumption": "single RTX 3090 serialized; first stage completed in 23.0664 GPU hours; existing full-vocabulary FB Qwen-B1 scores remove the previously budgeted rescoring cost; FB new control is estimated at 4–6 GPU hours from prior phases and CoDEx controls remain conservatively estimated at 14–22 GPU hours; estimates only."
+      },
+      "explicitly_deferred": [
+        "multi-seed",
+        "full-relation filtered ranking",
+        "prompt/label/order robustness",
+        "complete current-config cost audit",
+        "new held-out dataset"
+      ]
+    },
+    "next_stage_training_launched": false,
+    "current_priority": "freeze and validate the FB joint-bin randomization bank; preflight CoDEx-M source-control pools; then run fixed-budget GPU controls serially",
+    "completed_stage_ids": [
+      "llama_nell_b1_test",
+      "llama_nell_b1_rank",
+      "qwen_fb_generation_only_train",
+      "qwen_fb_generation_only_test",
+      "qwen_fb_generation_only_rank",
+      "qwen_codex_full_rank",
+      "qwen_fb_profile_rank",
+      "qwen_fb_violation_rank",
+      "llama_fb15k237_2_b1_test",
+      "llama_fb15k237_2_b1_rank",
+      "llama_codexm_b1_test",
+      "llama_codexm_b1_rank"
+    ],
+    "latest_progress_evidence": "11_paper/artifacts/review_followup_20261126/GPU_PROGRESS_20261127.md",
+    "current_progress_snapshot": {
+      "at_utc": "2026-11-27T17:10:14Z",
+      "at_asia_shanghai": "2026-11-28T01:10:14+08:00",
+      "status": "completed",
+      "jobs_completed": 12,
+      "jobs_total": 12,
+      "actual_sum_of_stage_hours": 23.0664,
+      "free_C_GiB_approx": 29.8,
+      "free_E_GiB_approx": 12.1,
+      "new_training_configs": 1,
+      "new_checkpoint_limit": 1
+    },
+    "observed_completed_results": [
+      {
+        "job": "llama_nell_b1_test",
+        "n": 4943,
+        "direct_em_percent": 82.62188954
+      },
+      {
+        "job": "llama_nell_b1_rank",
+        "n": 4943,
+        "h1_percent": 82.13635444,
+        "mrr_percent": 89.31993777,
+        "h3_percent": 96.23710297
+      },
+      {
+        "job": "qwen_fb_generation_only_train",
+        "optimizer_steps": 32
+      },
+      {
+        "job": "qwen_fb_generation_only_test",
+        "n": 10000,
+        "direct_em_percent": 86.17
+      },
+      {
+        "job": "qwen_fb_generation_only_rank",
+        "n": 10000,
+        "h1_percent": 93.93,
+        "mrr_percent": 96.66393651,
+        "h3_percent": 99.42
+      },
+      {
+        "job": "qwen_codex_full_rank",
+        "n": 10311,
+        "h1_percent": 96.72194743,
+        "mrr_percent": 98.22026253,
+        "h3_percent": 99.73814373
+      },
+      {
+        "job": "qwen_fb_profile_rank",
+        "n": 10000,
+        "h1_percent": 94.55,
+        "mrr_percent": 97.05904762,
+        "h3_percent": 99.6
+      },
+      {
+        "job": "qwen_fb_violation_rank",
+        "n": 10000,
+        "h1_percent": 95.51,
+        "mrr_percent": 97.5518254,
+        "h3_percent": 99.63
+      },
+      {
+        "job": "llama_fb15k237_2_b1_test",
+        "n": 10000,
+        "direct_em_percent": 64.22
+      },
+      {
+        "job": "llama_fb15k237_2_b1_rank",
+        "n": 10000,
+        "h1_percent": 84.55,
+        "mrr_percent": 90.93730556,
+        "h3_percent": 97.11
+      },
+      {
+        "job": "llama_codexm_b1_test",
+        "n": 10311,
+        "direct_em_percent": 87.45999418
+      },
+      {
+        "job": "llama_codexm_b1_rank",
+        "n": 10311,
+        "h1_percent": 87.02356706,
+        "mrr_percent": 92.47110883,
+        "h3_percent": 97.91484822
+      }
+    ],
+    "phase2_status": "FB_joint_frequency_difficulty_support_preflight_passed_97.45_percent; FB training and CoDEx bank preflight remain pending",
+    "remaining_gpu_hours_estimate": [
+      18,
+      28
+    ],
+    "latest_preflight_evidence": "11_paper/artifacts/review_followup_20261126/frequency_difficulty_support_preflight.json"
+  }
+}

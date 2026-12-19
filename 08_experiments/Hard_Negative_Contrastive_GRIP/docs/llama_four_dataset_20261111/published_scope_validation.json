@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-17T01:34:07.490879+08:00",
+  "status": "pass",
+  "cpu_tests_passed": 17,
+  "actual_WN_sccl_artifact_audit": "pass",
+  "training_dataset_and_budget_contract_unchanged": true,
+  "score_argv_exact_match": true,
+  "score_teacher_and_protocol_identity_unchanged": true,
+  "preserved_completed_QA": 2343,
+  "observed_completed_QA": 2350,
+  "all_prior_complete_QA_preserved": true,
+  "main_table_provenance_rows": {
+    "paper_reported": 4,
+    "local_measured": 1
+  },
+  "legacy_WN_local_B1_preserved": true,
+  "worker_pid": 2828997,
+  "monitor_pid": 2832264,
+  "scope": "sccl_with_published_reference",
+  "future_local_evaluation_arms": [
+    "sccl"
+  ],
+  "B1_training_role": "required frozen method teacher only",
+  "alerts": []
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "fb15k237-2-candidate-bank-identity-v1",
+  "audited_at_utc": "2026-12-06T17:58:03.373358+00:00",
+  "comparison": "Full SC-CL-9 vs SimPO listwise vs hard-pairwise SimPO",
+  "full_sccl9_run_config": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/search/trials/trial_0001/train_run/run_config.json",
+  "full_sccl9_manifest": "/mnt/c/Users/Administrator/Desktop/实验/GRIP-CU/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/assets/k9/counterfactual_bank.jsonl",
+  "sha256": "bbb24960d747f12a6120f541afbc409a3fef4c922e9ae044e316d8fe2952c71c",
+  "bytes": 15617094,
+  "metadata": {
+    "source": "train_only_structure_counterfactual_score_violation_uniform_floor",
+    "split": "train",
+    "filter_splits": [
+      "train"
+    ],
+    "requested_k": 9,
+    "rows_written": 3109,
+    "parameters": {
+      "uniform_mix": 0.3333333333333333,
+      "structure_weight": 1.0,
+      "violation_weight": 1.0,
+      "temperature": 0.25,
+      "seed": 2026
+    }
+  },
+  "followups": {
+    "simpo_listwise": {
+      "contract": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/simpo_listwise_seed2026/contract.json",
+      "bank_path": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/reference/counterfactual_bank.jsonl",
+      "contract_bank_sha256": "bbb24960d747f12a6120f541afbc409a3fef4c922e9ae044e316d8fe2952c71c",
+      "observed_bank_sha256": "bbb24960d747f12a6120f541afbc409a3fef4c922e9ae044e316d8fe2952c71c",
+      "same_as_full_sccl9": true
+    },
+    "hard_pairwise_simpo": {
+      "contract": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/hard_pairwise_simpo_seed2026/contract.json",
+      "bank_path": "/home/kieran/grip-cu-runs/fb_random9_control_20261105_seed2026/reference/counterfactual_bank.jsonl",
+      "contract_bank_sha256": "bbb24960d747f12a6120f541afbc409a3fef4c922e9ae044e316d8fe2952c71c",
+      "observed_bank_sha256": "bbb24960d747f12a6120f541afbc409a3fef4c922e9ae044e316d8fe2952c71c",
+      "same_as_full_sccl9": true
+    }
+  },
+  "all_followups_match_full_sccl9_bank": true
+}

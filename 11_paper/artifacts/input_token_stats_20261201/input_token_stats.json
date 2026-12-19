@@ -1,0 +1,170 @@
+{
+  "computed_at": "2026-12-01T15:20:23+08:00",
+  "environment": {
+    "python": "3.10.19",
+    "transformers": "5.20.1",
+    "device": "CPU only; CUDA_VISIBLE_DEVICES is empty",
+    "batch_size": 256
+  },
+  "tokenizers": {
+    "Qwen-7B": {
+      "model_id": "Qwen2.5-7B-Instruct",
+      "local_path": "/mnt/e/GRIP-CU/model_cache/Qwen--Qwen2.5-7B-Instruct",
+      "tokenizer_config_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "tokenizer_json_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "bos_token": null,
+      "eos_token": "<|im_end|>",
+      "datasets": {
+        "NELL23K": {
+          "n": 4943,
+          "input_sha256": "7c423e5a806540a1355b56e0787e2948e8a899c789daa6d5a5464dfff5124425",
+          "avg_raw_tokens": 108.68,
+          "avg_chat_template_tokens": 137.68,
+          "avg_grip_standard_user_content_tokens": 160.68,
+          "avg_actual_sccl_inference_input_tokens": 193.68,
+          "actual_prompt_counts_include_system_prompt": true,
+          "actual_prompt_counts_include_answer_format": true,
+          "actual_prompt_counts_include_generation_prefix": true,
+          "actual_prompt_title": "nell23k",
+          "paper_reference_user_content_tokens": 160.8,
+          "delta_user_content_vs_paper_tokens": -0.12
+        },
+        "CoDEx-M": {
+          "n": 10311,
+          "input_sha256": "5e7a8469e5365e7f3e6b367dd3ab9333acb12957f0dd2984fb94513d6dc27fbe",
+          "avg_raw_tokens": 73.27,
+          "avg_chat_template_tokens": 102.27,
+          "avg_grip_standard_user_content_tokens": 124.27,
+          "avg_actual_sccl_inference_input_tokens": 157.27,
+          "actual_prompt_counts_include_system_prompt": true,
+          "actual_prompt_counts_include_answer_format": true,
+          "actual_prompt_counts_include_generation_prefix": true,
+          "actual_prompt_title": "codexm",
+          "paper_reference_user_content_tokens": 124.21,
+          "delta_user_content_vs_paper_tokens": 0.06
+        },
+        "FB15K237-2": {
+          "n": 10000,
+          "input_sha256": "c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed",
+          "avg_raw_tokens": 98.62,
+          "avg_chat_template_tokens": 127.62,
+          "avg_grip_standard_user_content_tokens": 155.62,
+          "avg_actual_sccl_inference_input_tokens": 188.62,
+          "actual_prompt_counts_include_system_prompt": true,
+          "actual_prompt_counts_include_answer_format": true,
+          "actual_prompt_counts_include_generation_prefix": true,
+          "actual_prompt_title": "fb15k237_2",
+          "paper_reference_user_content_tokens": 155.74,
+          "delta_user_content_vs_paper_tokens": -0.12
+        },
+        "WN18RR": {
+          "n": 3134,
+          "input_sha256": "0156364b9901aba7c7a1f15a82af7af2d40990457a8baf87a14c224c57e548e0",
+          "avg_raw_tokens": 104.01,
+          "avg_chat_template_tokens": 133.01,
+          "avg_grip_standard_user_content_tokens": 156.01,
+          "avg_actual_sccl_inference_input_tokens": 189.01,
+          "actual_prompt_counts_include_system_prompt": true,
+          "actual_prompt_counts_include_answer_format": true,
+          "actual_prompt_counts_include_generation_prefix": true,
+          "actual_prompt_title": "wn18rr",
+          "paper_reference_user_content_tokens": null,
+          "delta_user_content_vs_paper_tokens": null
+        }
+      }
+    },
+    "Llama-8B": {
+      "model_id": "Llama-3.1-8B-Instruct",
+      "local_path": "/mnt/e/GRIP-CU/model_cache/meta-llama--Llama-3.1-8B-Instruct",
+      "tokenizer_config_sha256": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424",
+      "tokenizer_json_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "bos_token": "<|begin_of_text|>",
+      "eos_token": "<|eot_id|>",
+      "datasets": {
+        "NELL23K": {
+          "n": 4943,
+          "input_sha256": "7c423e5a806540a1355b56e0787e2948e8a899c789daa6d5a5464dfff5124425",
+          "avg_raw_tokens": 109.21,
+          "avg_chat_template_tokens": 143.21,
+          "avg_grip_standard_user_content_tokens": 160.21,
+          "avg_actual_sccl_inference_input_tokens": 214.21,
+          "actual_prompt_counts_include_system_prompt": true,
+          "actual_prompt_counts_include_answer_format": true,
+          "actual_prompt_counts_include_generation_prefix": true,
+          "actual_prompt_title": "nell23k",
+          "paper_reference_user_content_tokens": 160.33,
+          "delta_user_content_vs_paper_tokens": -0.12
+        },
+        "CoDEx-M": {
+          "n": 10311,
+          "input_sha256": "5e7a8469e5365e7f3e6b367dd3ab9333acb12957f0dd2984fb94513d6dc27fbe",
+          "avg_raw_tokens": 73.67,
+          "avg_chat_template_tokens": 107.67,
+          "avg_grip_standard_user_content_tokens": 124.67,
+          "avg_actual_sccl_inference_input_tokens": 178.67,
+          "actual_prompt_counts_include_system_prompt": true,
+          "actual_prompt_counts_include_answer_format": true,
+          "actual_prompt_counts_include_generation_prefix": true,
+          "actual_prompt_title": "codexm",
+          "paper_reference_user_content_tokens": 124.61,
+          "delta_user_content_vs_paper_tokens": 0.06
+        },
+        "FB15K237-2": {
+          "n": 10000,
+          "input_sha256": "c77dde51aafc7b1ce3a5011ade914343c2689f8b38b12774ea4840ec1c9068ed",
+          "avg_raw_tokens": 98.61,
+          "avg_chat_template_tokens": 132.61,
+          "avg_grip_standard_user_content_tokens": 152.61,
+          "avg_actual_sccl_inference_input_tokens": 206.61,
+          "actual_prompt_counts_include_system_prompt": true,
+          "actual_prompt_counts_include_answer_format": true,
+          "actual_prompt_counts_include_generation_prefix": true,
+          "actual_prompt_title": "fb15k237_2",
+          "paper_reference_user_content_tokens": 152.75,
+          "delta_user_content_vs_paper_tokens": -0.14
+        },
+        "WN18RR": {
+          "n": 3134,
+          "input_sha256": "0156364b9901aba7c7a1f15a82af7af2d40990457a8baf87a14c224c57e548e0",
+          "avg_raw_tokens": 104.69,
+          "avg_chat_template_tokens": 138.69,
+          "avg_grip_standard_user_content_tokens": 155.69,
+          "avg_actual_sccl_inference_input_tokens": 209.69,
+          "actual_prompt_counts_include_system_prompt": true,
+          "actual_prompt_counts_include_answer_format": true,
+          "actual_prompt_counts_include_generation_prefix": true,
+          "actual_prompt_title": "wn18rr",
+          "paper_reference_user_content_tokens": null,
+          "delta_user_content_vs_paper_tokens": null
+        }
+      }
+    }
+  },
+  "prompt_protocol": {
+    "raw_question": "tokenizer.encode(question_text, add_special_tokens=True)",
+    "chat_template_tokens": "provided snippet's user-only chat: apply_chat_template([user(question_text)], tokenize=True, add_generation_prompt=True)",
+    "grip_standard_user_content": "StandardEvalDataset user string, counted with tokenizer.encode(user_content), matching run_llm.py's report_input_token_count operation; no graph context",
+    "actual_sccl_generation_input": "GRIPEvalDataset with no_graph_context=True: official GRIP system prompt + actual title/question/answer-format user content, tokenizer chat template with add_generation_prompt=True, followed by the same BOS-guarded tokenizer call used at inference",
+    "source_files": {
+      "13_base_method/grip-exp/constants.py": "3f440d3368f159b8c7d607afe6c06288bf54d0078aa082029c4bdc96b1501370",
+      "13_base_method/grip-exp/grip/tasks/eval_tasks/grip_eval.py": "3f9e5db109eb658c02787f9c37fe2a0f4fe03a8e420225afc39f5052f496731b",
+      "13_base_method/grip-exp/grip/tasks/eval_tasks/base.py": "b6825b5acc69b22ce2296bd75a28b854d46f36b75ed2af83f9934fc5e3e2a1da",
+      "13_base_method/grip-exp/grip/tasks/eval_tasks/standard_eval.py": "05bc9cbd6befbc0e70c0912d1791255036e4998e5ef9a41a9419574968ea6e88"
+    }
+  },
+  "published_reference_avg_input_tokens": {
+    "Qwen-7B": {
+      "NELL23K": 160.8,
+      "CoDEx-M": 124.21,
+      "FB15K237-2": 155.74,
+      "WN18RR": null
+    },
+    "Llama-8B": {
+      "NELL23K": 160.33,
+      "CoDEx-M": 124.61,
+      "FB15K237-2": 152.75,
+      "WN18RR": null
+    }
+  },
+  "published_reference_source": "11_paper/main/tables/grip_published_baselines.tex; WN18RR has no row in the current table"
+}

@@ -1,0 +1,10 @@
+﻿dataset,method,n,direct_EM_percent,h1_percent,mrr_percent,h3_percent,scope
+fb15k237_2,full,9979,89.92885058623108,94.8892674616695,97.27421633048445,99.75949493937269,post-hoc known-label clean subset; excludes unresolved pairs; not an untouched test
+fb15k237_2,random9,9979,86.51167451648462,93.70678424691853,96.59141737330934,99.56909509970939,post-hoc known-label clean subset; excludes unresolved pairs; not an untouched test
+fb15k237_2,frequency_matched,9979,89.84868223268865,94.73895179877744,97.165698761049,99.66930554163744,post-hoc known-label clean subset; excludes unresolved pairs; not an untouched test
+nell23k,full,4932,87.89537712895377,90.4095701540957,94.57493337967787,98.74290348742903,post-hoc known-label clean subset; excludes unresolved pairs; not an untouched test
+nell23k,random9,4932,87.24655312246553,90.24736415247364,94.47104429768657,98.84428223844282,post-hoc known-label clean subset; excludes unresolved pairs; not an untouched test
+nell23k,frequency_matched,4932,87.63179237631792,90.73398215733982,94.78391843355341,98.88483373884834,post-hoc known-label clean subset; excludes unresolved pairs; not an untouched test
+wn18rr,full,3126,87.04414587332053,88.54766474728088,93.2372267137143,97.92066538707614,post-hoc known-label clean subset; excludes unresolved pairs; not an untouched test
+wn18rr,random9,3126,75.11196417146513,77.1273192578375,86.84407021499158,96.16122840690979,post-hoc known-label clean subset; excludes unresolved pairs; not an untouched test
+wn18rr,frequency_matched,3126,78.56685860524632,80.51823416506718,89.09062750713424,97.56877799104286,post-hoc known-label clean subset; excludes unresolved pairs; not an untouched test

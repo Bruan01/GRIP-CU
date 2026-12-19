@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "PDF_sha256": "36c3a8608ca192aafa283ab55362d3a8d8389f8b9a9e1bdf4775f197bab5d3ed",
+  "pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "inspection": "Opened all six rendered page contact sheets; reopened final pages 7 and 20 after minor revision. Remaining 20 final page rasters are pixel-identical to inspected first pass.",
+  "checked": [
+    "table headers and numerical row alignment",
+    "figure legends and retained method membership",
+    "caption and cross-reference consistency",
+    "page boundaries, overlap and clipping",
+    "appendix historical model separation",
+    "negative results and interpretation limits retained"
+  ],
+  "self_review_fix": "Corrected paper-only six-panel lettering from a/b/c/e/f/g to a/b/c/d/e/f; no data changes. Made FB ranking models explicit in appendix.",
+  "layout_notes": [
+    "The existing title and appendix page-break style is retained.",
+    "One underfull-vbox warning and CJK small-caps fallback are harmless in rendered pages; no missing glyphs or overlap found."
+  ],
+  "contact_sheets": [
+    "pdf_review_01_04.png",
+    "pdf_review_05_08.png",
+    "pdf_review_09_12.png",
+    "pdf_review_13_16.png",
+    "pdf_review_17_20.png",
+    "pdf_review_21_22.png"
+  ]
+}

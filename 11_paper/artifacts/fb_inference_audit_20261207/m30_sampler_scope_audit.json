@@ -1,0 +1,58 @@
+{
+  "schema": "fb-m30-uniform-floor-scope-audit-v1",
+  "status": "pass",
+  "source_run": "/home/kieran/grip-cu-runs/fb_phase1_followups_20261203/coarse_m30_seed2026",
+  "sampler_source": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/scripts/prepare_fb_followup_banks.py",
+  "sampler_source_sha256": "83ca3bbc7ddc785dd8309f6861065e03e80caf5bfaf31537c71d2dc00554c835",
+  "eligible_training_queries": 3109,
+  "requested_k": 9,
+  "rho": 0.3333333333333333,
+  "top_m": 30,
+  "scored_violation_values": 93270,
+  "full_score_cache_values": 724397,
+  "score_read_reduction_percent": 87.12446351931331,
+  "uniform_floor_scope": "per-query full legal relation pool P_q, applied to every eligible relation before without-replacement sampling",
+  "legal_pool_size_by_query": {
+    "min": 227,
+    "max": 232,
+    "counts": {
+      "227": 2,
+      "228": 4,
+      "229": 7,
+      "230": 49,
+      "231": 438,
+      "232": 2609
+    }
+  },
+  "full_vocabulary_size_in_score_cache": 233,
+  "why_not_always_233": "P_q excludes the gold/target and query-specific filtered relations, so the legal pool is 227–232 in this bank audit.",
+  "uniform_floor_probability_by_pool_size": {
+    "227": 0.0014684287812041115,
+    "228": 0.0014619883040935672,
+    "229": 0.0014556040756914118,
+    "230": 0.0014492753623188406,
+    "231": 0.001443001443001443,
+    "232": 0.0014367816091954023
+  },
+  "per_query_checks": {
+    "count": 3109,
+    "all_uniform_floor_covers_full_legal_pool": true,
+    "all_top_m_equals_30": true,
+    "all_30_violation_scores_used": true,
+    "selected_top_m_count_distribution": {
+      "1": 1,
+      "2": 12,
+      "3": 56,
+      "4": 268,
+      "5": 636,
+      "6": 858,
+      "7": 792,
+      "8": 403,
+      "9": 83
+    },
+    "cache_not_recomputed": true,
+    "preparation_status": "pass"
+  },
+  "claim_update": "No M=30 re-sampling fix is needed: rho=1/3 already contributes uniform probability over the complete per-query legal pool while GRIP violation values are read only for the structure Top-30.",
+  "next_action": "M=30 Trie 与 Rerank 已在同一10,000题评测cohort完成：Trie EM=91.47%、in-list=100%；Rerank H@1=94.98%、MRR=97.2397%、H@3=99.52%、mean gold margin=0.628315。将两种推理口径与Phase 1其他方法并列报告，结果以最终汇总表和逐题产物为准。"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "training_argv_exact_match": true,
+  "only_code_change": [
+    "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/watch_llama_campaign.py"
+  ],
+  "resume_checkpoint": 338,
+  "max_steps": 578,
+  "observed_resume_log": "[s1] resume from checkpoint-338",
+  "scope": "configuration, launch and two completed resumed optimizer steps; long-term stability remains under observation",
+  "observed_completed_step": 340,
+  "first_resumed_optimizer_seconds": 245.9433,
+  "first_resumed_loss": 0.5758267045021057,
+  "checkpoint_files_verified": [
+    "trainer_state.json",
+    "optimizer.pt",
+    "scheduler.pt",
+    "rng_state.pth",
+    "mylora/adapter_config.json",
+    "mylora/adapter_model.safetensors"
+  ],
+  "cause_confirmed": false,
+  "validated_at": "2026-11-15T00:52:13.487827+08:00",
+  "second_resumed_optimizer_seconds": 242.8001,
+  "second_resumed_loss": 0.64872807264328
+}

@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "training_complete": true,
+  "all_four_completed": true,
+  "adaptive_hpo_completed": true,
+  "main_completed_at": "2026-11-20T06:03:04.722273+08:00",
+  "followup_completed_at": "2026-11-21T23:46:15.352031+08:00",
+  "final_summary": "FINAL_SUMMARY.json",
+  "historical_launch": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/docs/llama_four_dataset_20261111/launch_before_final_closeout.json"
+}

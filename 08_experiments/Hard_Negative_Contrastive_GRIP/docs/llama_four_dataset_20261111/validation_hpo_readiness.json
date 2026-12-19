@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-17T14:10:37.544573+08:00",
+  "status": "standby_prepared_and_validated",
+  "unit_tests_passed": 13,
+  "CPU_preflight": {
+    "status": "pass",
+    "qa": 12136,
+    "listed": 3109,
+    "model": "llama3-8b",
+    "stop_after_step": 16,
+    "model_loaded": false,
+    "cuda_initialized": false
+  },
+  "real_admission_check": {
+    "main_ready": false,
+    "no_gpu_job_started": true
+  },
+  "main_worker_pid_unchanged": 2964416,
+  "followup_pid": 2981821,
+  "followup_phase": "waiting_for_main_completion",
+  "GPU_hpo_started": false,
+  "storage_files": 0,
+  "storage_increment_bytes": 0,
+  "free_e_gib": 18.95526885986328,
+  "controller_sha256": "639c8f5a505618e47798b780223d5314db38aa65b123b4c005cb12aace76ed4b",
+  "policy_sha256": "982176fb03d00ba33c90cb667a633b44f6c3dc8a0acc4af3b1edae1783e31fff",
+  "paper_status": "original WN/FB results preserved; no HPO metric claimed"
+}

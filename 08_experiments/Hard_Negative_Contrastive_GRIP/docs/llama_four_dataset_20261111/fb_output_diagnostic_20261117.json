@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-17T13:56:53.472761+08:00",
+  "parent_result": "/mnt/c/users/administrator/desktop/实验/grip-cu/11_paper/artifacts/llama_four_seed2026/fb15k237_2/sccl_result.json",
+  "predictions_sha256": "bf01fdba0eb06dd7a2d34c5bec72e7507425d12595dedbcbc4ad4cdcd868628a",
+  "n": 10000,
+  "invalid_candidates": 2457,
+  "invalid_with_complete_answer_tag": 2383,
+  "interpretation": "most candidate-invalid outputs have complete answer tags; this alone does not prove that no sequence was truncated, nor identify a unique training failure",
+  "examples_inspected": 10,
+  "method": "deterministic full-file counts of existing test predictions; qualitative samples auxiliary only",
+  "no_new_inference": true,
+  "scope": "test-exposed adaptive diagnosis; no decoder or metric change",
+  "next_action": "validate candidate adherence on validation split, then bounded validation-selected LR/lambda search after main campaign"
+}

@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-16T15:41:59.297976+08:00",
+  "historical_receipts_restored": [
+    {
+      "stage": "sccl",
+      "recovered_receipts": 4,
+      "source": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/fb_s1_slow_step338/prior_completed_history/sccl/training_history_and_retention.json"
+    },
+    {
+      "stage": "s1",
+      "recovered_receipts": 3,
+      "source": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/fb_s1_slow_step338/prior_completed_history/s1/training_history_and_retention.json"
+    },
+    {
+      "stage": "b1",
+      "recovered_receipts": 4,
+      "source": "/home/kieran/grip-cu-runs/llama_four_20261111/recovery/fb_s1_slow_step338/prior_completed_history/b1/training_history_and_retention.json"
+    }
+  ],
+  "new_completed_checkpoint_cleanup": [
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/s1/trainer_s1/checkpoint-320/mylora/adapter_model.safetensors",
+      "bytes": 169894736
+    },
+    {
+      "path": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/s1/trainer_s1/checkpoint-578/mylora/adapter_model.safetensors",
+      "bytes": 169894736
+    }
+  ],
+  "new_reclaimed_bytes": 339789472,
+  "scope": "completed checkpoints only; final adapters SHA verified by controller; historical state identity checked before receipt merge"
+}

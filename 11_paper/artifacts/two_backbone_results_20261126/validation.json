@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "main_rows": 9,
+  "sheets": {
+    "01_main_metrics": 9,
+    "02_local_B1": 8,
+    "03_paper_reference": 24,
+    "04_EM_comparisons": 9,
+    "05_source_controls": 12,
+    "06_K_sensitivity": 3,
+    "07_frequency_slices": 20,
+    "08_paired_changes": 28,
+    "09_hyperparameters": 9,
+    "10_dataset_protocol": 4,
+    "11_search_validation": 45,
+    "12_historical_pilots": 12,
+    "13_sampler_diagnostics": 16,
+    "14_sampling_distribution": 48,
+    "15_source_index": 85
+  },
+  "source_files": 85,
+  "checks": [
+    "source-derived main metrics and integer EM counts",
+    "paired rescue minus regression equals net",
+    "literature separated from local results",
+    "missing Qwen CoDEx ranking preserved as null",
+    "fixed versus adaptive model metrics kept separate",
+    "8 Llama validation screens accounted for",
+    "XLSX reopened: all row counts and main metric cell values verified",
+    "CSV numeric precision and null round-trip verified"
+  ],
+  "new_training_or_gpu_evaluation": false,
+  "package_bytes_excluding_this_audit": 310161
+}

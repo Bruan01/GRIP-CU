@@ -1,0 +1,521 @@
+{
+  "at": "2026-11-26T15:21:10.142928+08:00",
+  "main_model_identities": [
+    {
+      "dataset": "wn18rr",
+      "role": "s1",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/s1/s1_adapter",
+      "sha256": {
+        "adapter_config.json": "06beea0c34b011dd5a7375e62e2a309985dd3dfd6b6e10dd569fed60fdcfbe08",
+        "adapter_model.safetensors": "326dda320a7426c13cadf0d8749539b4d159def2630d16b05d7a947964bb6105"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 169895895
+    },
+    {
+      "dataset": "wn18rr",
+      "role": "b1",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/b1/b1/adapter",
+      "sha256": {
+        "adapter_config.json": "5e121d9c407c3ae585a9147293a186b9bada041ab7f63cba668647031f5dddf1",
+        "adapter_model.safetensors": "c2b7fb25a2a33ee1396648172523cac3cfe55e1590e365ea49a11623ec7a1508"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 169895895
+    },
+    {
+      "dataset": "wn18rr",
+      "role": "sccl",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/wn18rr/sccl/listed/adapter",
+      "sha256": {
+        "adapter_config.json": "06beea0c34b011dd5a7375e62e2a309985dd3dfd6b6e10dd569fed60fdcfbe08",
+        "adapter_model.safetensors": "979a7b15e10f224428d6b342754840d3e5f338beb4670778fd844a36281ae73d"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 169895895
+    },
+    {
+      "dataset": "fb15k237_2",
+      "role": "s1",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/s1/s1_adapter",
+      "sha256": {
+        "adapter_config.json": "06beea0c34b011dd5a7375e62e2a309985dd3dfd6b6e10dd569fed60fdcfbe08",
+        "adapter_model.safetensors": "cf409ab6a3c031a3d2a1fa9f8c50edc00f5567f811939d25aca36a1e915f26f2"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 169895895
+    },
+    {
+      "dataset": "fb15k237_2",
+      "role": "b1",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/b1/b1/adapter",
+      "sha256": {
+        "adapter_config.json": "06beea0c34b011dd5a7375e62e2a309985dd3dfd6b6e10dd569fed60fdcfbe08",
+        "adapter_model.safetensors": "3544c1ec497d58eb5e1044689a39ef4b2a9059806dbf3c610363988354814b95"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 169895895
+    },
+    {
+      "dataset": "fb15k237_2",
+      "role": "sccl",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/sccl/listed/adapter",
+      "sha256": {
+        "adapter_config.json": "f2db4d0e91d19396df0706f355f5405ca2c1454fcbb94d7cbeaac03b51f5a1dd",
+        "adapter_model.safetensors": "5364ece7066e9f8a4a5b3075b9dfd18a62097ad20caa8a583c8815aa79dbb3b8"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 169895895
+    },
+    {
+      "dataset": "codexm",
+      "role": "s1",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/codexm/s1/s1_adapter",
+      "sha256": {
+        "adapter_config.json": "633ea6650cb25b30470e94048fd8220775fc3117a257a35c158437c9f7ac4abe",
+        "adapter_model.safetensors": "27f623002725e1b23c15f6facbbf8ceeb5276e5187fecdf60cca3bcbaa3baf8a"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 28337661
+    },
+    {
+      "dataset": "codexm",
+      "role": "b1",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/codexm/b1/b1/adapter",
+      "sha256": {
+        "adapter_config.json": "b63ddc016b8284d3135c0c12afacaffd40caea17b271b09544799cf84abf28d4",
+        "adapter_model.safetensors": "71ed35e4caa872fdf7d22b666bde4f633eb550dbab0e97e90372ecd99d47389a"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 28337661
+    },
+    {
+      "dataset": "codexm",
+      "role": "sccl",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/codexm/sccl/listed/adapter",
+      "sha256": {
+        "adapter_config.json": "633ea6650cb25b30470e94048fd8220775fc3117a257a35c158437c9f7ac4abe",
+        "adapter_model.safetensors": "b2143178ac6fbc5fea677de64b0502ce400669ae59f4ef019a517f3e02fe9531"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 28337661
+    },
+    {
+      "dataset": "nell23k",
+      "role": "s1",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/nell23k/s1/s1_adapter",
+      "sha256": {
+        "adapter_config.json": "4b4e2c2db564e53c32142a5e398e3760e4144fdbb28b7ebab262d04838e07dad",
+        "adapter_model.safetensors": "c5aac4ec3d347b79d90c186355544aa4ec1f4d5282862b4512073a78264ef345"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 28337661
+    },
+    {
+      "dataset": "nell23k",
+      "role": "b1",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/nell23k/b1/b1/adapter",
+      "sha256": {
+        "adapter_config.json": "b63ddc016b8284d3135c0c12afacaffd40caea17b271b09544799cf84abf28d4",
+        "adapter_model.safetensors": "e4566f2ada02d17836b1e2544390130a5778096383ccb298dc3613d7d568120d"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 28337661
+    },
+    {
+      "dataset": "nell23k",
+      "role": "sccl",
+      "adapter": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/nell23k/sccl/listed/adapter",
+      "sha256": {
+        "adapter_config.json": "c580d99fed0aec06968e567824804f08c1f4643c9887abb4352ae390668455b9",
+        "adapter_model.safetensors": "abfab4daa0c4223f6bfd65b70e7e5e43fd8e0b141fd7077236d366b80f7170aa"
+      },
+      "verified_by": "fresh final completion audit",
+      "bytes": 28337661
+    }
+  ],
+  "followup_control_files": [
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/supervisor.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/readiness.json",
+      "bytes": 894,
+      "sha256": "f4c94e3193e4238a84bdfbe55af83905a3809ab991c77d193f49171b6ba8735c"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/policy.json",
+      "bytes": 1808,
+      "sha256": "982176fb03d00ba33c90cb667a633b44f6c3dc8a0acc4af3b1edae1783e31fff"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/results.json",
+      "bytes": 2592,
+      "sha256": "acaf995f2d0ba50158104da253be78a3bdc701b3b93f7304bf6973e1c3d93933"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/admission_check.json",
+      "bytes": 50,
+      "sha256": "bb9204192b60995ab3368dac45f7b2918848ff4964ed29deb8d04504cc47bbff"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/started.json",
+      "bytes": 31,
+      "sha256": "8da3810b1957c4160ae39619f1b47440e24580e48aec867d9a83bbae78b30c6c"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/cpu_preflight.log",
+      "bytes": 2473,
+      "sha256": "23c9ad0d89f8313895faf7cbf32503f1e2ff7c1950323a1f6fa71c7c6724f794"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/controller.py",
+      "bytes": 21724,
+      "sha256": "639c8f5a505618e47798b780223d5314db38aa65b123b4c005cb12aace76ed4b"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/status.json",
+      "bytes": 2968,
+      "sha256": "ed40aa9d81853f20fd6f57effbaae17fdb41cf5693985b8255ccc6bc0367354f"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/launch.json",
+      "bytes": 1167,
+      "sha256": "20885aa4b315e93d8e157b9118c522f32cf7108720723bc62f32225cb4ed4886"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/run.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/cpu_preflight/output/run_config.json",
+      "bytes": 3440,
+      "sha256": "b5a491586fb8154b40da51ce3b57afe009a71d87afce5ff4ddd1cf5cc80aaedc"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial01_val32.log",
+      "bytes": 6747,
+      "sha256": "4e53624a1da0fb20dc4c9b3e04a7bc7f9fb17dd133b5579d0d0df8f61f8e3470"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial01_val16.log",
+      "bytes": 6749,
+      "sha256": "979ffb8a20b71d908469b8ee36e701fc7c16a9a580eba4c1e5437f43f746f93a"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_full_validation_64.log",
+      "bytes": 11892,
+      "sha256": "8d4379814c456ad7e41d47dc5e55509eb334e5223558fe3d7fa7b6c03faa92de"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial02_step16.log",
+      "bytes": 22437,
+      "sha256": "f28764d4576f6ae771ed5198801c23d711ef235f88d63871154f0ff2837bffbe"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_selected_rank_sccl.log",
+      "bytes": 36888,
+      "sha256": "ab7199bcb2f73224e60beb02cec03c0d57c01313f4224424ff270daa265113b9"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_parent_validation.log",
+      "bytes": 12169,
+      "sha256": "e081f9acb170757bf0369e4a7ae6aa91d7047a6332694237ab7ba1501aeef86e"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial03_step16.log",
+      "bytes": 22416,
+      "sha256": "f0fbf6ad9bf7ae70806f3c97c788970f0d8f3512baac48b1d7088fdeb9d8e0fe"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial01_step32.log",
+      "bytes": 22710,
+      "sha256": "23ac86911dee0a45e3661c832254cbaf7516db8f366f65b578377f89fc91f33e"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_full_validation_120.log",
+      "bytes": 11892,
+      "sha256": "0b253a91d653274dc936c80cd2c250065aa8cc2f99883f4b8891a3c2ca5b96af"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial02_val120.log",
+      "bytes": 6663,
+      "sha256": "3ee8467c5195282de2d5cf367859ff0083965b9879be1cb65865e3be9f6e7920"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial01_step16.log",
+      "bytes": 22450,
+      "sha256": "a4bf15728d9f9a22827db777ebb7ad0393f5eeb6bac622e88bca8393d3bf2163"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial02_val16.log",
+      "bytes": 6667,
+      "sha256": "cb7b2bbd39906c02a4b5c896bff45351b28adffa0562c55852ed6df54846f27e"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial02_val64.log",
+      "bytes": 6826,
+      "sha256": "64737e12af04a701807a086c3f2bc8a1f70d778f5da3a8aa94887f28e2d1a05d"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial00_step16.log",
+      "bytes": 22543,
+      "sha256": "a8f683200259a49213c67df721e78753be02b60c0146535f93572e78b526016e"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial02_step32.log",
+      "bytes": 22872,
+      "sha256": "26ae88851419bad24dbd378102e9ca35e5aa87118377bf7633fe4837b7be5294"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial03_val16.log",
+      "bytes": 6658,
+      "sha256": "b88fc57b687c66270ca4d5ca3c88242b64e82798991869657ddc85fa641dab26"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial00_val16.log",
+      "bytes": 6747,
+      "sha256": "70f7c5de91028a7a406e94091cdb75d29487b61bd2b11af42ec1ed1831b12b75"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial02_step120.log",
+      "bytes": 59072,
+      "sha256": "be79cdf7cfb1137fb80e80eee973af2668c67b4d6b5a18f89f2cefb95c0ada49"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial02_step64.log",
+      "bytes": 37109,
+      "sha256": "a85b996d6d1486137f6362f4107d57ea8f07af9639d6ee8a7a79c510253a6df5"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_selected_test.log",
+      "bytes": 9580,
+      "sha256": "8562dd400cdb8ad55a5c84ba31a84738caafb36ae8ca17d3852f52fd7a4f8ef5"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/logs/fb15k237_2_trial02_val32.log",
+      "bytes": 6745,
+      "sha256": "e679feef276c7521c0076a9f33b5367743c04691188014deb3be14bfdeda4dd9"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/checksums.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/checksums.json",
+      "bytes": 10871,
+      "sha256": "52f08e6138208203f7cea157cb30dfd4b908b1e8fa0b103052b95a16aceb748a"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/0f6c7b048cf251cb61bcfbf55524a6389db4ffa9bde2ac11f23ceaf850482dbb.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/bb5a2e85dad20080dfbaa47f913623919257ad50e6864551f9ccb626fdbd0919.json",
+      "bytes": 15093901,
+      "sha256": "ccbb8675b7b68b993b6b087aef381862814c00f8765b59b6beff82214773318c"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/bb5a2e85dad20080dfbaa47f913623919257ad50e6864551f9ccb626fdbd0919.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/115c4aa6580bf1f465ddf51de271ffffcb57a04f77da003268522816a91a3d20.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/456b88feabf8c08310deb33bda5cddd51f72bec8c30de73249c79bd8dec88583.json",
+      "bytes": 861118,
+      "sha256": "71dfc13092f246b609eab4c72fafbca251791e9cfcb9611aeb40a9291f852f8b"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/e68e869cbaf35ac40535d2b89d0e199172090e2183440f076218261135fa573e.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/55482b60fb14a6771ac016078672b217d1349f386ee54109baa7c10e394dc8ad.json",
+      "bytes": 865349,
+      "sha256": "1e178cd9c2fa7af975d49b1158351b4f3752f32e6e48aa1b42bd22a4d3563697"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/e68e869cbaf35ac40535d2b89d0e199172090e2183440f076218261135fa573e.json",
+      "bytes": 858717,
+      "sha256": "645d4c3ae937ecd8be6dcde888f68165228e719e37ecc0ce174d2bcf9fcb3588"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/fb72dd9f4ae875192a6120b27d0154d9dd60689685c4629eca098c94f43d708b.json",
+      "bytes": 869585,
+      "sha256": "2ab1d640a85afbbe42bd132c26cc0c8efaf544d7f9c0e2b29f5d351dcfa30440"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/fb72dd9f4ae875192a6120b27d0154d9dd60689685c4629eca098c94f43d708b.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/eb7005805f47f7c27b7c931da3092277085fbc3ff0e5b1e33c8329c8658466e0.json",
+      "bytes": 15148227,
+      "sha256": "4756dccb4082b4817fb650a60ef69da5aac9e4d4ec34b979f7936468a7f0af0b"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/0f6c7b048cf251cb61bcfbf55524a6389db4ffa9bde2ac11f23ceaf850482dbb.json",
+      "bytes": 8622009,
+      "sha256": "259c0040ad25fca5800360bc8b3f81a232d601bcc52de3a88566771522d7809b"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/115c4aa6580bf1f465ddf51de271ffffcb57a04f77da003268522816a91a3d20.json",
+      "bytes": 861046,
+      "sha256": "cc4490acda59fdf315f94ab4e3ef774f00703a276576b24b1ddab9bde15c1987"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/55482b60fb14a6771ac016078672b217d1349f386ee54109baa7c10e394dc8ad.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/eb7005805f47f7c27b7c931da3092277085fbc3ff0e5b1e33c8329c8658466e0.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/1fb2c62a41f070cb68325fff5becc739568769c6f0b2dbc47aaff628c9c49e88.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/8ffbe257b85db9939d4c6842adc665e99190e35c425b1d2c62debd7a739bd107.json",
+      "bytes": 861904,
+      "sha256": "2254bacf809549a4799a7b48034f16367443610905b8cac5b03556350b8d0cb3"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/8ffbe257b85db9939d4c6842adc665e99190e35c425b1d2c62debd7a739bd107.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/456b88feabf8c08310deb33bda5cddd51f72bec8c30de73249c79bd8dec88583.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/reuse_cache/predictions/1fb2c62a41f070cb68325fff5becc739568769c6f0b2dbc47aaff628c9c49e88.json",
+      "bytes": 15196793,
+      "sha256": "739315cb0d1561cdb5f86a5677662809bbbe931f4dc099f4aefed8aec00e2dce"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial02_step120.json",
+      "bytes": 2597,
+      "sha256": "a6be21457a15fac7eb46790038ccfa39c747733b10206909b9d0e082a332ee8a"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial02_step16.json",
+      "bytes": 2437,
+      "sha256": "223ba16f71712d2cb0f44e5d71e315caff7b08e6edbe363e36baf7d088ff4585"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial01_val16.json",
+      "bytes": 1004,
+      "sha256": "1b7432b6ba6e117e416c8cdfc1534221c5e1fdd2457fdfd070c042d14f0f6e14"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial02_val16.json",
+      "bytes": 1003,
+      "sha256": "7a3a02972ad91f809920c9239d3658213df6dc9c4b1bb27ef055c1bf3c4b2b08"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_selected_test.json",
+      "bytes": 1015,
+      "sha256": "d88a66c0fd8098980714fc6d83fcd462e74c19a7c16d181e1e6939bbb59b6d54"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial03_val16.json",
+      "bytes": 1005,
+      "sha256": "5d1cd70a0b6cc5474d3f41b82f8f5aa5ce8dd27d5cae411449ef5daffc983f86"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_full_validation_120.json",
+      "bytes": 1004,
+      "sha256": "14def2f2bb329c37d5b0a81dc6ed4c53d5755c7527d55d4aa2ba5de2b5e8eb69"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial01_val32.json",
+      "bytes": 1004,
+      "sha256": "b7a5ee54d111a5d46f643e59bf5641d71e7adf746d5fcb3c32241155f6c14616"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial02_val64.json",
+      "bytes": 1004,
+      "sha256": "7660f4d4926a16448e766e95abb4639eb682a62987d371b666bd1cc2e96008b3"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial03_step16.json",
+      "bytes": 2422,
+      "sha256": "8654775e1508df475c9844ea73312eb7cba7804c32a49f561e9d05780b73335b"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial02_step64.json",
+      "bytes": 2595,
+      "sha256": "988a7ec97f1cb6762bd049263556a2c26555f735c5214a7526eb12aad9ff93ab"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial01_step32.json",
+      "bytes": 2593,
+      "sha256": "74292e2aeff94d963111cec1b105de16a60530b5e5a594c678ded98289c36c85"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial00_val16.json",
+      "bytes": 1004,
+      "sha256": "c8025d077638a9ce7769e1d59b1222dd9a49db5bbccc684a78529c28a6b1064a"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial02_step32.json",
+      "bytes": 2594,
+      "sha256": "9a8202dbdbff6d5b20ea359e0c898b618517a0e33950cad6bf727a150c97d2f5"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial02_val120.json",
+      "bytes": 1006,
+      "sha256": "cd1b098ae762b480fe8ecffd290797a144b4122eb8e84a9a83cec2712d9dbdf6"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_full_validation_64.json",
+      "bytes": 1004,
+      "sha256": "cc16a95b8ea07c81ce7d7302a579fc7078ec4a6bb139d54b6d2da3f7dc0e867e"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial00_step16.json",
+      "bytes": 2451,
+      "sha256": "0140126b005c2061b70f0edd04cd2c74caa83bae34f425dbe7cc3b22f7a932df"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial02_val32.json",
+      "bytes": 1005,
+      "sha256": "d85b9d4555f63b68c70c272992e4462494eab91ce770154d75d952788451e669"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_selected_rank_sccl.json",
+      "bytes": 555,
+      "sha256": "cfa78779a6473754e2a8b2be3382ae05c1f5833ab3f1f467ec04e684a5784802"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_trial01_step16.json",
+      "bytes": 2436,
+      "sha256": "556c0e2f48e845ebcdd458665d2493c4fe715ad418e203fbe199c3a97c1c8d65"
+    },
+    {
+      "path": "/home/kieran/grip-cu-runs/llama_validation_followup_20261117/stages/fb15k237_2_parent_validation.json",
+      "bytes": 993,
+      "sha256": "c72fc5e0e316a355ddf372e082a0090f32fe02a984a56d4711c3b94ccb28e61f"
+    }
+  ],
+  "large_artifact_inventory": "adaptive_hpo/fb15k237_2/completion_audit.json",
+  "all_large_models_remain_in_original_storage": true
+}

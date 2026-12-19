@@ -1,0 +1,10 @@
+﻿backbone,dataset,variant,SC_CL_EM_percent,local_B1_EM_percent,delta_local_B1_pp,paper_GRIP_EM_percent,delta_paper_GRIP_pp,interpretation,source_file
+Qwen2.5-7B-Instruct,WN18RR,historical_exploratory,86.88576898532227,32.673899170389284,,64.3,22.585768985322275,文献差值仅数值参照；WN本地Qwen B1差值不作贡献量。,11_paper/artifacts/wn18rr_source_controls_seed2026/result.json
+Qwen2.5-7B-Instruct,FB15K237-2,selected_local,89.9,81.87,8.030000000000001,88.75,1.1500000000000057,文献差值仅数值参照；WN本地Qwen B1差值不作贡献量。,11_paper/artifacts/fb_frequency_only_control_seed2026/result.json
+Qwen2.5-7B-Instruct,CoDEx-M,selected_local,96.57647172922123,94.33614586364078,2.240325865580445,94.42,2.1564717292212237,文献差值仅数值参照；WN本地Qwen B1差值不作贡献量。,11_paper/artifacts/codexm_single_seed_test_20261103.json
+Qwen2.5-7B-Instruct,NELL23K,selected_local,87.80093060894194,84.58426057050374,3.2166700384381954,87.74,0.0609306089419448,文献差值仅数值参照；WN本地Qwen B1差值不作贡献量。,11_paper/artifacts/nell23k_source_controls_seed2026/result.json
+Llama-3.1-8B-Instruct,WN18RR,fixed_transfer,84.20548819400128,80.18506700701978,4.020421186981494,63.26,20.94548819400128,文献差值仅数值参照；WN本地Qwen B1差值不作贡献量。,11_paper/artifacts/llama_four_seed2026/wn18rr/sccl_result.json
+Llama-3.1-8B-Instruct,FB15K237-2,fixed_transfer,74.42,,,77.79,-3.3700000000000045,文献差值仅数值参照；WN本地Qwen B1差值不作贡献量。,11_paper/artifacts/llama_four_seed2026/fb15k237_2/sccl_result.json
+Llama-3.1-8B-Instruct,CoDEx-M,fixed_transfer,94.87925516438754,,,91.58,3.299255164387546,文献差值仅数值参照；WN本地Qwen B1差值不作贡献量。,11_paper/artifacts/llama_four_seed2026/codexm/sccl_result.json
+Llama-3.1-8B-Instruct,NELL23K,fixed_transfer,85.87902083754805,,,77.4,8.479020837548049,文献差值仅数值参照；WN本地Qwen B1差值不作贡献量。,11_paper/artifacts/llama_four_seed2026/nell23k/sccl_result.json
+Llama-3.1-8B-Instruct,FB15K237-2,adaptive_hpo,77.60000000000001,,,77.79,-0.18999999999999773,文献差值仅数值参照；WN本地Qwen B1差值不作贡献量。,11_paper/artifacts/llama_four_seed2026/adaptive_hpo/fb15k237_2/result.json

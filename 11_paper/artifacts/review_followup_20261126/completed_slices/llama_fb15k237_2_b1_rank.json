@@ -1,0 +1,9 @@
+{
+  "dataset": "fb15k237_2",
+  "method": "llama_fb15k237_2_b1",
+  "job": "llama_fb15k237_2_b1_rank",
+  "n": 10000,
+  "h1_percent": 84.55,
+  "mrr_percent": 90.9373055555554,
+  "h3_percent": 97.11
+}

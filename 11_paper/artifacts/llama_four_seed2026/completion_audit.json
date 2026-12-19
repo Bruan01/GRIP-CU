@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-19T22:03:25.561567+00:00",
+  "status": "pass",
+  "datasets": [
+    {
+      "dataset": "wn18rr",
+      "status": "pass",
+      "errors": [],
+      "at": "2026-11-19T22:03:18.788903+00:00"
+    },
+    {
+      "dataset": "fb15k237_2",
+      "status": "pass",
+      "errors": [],
+      "at": "2026-11-19T22:03:23.041067+00:00"
+    },
+    {
+      "dataset": "codexm",
+      "status": "pass",
+      "errors": [],
+      "at": "2026-11-19T22:03:24.473987+00:00"
+    },
+    {
+      "dataset": "nell23k",
+      "status": "pass",
+      "errors": [],
+      "at": "2026-11-19T22:03:25.533028+00:00"
+    }
+  ],
+  "errors": []
+}

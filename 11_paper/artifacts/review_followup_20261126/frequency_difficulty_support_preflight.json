@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "claim_question": "Does the Full candidate identity assignment help beyond preserving each training query's joint relation-frequency and frozen-Qwen-B1 difficulty composition?",
+  "design": {
+    "frequency_bin_primary": "floor(log2(train_edge_count)); preset coarsening merges adjacent log2 bins as floor(log4(train_edge_count))",
+    "difficulty_bin": "five per-query quantile bins of frozen Qwen-B1 score_gap over all train-filtered valid non-gold relations; equal gaps remain together",
+    "sampling_unit": "Full K=9 candidate slots per listed training QA, randomized without replacement inside each same-query joint bin",
+    "pool_filter": "train-only known-positive filter, matching the existing Full bank; no validation/test labels read",
+    "minimum_support_threshold": 0.95,
+    "max_new_identity_rule": "within each query/joint bin, maximum number of Full identities replaceable by distinct non-Full valid relations is min(m, N-m), where m is Full count and N is eligible pool size",
+    "training_qa_contract": {
+      "all_train_queries": 12136,
+      "listed_candidate_supervision_queries": 3109,
+      "k": 9
+    }
+  },
+  "source_assets": {
+    "scores": "08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/assets/b1_train_scores/candidate_scores.jsonl",
+    "score_rows": 724397,
+    "score_sha256": "a63eee74586215e2efc74e3c0196ffb40414615d2e0e32b1abe1e4afb1959cd7",
+    "total_scored_relations_per_query": 233,
+    "valid_negative_candidates_per_query": {
+      "min": 227,
+      "median": 232,
+      "max": 232,
+      "queries_with_fewer_than_vocab_minus_gold": 500
+    },
+    "score_meta": {
+      "scoring_version": "offline_confusion_v1",
+      "git_commit": "cc493876390f276b9de45cd2d62b1d59ef467041",
+      "checkpoint": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/b1/stage2_adapter",
+      "tokenizer": "Qwen2Tokenizer",
+      "dataset": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/assets/grip_fb15k237_2_tasks_train_pair_repaired.json",
+      "split": "train",
+      "relation_vocab_size": 233,
+      "number_of_qa": 3109,
+      "shard_id": 0,
+      "num_shards": 1,
+      "candidate_batch_size": 4,
+      "dtype": "bfloat16",
+      "temperature": 1.0,
+      "filter_splits": [
+        "train"
+      ],
+      "created_at": "2026-11-01T09:41:43.997308+00:00"
+    },
+    "score_run_stats": {
+      "qa_count": 3109,
+      "skipped_non_matchable": 0,
+      "total_candidates": 724397,
+      "vocab_size": 233,
+      "mean_candidates_per_qa": 233.0,
+      "elapsed_sec": 29847.808889389038,
+      "qa_per_sec": 0.10416174974590033,
+      "candidate_per_sec": 24.269687690794775,
+      "peak_gpu_bytes": 15601927168,
+      "peak_gpu_gib": 14.530426979064941,
+      "mean_gold_rank": 7.876809263428755,
+      "qa_with_negative_above_gold": 1511,
+      "task_file": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/assets/grip_fb15k237_2_tasks_train_pair_repaired.json",
+      "raw_dir": "/mnt/c/users/administrator/desktop/实验/grip-cu/04_benchmark/data/fb15k237_2/raw",
+      "b1_adapter": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/nell_fb_guard_20261029/fb15k237_2/b1/stage2_adapter",
+      "limit": 0,
+      "temperature": 1.0,
+      "candidate_batch_size": 4,
+      "shard_id": 0,
+      "num_shards": 1,
+      "resumed_complete_qa": 0,
+      "reused_cached_qa": 0,
+      "score_cache_sources": [],
+      "scored_qa_this_invocation": 3109,
+      "candidate_scores": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/assets/b1_train_scores/candidate_scores.jsonl",
+      "qa_summary": "/mnt/c/users/administrator/desktop/实验/grip-cu/08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/assets/b1_train_scores/qa_summary.jsonl",
+      "scoring_version": "offline_confusion_v1",
+      "checks_passed": true
+    },
+    "full_bank": "08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/assets/k9/counterfactual_bank.jsonl",
+    "full_bank_sha256": "bbb24960d747f12a6120f541afbc409a3fef4c922e9ae044e316d8fe2952c71c",
+    "sampler_audit": "08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/assets/k9/sampler_audit.jsonl",
+    "sampler_audit_sha256": "a76d33ac0d599ca8e03b3c5e8c92a0a5d7641c0c7c4c7f94128a98b6398bf6db",
+    "relation_profiles": "08_experiments/Hard_Negative_Contrastive_GRIP/results/hpo/stage2_three_dataset_20261030/fb15k237_2/assets/k9/relation_profiles.json",
+    "relation_profiles_sha256": "fb2e602f9a7194ea32ee6f2fb1b03e8ed6e3bb32776cf72445e97e847c41a372"
+  },
+  "support_by_frequency_rule": {
+    "floor_log2_edge_count": {
+      "queries": 3109,
+      "full_slots": 27981,
+      "max_distinct_identity_replacements": 27267,
+      "max_replacement_fraction": 0.9744826846788892,
+      "slots_in_buckets_with_at_least_one_alternative": 27329,
+      "fraction_of_slots_with_at_least_one_alternative": 0.9766984739644758,
+      "queries_allowing_a_fully_disjoint_control": 2476,
+      "fraction_queries_fully_disjoint": 0.7963975554840785,
+      "queries_with_no_novel_identity": 0,
+      "selected_joint_buckets": 24464,
+      "selected_buckets_without_alternative": 630,
+      "min_pool_minus_full_count_in_selected_bucket": 0,
+      "frequency_bin_candidate_counts_across_queries": {
+        "5": 3108,
+        "6": 96328,
+        "7": 180141,
+        "8": 148979,
+        "9": 123971,
+        "10": 52536,
+        "11": 70682,
+        "12": 24328,
+        "13": 20632
+      }
+    },
+    "floor_log4_edge_count_preset_coarsening": {
+      "queries": 3109,
+      "full_slots": 27981,
+      "max_distinct_identity_replacements": 27758,
+      "max_replacement_fraction": 0.9920303062792609,
+      "slots_in_buckets_with_at_least_one_alternative": 27777,
+      "fraction_of_slots_with_at_least_one_alternative": 0.9927093384796827,
+      "queries_allowing_a_fully_disjoint_control": 2906,
+      "fraction_queries_fully_disjoint": 0.9347056931489225,
+      "queries_with_no_novel_identity": 0,
+      "selected_joint_buckets": 21712,
+      "selected_buckets_without_alternative": 191,
+      "min_pool_minus_full_count_in_selected_bucket": 0,
+      "frequency_bin_candidate_counts_across_queries": {
+        "2": 3108,
+        "3": 276469,
+        "4": 272950,
+        "5": 123218,
+        "6": 44960
+      }
+    }
+  },
+  "decision": "Proceed with the preset coarsened joint match; do not retune bins against test outcomes."
+}

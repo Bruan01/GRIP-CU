@@ -1,0 +1,56 @@
+{
+  "at": "2026-11-16T02:02:04.430496+08:00",
+  "checkpoint": "/mnt/e/GRIP-CU/artifacts/llama_four_20261111/fb15k237_2/s1/trainer_s1/checkpoint-421",
+  "step": 421,
+  "max_steps": 578,
+  "checkpoint_files": {
+    "trainer_state.json": {
+      "bytes": 127682,
+      "sha256": "83404820448eb95fb2ad1ded1197fcc6b6077b73b93260d669891ff5f2fa306a"
+    },
+    "optimizer.pt": {
+      "bytes": 339903755,
+      "sha256": "00af042104cdfd46b382d026ae240810433dc81eeab831ddd9f10c6b2e5f2173"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "sha256": "0d04699a40a1114f449117a89de2586fd9949b601a48852275a7ed0f2d124d33"
+    },
+    "rng_state.pth": {
+      "bytes": 14645,
+      "sha256": "4abcbdf7ecc49b8c712105a40c04f371939f6a681e8ab1e38240a8db238482d8"
+    },
+    "mylora/adapter_config.json": {
+      "bytes": 1159,
+      "sha256": "5e121d9c407c3ae585a9147293a186b9bada041ab7f63cba668647031f5dddf1"
+    },
+    "mylora/adapter_model.safetensors": {
+      "bytes": 169894736,
+      "sha256": "cd308af585de6baf7452e584ade38753d6d4fc23a57915b8d1eb71d48f167f21"
+    }
+  },
+  "reason": "sustained optimizer slowdown after about 40 normal resumed steps; GPU near capacity; cache pressure suspected not proven",
+  "intervention": "opt-in post-optimizer CUDA unused-cache release and memory diagnostics; resume full optimizer/scheduler/RNG state",
+  "uncommitted_gradient_policy": "discard partial work after last complete checkpoint; preserve elapsed resource logs",
+  "source_changes": [
+    {
+      "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/train_listed_contrastive.py",
+      "before_sha256": "4a263ca795d0025dbb3682df082a2560405e631323e2b494681b9059e81f2e83",
+      "after_sha256": "22ec82b6218d1ec7b152baf4127c974080282c717c917d95672504d61106ada6"
+    },
+    {
+      "path": "08_experiments/Hard_Negative_Contrastive_GRIP/scripts/run_llama_four_datasets.py",
+      "before_sha256": "7d49ce6478ba24dbd77b80c1a8483fa65c66e3813194a73053a1581f23eb72a3",
+      "after_sha256": "5bd84f677c56404ca84d3ff22fb52359567cf4adbb7d01eb98a4da0c29cb507c"
+    },
+    {
+      "path": "08_experiments/Hard_Negative_Contrastive_GRIP/src/hard_negative_grip/cuda_cache_maintenance.py",
+      "before_sha256": null,
+      "after_sha256": "44f5899e71fd7a3e3a33c064827b3353eb9814ac3334da9f5b7fa4e5cb5f97b0"
+    }
+  ],
+  "training_cli_change": false,
+  "maintenance_environment": {
+    "GRIP_CUDA_CACHE_MAINTENANCE": "1"
+  }
+}
